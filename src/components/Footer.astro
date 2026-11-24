@@ -1,0 +1,22 @@
+---
+import Logo from "./Logo.astro";
+
+interface Props { home?: boolean; }
+const { home = true } = Astro.props;
+const approach = home ? "#approach" : "/#approach";
+const about = home ? "#about" : "/#about";
+const contact = home ? "#contact" : "/#contact";
+---
+<footer>
+  <div class="wrap">
+    <div>
+      <Logo small />
+      <p>PT. Klaudsense Era Solusi</p>
+      <p>Transforming Legacy Into Intelligence</p>
+    </div>
+    <div>
+      <p><a href="/what-we-do">What We Do</a> · <a href={approach}>Our Approach</a> · <a href={about}>About Us</a> · <a href={contact}>Contact</a></p>
+      <p>&copy; 2026 PT. Klaudsense Era Solusi. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

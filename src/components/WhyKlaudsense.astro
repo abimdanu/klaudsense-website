@@ -1,0 +1,22 @@
+---
+const items = [
+  { title: "Trusted & expert advisor", body: "We measure success by your outcomes, not by what we can sell." },
+  { title: "Vendor neutral", body: "We recommend the technologies that best fit your business needs." },
+  { title: "Enterprise experience", body: "Our team has led technology transformations across Indonesia for over 20 years." },
+  { title: "Tailored solution", body: "Every roadmap is designed around your business, goals, and stage of growth." },
+  { title: "Cloud, AI, and security in one strategy", body: "A connected approach instead of managing multiple disconnected vendors." },
+];
+---
+<section class="why alt">
+  <div class="wrap">
+    <h2>Why Klaudsense</h2>
+    <div>
+      {items.map((it, i) => (
+        <div class="item" style={i === 0 ? "border-top:0;padding-top:0" : undefined}>
+          <h3>{it.title}</h3>
+          <p>{it.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

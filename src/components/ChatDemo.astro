@@ -1,0 +1,57 @@
+---
+// Interactive placeholder for Klaudsense Assist. Suggestion buttons post a user bubble,
+// then a bot bubble with a canned answer and a "Source: <document>" line (like the real
+// product citing its knowledge base). Sample KB only; not a real assistant.
+---
+<div class="chat" aria-label="Interactive chatbot example">
+  <header>
+    <div class="dot"></div>
+    <div>
+      <b>Klaudsense Assist</b>
+      <small>Answers only from your knowledge base</small>
+    </div>
+  </header>
+  <div class="msgs" id="chat-msgs" aria-live="polite">
+    <div class="m b">Hi! Ask me anything. Try one of the questions below.</div>
+  </div>
+  <div class="sug" id="chat-sug">
+    <button type="button">Can I return a custom sofa?</button>
+    <button type="button">How long is delivery to Surabaya?</button>
+    <button type="button">Do you offer installments?</button>
+  </div>
+  <p class="note">Example knowledge base: a furniture retailer. Illustration only.</p>
+</div>
+<script>
+  type Entry = [answer: string, source: string];
+  const KB: Record<string, Entry> = {
+    "Can I return a custom sofa?": ["Custom-made items can be returned within 14 days if unused, minus a 10% handling fee.", "Returns-Policy.pdf, p.2"],
+    "How long is delivery to Surabaya?": ["Delivery to Surabaya takes 3 to 5 working days after your order is confirmed.", "Shipping-Guide.docx"],
+    "Do you offer installments?": ["Yes. 0% installments for 3 or 6 months are available on selected credit cards.", "Payment-FAQ.pdf"],
+  };
+  const msgs = document.getElementById("chat-msgs");
+  const sug = document.getElementById("chat-sug");
+  if (msgs && sug) {
+    sug.addEventListener("click", (e) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName !== "BUTTON") return;
+      const q = target.textContent ?? "";
+      const entry = KB[q];
+      if (!entry) return;
+      const user = document.createElement("div");
+      user.className = "m u";
+      user.textContent = q;
+      msgs.appendChild(user);
+      const bot = document.createElement("div");
+      bot.className = "m b";
+      bot.textContent = "…";
+      msgs.appendChild(bot);
+      window.setTimeout(() => {
+        bot.textContent = entry[0];
+        const src = document.createElement("i");
+        src.textContent = "Source: " + entry[1];
+        bot.appendChild(src);
+        msgs.scrollTop = msgs.scrollHeight;
+      }, 700);
+    });
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+// One block on /what-we-do. The colored name panel is wider (1.6fr) than the points
+// panel (1fr) and alternates sides. "Book a demo" goes to the contact section on home.
+interface Props {
+  product: CollectionEntry<"products">;
+  index: number;
+}
+const { product, index } = Astro.props;
+const flip = index % 2 === 1;
+const bgc = `linear-gradient(135deg, ${product.data.gradientFrom}, ${product.data.gradientTo})`;
+---
+<article class:list={["prod", { flip }]} id={product.data.anchor} style={`--bgc:${bgc}`}>
+  <div class="pn">
+    <h3>{product.data.title}</h3>
+    <p class="tg">{product.data.tagline}</p>
+    <p>{product.data.description}</p>
+    <a class="btn" href="/#contact">Book a demo</a>
+  </div>
+  <ul class="pp">
+    {product.data.points.map((pt) => <li>{pt}</li>)}
+  </ul>
+</article>

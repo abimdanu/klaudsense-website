@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductBlock from "../components/ProductBlock.astro";
+import { getCollection } from "astro:content";
+
+const products = (await getCollection("products")).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout
+  home={false}
+  title="What We Do | Klaudsense"
+  description="Building the foundations for modern, intelligent, and secure businesses. Cloud, AI, and cybersecurity brought together."
+>
+  <main id="what-we-do">
+    <section class="pg">
+      <div class="wrap">
+        <h1>What we do</h1>
+        <p class="lead" style="font-size:20px">Building the foundations for modern, intelligent, and secure businesses.</p>
+        <p class="lead">Technology decisions rarely exist in isolation. Cloud, artificial intelligence, and cybersecurity are closely connected, and need a coordinated approach rather than separate initiatives. Klaudsense brings these capabilities together to help organizations modernize, strengthen resilience, and create long-term value.</p>
+        <div class="prods">
+          {products.map((p, i) => <ProductBlock product={p} index={i} />)}
+        </div>
+      </div>
+    </section>
+    <section class="alt">
+      <div class="wrap">
+        <h2>Every organization’s priorities are different</h2>
+        <p class="lead">We begin by understanding your business, your objectives, and the challenges you’re looking to solve. From there, we help define the path forward.</p>
+        <p style="margin-top:28px"><a class="btn p" href="/#contact">Book a demo</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

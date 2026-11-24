@@ -1,0 +1,12 @@
+---
+// Placeholder inline-SVG wordmark. The "K" mark uses the brand gradient (never recolored);
+// the wordmark uses currentColor so it flips with the theme (dark text on light, white on dark).
+// TODO: replace with the official files in public/brand/ (logo-light.svg = dark text, logo-dark.svg = white text).
+interface Props { small?: boolean; }
+const { small = false } = Astro.props;
+const gid = "ksg-" + Math.random().toString(36).slice(2, 8);
+---
+<a class:list={["logo", { "logo--sm": small }]} href="/" aria-label="Klaudsense home">
+  <img class="logo-img logo-for-light" src="/brand/logo-light.svg" alt="" width="560" height="116" />
+  <img class="logo-img logo-for-dark" src="/brand/logo-dark.svg" alt="" width="560" height="116" />
+</a>

@@ -1,0 +1,131 @@
+---
+// Front-end only day/hour picker backed by src/lib/booking.ts (getAvailability +
+// submitBooking). Sample data today; the seam swaps to a Google Apps Script endpoint
+// via PUBLIC_BOOKING_ENDPOINT without touching this component.
+---
+<div class="pick" id="pick">
+  <h3>Book a demo</h3>
+  <div>
+    <span class="lbl">1. Choose a day</span>
+    <div class="days" id="bp-days" role="group" aria-label="Available days"></div>
+  </div>
+  <div>
+    <span class="lbl">2. Choose a time</span>
+    <div class="slots" id="bp-slots" role="group" aria-label="Available times"></div>
+    <p class="tz">Sessions last 1 hour. All times are WIB (UTC+7).</p>
+  </div>
+  <form id="bp-form" class="fields">
+    <span class="lbl fw" style="margin:0">3. Your details</span>
+    <label>Name<input name="name" required autocomplete="name" /></label>
+    <label>Work email<input name="email" type="email" required autocomplete="email" /></label>
+    <label>Company<input name="company" required autocomplete="organization" /></label>
+    <label>Meeting format
+      <select name="fmt">
+        <option>Online (Google Meet)</option>
+        <option>Jakarta office</option>
+        <option>Surabaya office</option>
+      </select>
+    </label>
+    <label class="fw">Topic
+      <select name="topic">
+        <option>Cloud Services</option>
+        <option>Cyber Security</option>
+        <option>AI Applications for Business</option>
+        <option>Not sure yet</option>
+      </select>
+    </label>
+    <label class="fw">Anything we should know?<textarea name="msg"></textarea></label>
+    <button class="btn p fw" id="bp-go" type="submit" disabled>Choose a day and time first</button>
+    <span class="proto fw">Prototype: availability shown is sample data until the Google Calendar link is connected.</span>
+  </form>
+</div>
+<script>
+  import { getAvailability, submitBooking, type DayAvailability } from "../lib/booking";
+
+  const pick = document.getElementById("pick");
+  const daysEl = document.getElementById("bp-days");
+  const slotsEl = document.getElementById("bp-slots");
+  const goBtn = document.getElementById("bp-go") as HTMLButtonElement | null;
+  const form = document.getElementById("bp-form") as HTMLFormElement | null;
+
+  if (pick && daysEl && slotsEl && goBtn && form) {
+    let sel: { day: DayAvailability | null; hour: number | null } = { day: null, hour: null };
+    const fmtHour = (h: number) => String(h).padStart(2, "0");
+
+    const renderDays = (days: DayAvailability[]) => {
+      daysEl.innerHTML = "";
+      days.forEach((d) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(sel.day?.iso === d.iso));
+        b.innerHTML = `${d.weekday}<b>${d.day} ${d.month}</b>`;
+        b.addEventListener("click", () => {
+          sel = { day: d, hour: null };
+          renderDays(days);
+          renderSlots();
+          update();
+        });
+        daysEl.appendChild(b);
+      });
+    };
+
+    const renderSlots = () => {
+      slotsEl.innerHTML = "";
+      if (!sel.day) {
+        slotsEl.innerHTML = '<span class="tz">Select a day to see available times.</span>';
+        return;
+      }
+      sel.day.slots.forEach((s) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = `${fmtHour(s.hour)}:00`;
+        b.disabled = s.taken;
+        b.setAttribute("aria-pressed", String(sel.hour === s.hour));
+        b.addEventListener("click", () => {
+          sel.hour = s.hour;
+          renderSlots();
+          update();
+        });
+        slotsEl.appendChild(b);
+      });
+    };
+
+    const update = () => {
+      const ok = sel.day !== null && sel.hour !== null;
+      goBtn.disabled = !ok;
+      goBtn.textContent = ok && sel.day
+        ? `Book ${sel.day.weekday} ${sel.day.day} ${sel.day.month}, ${fmtHour(sel.hour ?? 0)}:00 WIB`
+        : "Choose a day and time first";
+    };
+
+    renderSlots();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sel.day || sel.hour === null) return;
+      const fd = new FormData(form);
+      const fmt = String(fd.get("fmt") ?? "");
+      const result = await submitBooking({
+        date: sel.day.iso,
+        hour: sel.hour,
+        name: String(fd.get("name") ?? ""),
+        email: String(fd.get("email") ?? ""),
+        company: String(fd.get("company") ?? ""),
+        format: fmt,
+        topic: String(fd.get("topic") ?? ""),
+        notes: String(fd.get("msg") ?? ""),
+      });
+      const email = String(fd.get("email") ?? "").replace(/[<>&"]/g, "");
+      const calLink = result.calendarUrl
+        ? `<a class="btn s" href="${result.calendarUrl}" target="_blank" rel="noopener">Add to my calendar</a>`
+        : "";
+      const summary = `${sel.day.weekday} ${sel.day.day} ${sel.day.month}, ${fmtHour(sel.hour)}:00 to ${fmtHour(sel.hour + 1)}:00 WIB · ${fmt}.`;
+      const notice = result.sample
+        ? `<p class="proto" style="margin-top:16px">Prototype: nothing was actually booked.</p>`
+        : "";
+      pick.innerHTML = `<div class="done"><h3>Request received</h3><p>${summary} We’ll confirm by email at ${email}.</p>${calLink}${notice}</div>`;
+    });
+
+    void getAvailability().then((av) => renderDays(av.days));
+  }
+</script>

@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+
+// The home slider shows the three offerings flagged inSlider=true (Cloud, Cyber
+// Security, AI Applications), in their declared order. "Learn more" deep-links to the
+// matching block on /what-we-do.
+const products = (await getCollection("products"))
+  .filter((p) => p.data.inSlider)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Simple line-art illustrations (placeholders) per docs/DESIGN.md. Replace with real
+// branded art or photography when available.
+const illustrations: Record<string, string> = {
+  cloud: `<svg viewBox="0 0 400 300" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M110 150a40 40 0 0 1 6-79 58 58 0 0 1 110-8 46 46 0 0 1 16 87z" fill="rgba(255,255,255,.18)"/><path d="M175 118v-30m-13 13 13-13 13 13"/><path d="M160 160v56M240 160v56" stroke-dasharray="2 12"/><rect x="128" y="214" width="64" height="40" rx="9"/><rect x="208" y="214" width="64" height="40" rx="9"/></svg>`,
+  shield: `<svg viewBox="0 0 400 300" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M200 36l106 38v78c0 62-46 100-106 120C140 252 94 214 94 152V74z" fill="rgba(255,255,255,.18)"/><path d="m152 150 36 36 64-72"/></svg>`,
+  network: `<svg viewBox="0 0 400 300" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M90 70L200 110M90 70L200 190M90 150L200 110M90 150L200 190M90 230L200 110M90 230L200 190M200 110L310 150M200 190L310 150" stroke-width="3" opacity=".6"/><circle cx="90" cy="70" r="16" fill="rgba(255,255,255,.25)"/><circle cx="90" cy="150" r="16" fill="rgba(255,255,255,.25)"/><circle cx="90" cy="230" r="16" fill="rgba(255,255,255,.25)"/><circle cx="200" cy="110" r="20" fill="rgba(255,255,255,.35)"/><circle cx="200" cy="190" r="20" fill="rgba(255,255,255,.35)"/><circle cx="310" cy="150" r="32" fill="#fff"/></svg>`,
+};
+const svgFor = (kind: string | undefined): string => (kind ? illustrations[kind] ?? illustrations.cloud : illustrations.cloud);
+---
+<div class="sl">
+  <div class="track" id="product-track" tabindex="0" aria-label="Our products">
+    {products.map((p, i) => (
+      <div
+        class="slide"
+        style={`--bgc:linear-gradient(135deg,${p.data.gradientFrom},${p.data.gradientTo})`}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${products.length}`}
+      >
+        <div class="sd">
+          <h3>{p.data.title}</h3>
+          <p>{p.data.sliderText}</p>
+          <a class="btn p" href={`/what-we-do#${p.data.anchor}`}>Learn more</a>
+        </div>
+        <div class="si" aria-hidden="true" set:html={svgFor(p.data.illustration)} />
+      </div>
+    ))}
+  </div>
+  <div class="ctl">
+    <div class="dots" id="slider-dots">
+      {products.map((_, i) => (
+        <button type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === 0 ? "true" : undefined} />
+      ))}
+    </div>
+    <div class="arr">
+      <button type="button" id="slider-prev" aria-label="Previous product">←</button>
+      <button type="button" id="slider-next" aria-label="Next product">→</button>
+    </div>
+  </div>
+</div>
+<script>
+  const track = document.getElementById("product-track");
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>("#slider-dots button"));
+  const prev = document.getElementById("slider-prev");
+  const next = document.getElementById("slider-next");
+  if (track && dots.length) {
+    const count = dots.length;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const indexAt = () => Math.round(track.scrollLeft / track.clientWidth);
+    const goTo = (i: number) => {
+      const n = ((i % count) + count) % count;
+      track.scrollTo({ left: n * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    };
+    prev?.addEventListener("click", () => goTo(indexAt() - 1));
+    next?.addEventListener("click", () => goTo(indexAt() + 1));
+    dots.forEach((b, i) => b.addEventListener("click", () => goTo(i)));
+    const sync = () => {
+      const c = indexAt();
+      dots.forEach((b, i) => {
+        if (i === c) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      });
+    };
+    track.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+</script>

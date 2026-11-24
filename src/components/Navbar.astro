@@ -1,0 +1,61 @@
+---
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+// On the home page the section links are same-page anchors (#approach); on /what-we-do
+// they point at the home page sections (/#approach) so they work from either route.
+interface Props { home?: boolean; }
+const { home = true } = Astro.props;
+const approach = home ? "#approach" : "/#approach";
+const about = home ? "#about" : "/#about";
+const contact = home ? "#contact" : "/#contact";
+const links = [
+  { label: "Home", href: "/" },
+  { label: "What We Do", href: "/what-we-do" },
+  { label: "Our Approach", href: approach },
+  { label: "About Us", href: about },
+  { label: "Contact", href: contact },
+];
+---
+<header class="nav">
+  <div class="wrap nav-bar">
+    <Logo />
+    <nav class="nav-links" aria-label="Primary">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="nav-actions">
+      <ThemeToggle />
+      <a class="btn p nav-cta" href={contact}>Book a demo</a>
+      <button class="hamburger" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="nav-mobile" aria-label="Mobile">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a class="btn p" href={contact}>Book a demo</a>
+  </nav>
+</header>
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-mobile");
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.classList.toggle("open", open);
+    };
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      setOpen(!open);
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+    const mq = matchMedia("(min-width: 900px)");
+    mq.addEventListener("change", (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

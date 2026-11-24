@@ -1,0 +1,46 @@
+/* Self-hosted fonts. The .woff2 files are expected in /public/fonts/.
+   If a file is missing it 404s at runtime and the browser falls back to the
+   system stack declared in each @font-face's font-family — the build never breaks.
+   TODO: add the real files (see README summary). */
+@font-face {
+  font-family: "Clash Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/clash-grotesk-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Clash Grotesk";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/clash-grotesk-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Clash Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/clash-grotesk-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-600.woff2") format("woff2");
+}
