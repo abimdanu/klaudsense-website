@@ -17,7 +17,7 @@ pillars:
   - "Grounded enterprise retrieval"
   - "Governance & access controls"
 gradientFrom: "#5B2BE0"
-gradientTo: "#8B22D6"
+gradientTo: "#A23BEA"
 order: 1
 anchor: "ai-applications"
 inSlider: true

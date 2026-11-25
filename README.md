@@ -1,8 +1,9 @@
 # Klaudsense website
 
 Marketing site for **Klaudsense** (PT. Klaudsense Era Solusi). Built with Astro
-(static output), Tailwind CSS v4, and small vanilla TypeScript scripts for the
-interactive bits (chat demo, product slider, theme toggle, booking picker, mobile menu).
+(static output), Tailwind CSS v4, and small vanilla TypeScript scripts for interactive
+components (chat preview, product showcase, logomark journey, vertical timeline,
+partner conveyor, theme toggle, booking picker, mobile menu).
 
 ## Run it
 
@@ -13,38 +14,33 @@ npm run dev      # http://localhost:4321
 
 Other scripts:
 
-- `npm run build` — type-checks (`astro check`) then builds static output to `dist/`
-- `npm run preview` — serves the built `dist/` locally
+- `npm run build`: type-checks (`astro check`) then builds static output to `dist/`
+- `npm run preview`: serves the built `dist/` locally
 
 ## Structure
 
-- `src/pages/index.astro` — Home: hero + chat demo, product slider, Why Klaudsense,
-  Our Approach, About Us, Contact (booking picker)
-- `src/pages/what-we-do.astro` — What We Do: four alternating product blocks + closing CTA
-- `src/components/` — Navbar, ThemeToggle, Footer, Logo, Hero, ChatDemo, ProductSlider,
-  ProductBlock, WhyKlaudsense, Approach, About, Contact, BookingPicker
-- `src/content/products/*.md` — one markdown file per product (frontmatter only); this
-  drives both the What We Do blocks and the home slider, nothing is hardcoded in templates
-- `src/lib/booking.ts` — the booking seam: `getAvailability()` and `submitBooking()`.
-  Sample data today; swaps to a Google Apps Script endpoint via `PUBLIC_BOOKING_ENDPOINT`
-- `src/styles/global.css` (Tailwind import + design tokens + component styles),
-  `src/styles/fonts.css` (@font-face declarations)
+- `src/pages/index.astro`: Home (Hero + chat preview, Product showcase, Logomark
+  journey approach, Why Klaudsense, Partner conveyor, Leadership photo stack, Contact +
+  booking picker)
+- `src/pages/what-we-do.astro`: What We Do (three alternating product blocks, How we
+  do it timeline, closing CTA banner)
+- `src/components/`: `Navbar`, `ThemeToggle`, `Footer`, `Logo`, `Hero`, `ChatDemo`,
+  `ProductSlider`, `LogomarkJourney`, `WhyKlaudsense`, `PartnerConveyor`, `Leadership`,
+  `Contact`, `BookingPicker`, `ProductBlock`, `HowWeDoIt`
+- `src/content/products/*.md`: one markdown file per core offering (`ai-applications`,
+  `cloud`, `cyber-security`), driving both Home and What We Do
+- `src/lib/booking.ts`: booking seam (`getAvailability()` and `submitBooking()`), using
+  sample WIB availability until `PUBLIC_BOOKING_ENDPOINT` is set
+- `src/styles/global.css` (Tailwind v4 theme + light/dark CSS variables + base styles)
+  and `src/styles/fonts.css` (self-hosted `@font-face` declarations)
 
-Source of truth for content and design: `docs/PRODUCT.md`, `docs/SITEMAP.md`,
-`docs/DESIGN.md`, and `docs/prototype/index.html`.
+Source of truth: `AGENTS.md`, `docs/PRODUCT.md`, `docs/SITEMAP.md`, and `docs/DESIGN.md`.
 
-## Before going live (TODO)
+## Before going live
 
-1. **Fonts** — drop the real `.woff2` files into `public/fonts/` with these exact names
-   (declared in `src/styles/fonts.css`): `clash-grotesk-500.woff2`, `clash-grotesk-600.woff2`,
-   `clash-grotesk-700.woff2`, `inter-400.woff2`, `inter-500.woff2`, `inter-600.woff2`.
-   Get Clash Grotesk from Fontshare and Inter from rsms.me/inter (both free); do not load
-   from a CDN. Until added, the site falls back to system fonts and the build prints 6
-   harmless “didn’t resolve at build time” warnings (they go away once the files exist).
-2. **Logo** — `public/brand/` is empty; `src/components/Logo.astro` is a clearly-marked
-   placeholder. Add `logo-light.svg` (dark text, for light backgrounds) and
-   `logo-dark.svg` (white, for dark backgrounds), switched by theme. The gradient
-   swoosh/dot are never recolored.
-3. **Booking endpoint** — set `PUBLIC_BOOKING_ENDPOINT` in your hosting/CI environment.
-   See `.env.example`. Until then `src/lib/booking.ts` uses sample data.
-4. **Imagery** — the slider illustrations are placeholders (line art).
+1. **Booking endpoint**: set `PUBLIC_BOOKING_ENDPOINT` in your hosting environment (see
+   `.env.example`) to connect the live Google Apps Script calendar web app.
+2. **Partner logos**: replace the `[Partner logo]` placeholders in
+   `src/components/PartnerConveyor.astro` once partner approval is confirmed.
+3. **Leadership photos**: replace the `[Photo]` placeholders in
+   `src/components/Leadership.astro` with real leadership and event photography.

@@ -1,44 +1,250 @@
 ---
-// Front-end only day/hour picker backed by src/lib/booking.ts (getAvailability +
-// submitBooking). Sample data today; the seam swaps to a Google Apps Script endpoint
-// via PUBLIC_BOOKING_ENDPOINT without touching this component.
+// Front-end WIB day and hour picker backed by src/lib/booking.ts.
 ---
-<div class="pick" id="pick">
-  <h3>Book a demo</h3>
-  <div>
-    <span class="lbl">1. Choose a day</span>
-    <div class="days" id="bp-days" role="group" aria-label="Available days"></div>
+<div class="picker-panel" id="pick">
+  <div class="picker-head">
+    <h3>Book a demo</h3>
+    <p>Choose a 1-hour slot in Western Indonesia Time (WIB, UTC+7).</p>
   </div>
-  <div>
-    <span class="lbl">2. Choose a time</span>
-    <div class="slots" id="bp-slots" role="group" aria-label="Available times"></div>
-    <p class="tz">Sessions last 1 hour. All times are WIB (UTC+7).</p>
+
+  <div class="picker-step">
+    <span class="step-label">1. Choose a day</span>
+    <div class="chip-grid" id="bp-days" role="group" aria-label="Available days">
+      <span class="state-msg">Loading available weekdays...</span>
+    </div>
   </div>
-  <form id="bp-form" class="fields">
-    <span class="lbl fw" style="margin:0">3. Your details</span>
-    <label>Name<input name="name" required autocomplete="name" /></label>
-    <label>Work email<input name="email" type="email" required autocomplete="email" /></label>
-    <label>Company<input name="company" required autocomplete="organization" /></label>
-    <label>Meeting format
-      <select name="fmt">
+
+  <div class="picker-step">
+    <span class="step-label">2. Choose a time (WIB)</span>
+    <div class="slot-grid" id="bp-slots" role="group" aria-label="Available times">
+      <span class="state-msg">Select a day above to see available times.</span>
+    </div>
+  </div>
+
+  <form id="bp-form" class="picker-form">
+    <span class="step-label full-span">3. Your details</span>
+
+    <div class="field">
+      <label for="bp-name">Name</label>
+      <input id="bp-name" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
+    </div>
+
+    <div class="field">
+      <label for="bp-email">Work email</label>
+      <input id="bp-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+    </div>
+
+    <div class="field">
+      <label for="bp-company">Company</label>
+      <input id="bp-company" name="company" type="text" required autocomplete="organization" placeholder="Company name" />
+    </div>
+
+    <div class="field">
+      <label for="bp-fmt">Meeting format</label>
+      <select id="bp-fmt" name="fmt">
         <option>Online (Google Meet)</option>
         <option>Jakarta office</option>
         <option>Surabaya office</option>
       </select>
-    </label>
-    <label class="fw">Topic
-      <select name="topic">
+    </div>
+
+    <div class="field full-span">
+      <label for="bp-topic">Topic</label>
+      <select id="bp-topic" name="topic">
+        <option>AI Applications for Business</option>
         <option>Cloud Services</option>
         <option>Cyber Security</option>
-        <option>AI Applications for Business</option>
         <option>Not sure yet</option>
       </select>
-    </label>
-    <label class="fw">Anything we should know?<textarea name="msg"></textarea></label>
-    <button class="btn p fw" id="bp-go" type="submit" disabled>Choose a day and time first</button>
-    <span class="proto fw">Prototype: availability shown is sample data until the Google Calendar link is connected.</span>
+    </div>
+
+    <div class="field full-span">
+      <label for="bp-msg">Anything we should know? <span class="opt">(optional)</span></label>
+      <textarea id="bp-msg" name="msg" rows="3" placeholder="Share your current systems, goals, or questions..."></textarea>
+    </div>
+
+    <p class="form-error full-span" id="bp-error" hidden role="alert"></p>
+
+    <button class="btn p full-span submit-btn" id="bp-go" type="submit" disabled>
+      Book a demo (choose a day and time first)
+    </button>
+
+    <span class="sample-note full-span" id="bp-sample-note">
+      Sample availability is shown until the live calendar endpoint is connected.
+    </span>
   </form>
 </div>
+
+<style>
+  .picker-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .picker-head h3 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .picker-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .picker-step {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .step-label {
+    font: 600 14px/1.3 var(--font-body);
+    color: var(--ink);
+  }
+  .chip-grid,
+  .slot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .picker-panel :global(.day-btn),
+  .picker-panel :global(.slot-btn) {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font: 500 13.5px/1.25 var(--font-body);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .picker-panel :global(.day-btn) {
+    min-width: 78px;
+    text-align: center;
+    border-radius: 14px;
+    padding: 8px 12px;
+  }
+  .picker-panel :global(.day-btn b) {
+    display: block;
+    font: 600 14px/1.3 var(--font-display);
+  }
+  .picker-panel :global(.day-btn:hover:not(:disabled)),
+  .picker-panel :global(.slot-btn:hover:not(:disabled)) {
+    border-color: var(--link);
+    background: var(--surface-container);
+  }
+  .picker-panel :global(button[aria-pressed="true"]) {
+    background: var(--grad) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+  }
+  .picker-panel :global(.slot-btn:disabled) {
+    opacity: 0.48;
+    text-decoration: line-through;
+    background: var(--surface-low);
+  }
+  .state-msg {
+    font-size: 13.5px;
+    color: var(--muted);
+    padding: 6px 0;
+  }
+  .picker-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding-top: 4px;
+  }
+  .full-span {
+    grid-column: 1 / -1;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font: 500 13.5px/1.3 var(--font-body);
+    color: var(--ink);
+  }
+  .opt {
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font: 400 15px/1.4 var(--font-body);
+    width: 100%;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: 2px solid var(--link);
+    outline-offset: 1px;
+    border-color: var(--link);
+  }
+  .field textarea {
+    min-height: 84px;
+    resize: vertical;
+  }
+  .form-error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #FFDAD6;
+    color: #93000A;
+    font: 500 13.5px/1.4 var(--font-body);
+  }
+  :root[data-theme="dark"] .form-error {
+    background: #4A1018;
+    color: #FFDAD6;
+  }
+  .submit-btn {
+    margin-top: 4px;
+  }
+  .sample-note {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .picker-panel :global(.done-state) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .picker-panel :global(.done-state h3) {
+    font-size: 24px;
+  }
+  .picker-panel :global(.done-state p) {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  @media (max-width: 600px) {
+    .picker-panel {
+      padding: 22px 18px;
+    }
+    .picker-form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
 <script>
   import { getAvailability, submitBooking, type DayAvailability } from "../lib/booking";
 
@@ -47,6 +253,8 @@
   const slotsEl = document.getElementById("bp-slots");
   const goBtn = document.getElementById("bp-go") as HTMLButtonElement | null;
   const form = document.getElementById("bp-form") as HTMLFormElement | null;
+  const errEl = document.getElementById("bp-error");
+  const sampleNote = document.getElementById("bp-sample-note");
 
   if (pick && daysEl && slotsEl && goBtn && form) {
     let sel: { day: DayAvailability | null; hour: number | null } = { day: null, hour: null };
@@ -54,9 +262,14 @@
 
     const renderDays = (days: DayAvailability[]) => {
       daysEl.innerHTML = "";
+      if (days.length === 0) {
+        daysEl.innerHTML = '<span class="state-msg">No open slots this week. Email info@klaudsense.co.id to schedule directly.</span>';
+        return;
+      }
       days.forEach((d) => {
         const b = document.createElement("button");
         b.type = "button";
+        b.className = "day-btn";
         b.setAttribute("aria-pressed", String(sel.day?.iso === d.iso));
         b.innerHTML = `${d.weekday}<b>${d.day} ${d.month}</b>`;
         b.addEventListener("click", () => {
@@ -72,12 +285,13 @@
     const renderSlots = () => {
       slotsEl.innerHTML = "";
       if (!sel.day) {
-        slotsEl.innerHTML = '<span class="tz">Select a day to see available times.</span>';
+        slotsEl.innerHTML = '<span class="state-msg">Select a day above to see available times.</span>';
         return;
       }
       sel.day.slots.forEach((s) => {
         const b = document.createElement("button");
         b.type = "button";
+        b.className = "slot-btn";
         b.textContent = `${fmtHour(s.hour)}:00`;
         b.disabled = s.taken;
         b.setAttribute("aria-pressed", String(sel.hour === s.hour));
@@ -93,39 +307,60 @@
     const update = () => {
       const ok = sel.day !== null && sel.hour !== null;
       goBtn.disabled = !ok;
-      goBtn.textContent = ok && sel.day
-        ? `Book ${sel.day.weekday} ${sel.day.day} ${sel.day.month}, ${fmtHour(sel.hour ?? 0)}:00 WIB`
-        : "Choose a day and time first";
+      goBtn.textContent =
+        ok && sel.day
+          ? `Book a demo · ${sel.day.weekday} ${sel.day.day} ${sel.day.month}, ${fmtHour(sel.hour ?? 0)}:00 WIB`
+          : "Book a demo (choose a day and time first)";
     };
-
-    renderSlots();
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!sel.day || sel.hour === null) return;
-      const fd = new FormData(form);
-      const fmt = String(fd.get("fmt") ?? "");
-      const result = await submitBooking({
-        date: sel.day.iso,
-        hour: sel.hour,
-        name: String(fd.get("name") ?? ""),
-        email: String(fd.get("email") ?? ""),
-        company: String(fd.get("company") ?? ""),
-        format: fmt,
-        topic: String(fd.get("topic") ?? ""),
-        notes: String(fd.get("msg") ?? ""),
-      });
-      const email = String(fd.get("email") ?? "").replace(/[<>&"]/g, "");
-      const calLink = result.calendarUrl
-        ? `<a class="btn s" href="${result.calendarUrl}" target="_blank" rel="noopener">Add to my calendar</a>`
-        : "";
-      const summary = `${sel.day.weekday} ${sel.day.day} ${sel.day.month}, ${fmtHour(sel.hour)}:00 to ${fmtHour(sel.hour + 1)}:00 WIB · ${fmt}.`;
-      const notice = result.sample
-        ? `<p class="proto" style="margin-top:16px">Prototype: nothing was actually booked.</p>`
-        : "";
-      pick.innerHTML = `<div class="done"><h3>Request received</h3><p>${summary} We’ll confirm by email at ${email}.</p>${calLink}${notice}</div>`;
+      if (errEl) errEl.hidden = true;
+      goBtn.disabled = true;
+      goBtn.textContent = "Submitting request...";
+
+      try {
+        const fd = new FormData(form);
+        const fmt = String(fd.get("fmt") ?? "");
+        const result = await submitBooking({
+          date: sel.day.iso,
+          hour: sel.hour,
+          name: String(fd.get("name") ?? ""),
+          email: String(fd.get("email") ?? ""),
+          company: String(fd.get("company") ?? ""),
+          format: fmt,
+          topic: String(fd.get("topic") ?? ""),
+          notes: String(fd.get("msg") ?? ""),
+        });
+        if (!result.ok) {
+          throw new Error(result.message || "Could not complete booking.");
+        }
+        const email = String(fd.get("email") ?? "").replace(/[<>&"]/g, "");
+        const calLink = result.calendarUrl
+          ? `<a class="btn s" href="${result.calendarUrl}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>`
+          : "";
+        const summary = `${sel.day.weekday} ${sel.day.day} ${sel.day.month}, ${fmtHour(sel.hour)}:00 to ${fmtHour(sel.hour + 1)}:00 WIB · ${fmt}.`;
+        const notice = result.sample
+          ? `<p class="sample-note">Sample mode: no calendar invite was sent yet.</p>`
+          : "";
+        pick.innerHTML = `<div class="done-state"><h3>Demo request received</h3><p>${summary} We’ll confirm by email at ${email}.</p>${calLink}${notice}</div>`;
+      } catch {
+        if (errEl) {
+          errEl.textContent = "Something went wrong submitting your request. Please try again or email info@klaudsense.co.id.";
+          errEl.hidden = false;
+        }
+        update();
+      }
     });
 
-    void getAvailability().then((av) => renderDays(av.days));
+    getAvailability()
+      .then((av) => {
+        if (sampleNote) sampleNote.hidden = !av.sample;
+        renderDays(av.days);
+      })
+      .catch(() => {
+        daysEl.innerHTML = '<span class="state-msg">Unable to load availability right now. Please email info@klaudsense.co.id.</span>';
+      });
   }
 </script>

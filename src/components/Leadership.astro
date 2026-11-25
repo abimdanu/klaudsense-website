@@ -1,0 +1,189 @@
+---
+const photos = [
+  {
+    name: "Tienniwaty",
+    role: "Co-Founder & Managing Director",
+    tilt: "-4deg",
+    shiftY: "10px",
+  },
+  {
+    name: "Roy Adrianto",
+    role: "Co-Founder & Director of Technology",
+    tilt: "2.5deg",
+    shiftY: "-14px",
+  },
+  {
+    name: "Andreas Barli",
+    role: "Co-Founder",
+    tilt: "-2deg",
+    shiftY: "16px",
+  },
+  {
+    name: null,
+    role: null,
+    tilt: "3.5deg",
+    shiftY: "-8px",
+  },
+];
+---
+<section class="leadership-section" id="about">
+  <div class="wrap leadership-grid">
+    <div class="photo-scatter" aria-label="Klaudsense leadership photos">
+      {photos.map((p, idx) => (
+        <figure
+          class:list={["scatter-frame", `frame-${idx + 1}`]}
+          style={`--tilt: ${p.tilt}; --shift-y: ${p.shiftY};`}
+          tabindex="0"
+        >
+          <div
+            class="photo-placeholder"
+            role="img"
+            aria-label={p.name ? `Photo placeholder for ${p.name}` : "Team and event photo placeholder"}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" />
+              <circle cx="8.5" cy="9.5" r="1.5" />
+              <path d="m21 15-5-4.5L7 20" />
+            </svg>
+            <span>[Photo]</span>
+          </div>
+          {p.name && (
+            <figcaption class="photo-caption">
+              <strong>{p.name}</strong>
+              <span>{p.role}</span>
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+
+    <div class="leadership-copy">
+      <h2>The people behind Klaudsense</h2>
+      <p class="lead">
+        Practitioners with over 20 years of experience leading cloud, cybersecurity, and enterprise IT transformations across Indonesia.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .leadership-section {
+    background: var(--surface);
+  }
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .photo-scatter {
+    display: flex;
+    align-items: center;
+    padding: 28px 12px;
+  }
+  .scatter-frame {
+    margin: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 10px 10px 14px;
+    box-shadow: var(--shadow-card);
+    transform: translateY(var(--shift-y)) rotate(var(--tilt));
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+  }
+  .scatter-frame + .scatter-frame {
+    margin-left: -24px;
+  }
+  .frame-1 { z-index: 2; }
+  .frame-2 { z-index: 3; }
+  .frame-3 { z-index: 4; }
+  .frame-4 { z-index: 1; padding-bottom: 10px; }
+
+  .scatter-frame:hover,
+  .scatter-frame:focus-visible {
+    z-index: 10;
+    transform: translateY(-10px) rotate(0deg) scale(1.04);
+    box-shadow: var(--shadow-float);
+    border-color: var(--link);
+  }
+  .photo-placeholder {
+    aspect-ratio: 4 / 4.4;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--surface-low), var(--surface-high));
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font: 600 13px/1.2 var(--font-body);
+  }
+  .photo-caption {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+  }
+  .photo-caption strong {
+    font: 600 13.5px/1.25 var(--font-display);
+    color: var(--ink);
+  }
+  .photo-caption span {
+    font: 400 11.5px/1.35 var(--font-body);
+    color: var(--muted);
+  }
+  .leadership-copy {
+    text-align: left;
+  }
+  .leadership-copy h2 {
+    max-width: 14ch;
+  }
+  .leadership-copy .lead {
+    max-width: 40ch;
+  }
+
+  @media (max-width: 960px) {
+    .leadership-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .photo-scatter {
+      max-width: 680px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .leadership-copy h2 {
+      max-width: 20ch;
+    }
+    .leadership-copy .lead {
+      max-width: 56ch;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .photo-scatter {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 8px 4px;
+    }
+    .scatter-frame + .scatter-frame {
+      margin-left: 0;
+    }
+    .scatter-frame {
+      transform: rotate(calc(var(--tilt) * 0.45));
+    }
+    .scatter-frame:hover,
+    .scatter-frame:focus-visible {
+      transform: translateY(-4px) rotate(0deg) scale(1.02);
+    }
+    .photo-placeholder {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+</style>

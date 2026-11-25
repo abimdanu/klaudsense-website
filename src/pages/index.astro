@@ -2,24 +2,20 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import ProductSlider from "../components/ProductSlider.astro";
+import LogomarkJourney from "../components/LogomarkJourney.astro";
 import WhyKlaudsense from "../components/WhyKlaudsense.astro";
-import Approach from "../components/Approach.astro";
-import About from "../components/About.astro";
+import PartnerConveyor from "../components/PartnerConveyor.astro";
+import Leadership from "../components/Leadership.astro";
 import Contact from "../components/Contact.astro";
 ---
 <BaseLayout home>
   <main id="top">
     <Hero />
-    <section id="solutions">
-      <div class="wrap">
-        <h2 style="max-width:22ch">Time to switch to AI-driven growth</h2>
-        <p class="lead">Customer expectations keep rising, and systems built for a different era can’t keep up. We bring cloud, AI, and cybersecurity together to build the foundations for what comes next.</p>
-        <ProductSlider />
-      </div>
-    </section>
+    <ProductSlider />
+    <LogomarkJourney />
     <WhyKlaudsense />
-    <Approach />
-    <About />
+    <PartnerConveyor />
+    <Leadership />
     <Contact />
   </main>
 </BaseLayout>

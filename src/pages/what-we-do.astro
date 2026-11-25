@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProductBlock from "../components/ProductBlock.astro";
+import HowWeDoIt from "../components/HowWeDoIt.astro";
 import { getCollection } from "astro:content";
 
 const products = (await getCollection("products")).sort((a, b) => a.data.order - b.data.order);
@@ -8,25 +9,146 @@ const products = (await getCollection("products")).sort((a, b) => a.data.order -
 <BaseLayout
   home={false}
   title="What We Do | Klaudsense"
-  description="Building the foundations for modern, intelligent, and secure businesses. Cloud, AI, and cybersecurity brought together."
+  description="Building the foundations for modern, intelligent, and secure businesses. AI applications, cloud transformation, and cybersecurity brought together."
 >
   <main id="what-we-do">
-    <section class="pg">
-      <div class="wrap">
+    <section class="wwd-hero">
+      <div class="wwd-glow" aria-hidden="true"></div>
+      <div class="wrap wwd-intro">
         <h1>What we do</h1>
-        <p class="lead" style="font-size:20px">Building the foundations for modern, intelligent, and secure businesses.</p>
-        <p class="lead">Technology decisions rarely exist in isolation. Cloud, artificial intelligence, and cybersecurity are closely connected, and need a coordinated approach rather than separate initiatives. Klaudsense brings these capabilities together to help organizations modernize, strengthen resilience, and create long-term value.</p>
-        <div class="prods">
-          {products.map((p, i) => <ProductBlock product={p} index={i} />)}
-        </div>
+        <p class="wwd-sub">
+          Building the foundations for modern, intelligent, and secure businesses.
+        </p>
+        <p class="wwd-body">
+          Technology decisions rarely exist in isolation. Artificial intelligence, cloud infrastructure, and cybersecurity are closely connected, and work best as a coordinated strategy rather than separate initiatives.
+        </p>
       </div>
     </section>
-    <section class="alt">
+
+    <section class="wwd-products">
+      <div class="wrap prods-stack">
+        {products.map((p, i) => <ProductBlock product={p} index={i} />)}
+      </div>
+    </section>
+
+    <HowWeDoIt />
+
+    <section class="wwd-closing">
       <div class="wrap">
-        <h2>Every organization’s priorities are different</h2>
-        <p class="lead">We begin by understanding your business, your objectives, and the challenges you’re looking to solve. From there, we help define the path forward.</p>
-        <p style="margin-top:28px"><a class="btn p" href="/#contact">Book a demo</a></p>
+        <div class="closing-banner">
+          <div class="closing-glow" aria-hidden="true"></div>
+          <div class="closing-content">
+            <h2>Every organization’s priorities are different</h2>
+            <p class="lead closing-lead">
+              We begin by understanding your business, your objectives, and the challenges you’re looking to solve. From there, we help define the path forward.
+            </p>
+            <a class="btn p" href="/#contact">Book a demo</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 </BaseLayout>
+
+<style>
+  .wwd-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(144px + env(safe-area-inset-top, 0px)) 0 56px;
+    background: var(--bg);
+  }
+  .wwd-glow {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(880px, 100vw);
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(33, 108, 253, 0.14), rgba(111, 52, 253, 0.08) 50%, transparent 75%);
+    filter: blur(48px);
+    pointer-events: none;
+  }
+  .wwd-intro {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .wwd-sub {
+    margin: 16px 0 12px;
+    font: 500 clamp(18px, 2vw, 22px)/1.45 var(--font-body);
+    color: var(--ink);
+    max-width: 48ch;
+  }
+  .wwd-body {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16.5px;
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+  .wwd-products {
+    padding: 24px 0 96px;
+    background: var(--bg);
+  }
+  .prods-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .wwd-closing {
+    background: var(--bg);
+  }
+  .closing-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 64px 36px;
+    background: linear-gradient(135deg, var(--surface-container) 0%, var(--surface-low) 55%, var(--surface) 100%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+  }
+  .closing-glow {
+    position: absolute;
+    right: -96px;
+    top: -96px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(33, 108, 253, 0.16), transparent 70%);
+    pointer-events: none;
+  }
+  .closing-content {
+    position: relative;
+    z-index: 1;
+    max-width: 60ch;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .closing-lead {
+    margin: 0 0 8px;
+    text-align: center;
+  }
+  @media (max-width: 768px) {
+    .wwd-hero {
+      padding: calc(116px + env(safe-area-inset-top, 0px)) 0 40px;
+    }
+    .wwd-products {
+      padding: 16px 0 64px;
+    }
+    .prods-stack {
+      gap: 28px;
+    }
+    .closing-banner {
+      padding: 44px 22px;
+      border-radius: 24px;
+    }
+  }
+</style>

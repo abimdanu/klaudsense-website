@@ -1,60 +1,84 @@
-# Klaudsense Design System (v0.3)
+# Klaudsense Design System (v0.4)
 
-## Personality
+## Personality & Liveliness Dial
 Trustworthy, modern, calm-confident. Enterprise-safe, not stuffy.
+- Dial: `ENERGY 2 / RHYTHM 3 / MOTION 2`
 
 ## Color
-| Token | Light | Dark |
+Defined once in `src/styles/global.css` under `:root` and `:root[data-theme="dark"]`
+(never OS-bound Tailwind `dark:` classes).
+
+| Token | Light | Dark (`data-theme="dark"`) |
 |---|---|---|
-| --blue (primary) | #216CFD | #216CFD |
-| --violet (secondary) | #6F34FD | #6F34FD |
-| --grad | linear-gradient(135deg, #216CFD, #6F34FD) | same |
-| --bg | #FFFFFF | #0B1020 |
-| --surface | #F6F8FF | #0F1630 |
-| --card | #FFFFFF | #111A33 |
-| --ink | #0B1020 | #F5F7FF |
-| --muted | #5B6580 | #A9B2CC |
-| --line | #E3E8F5 | #243055 |
-| --link | #1A56D6 | #8FB2FF |
+| `--blue` | `#216CFD` | `#216CFD` |
+| `--violet` | `#6F34FD` | `#6F34FD` |
+| `--grad` | `linear-gradient(135deg, #216CFD, #6F34FD)` | same |
+| `--bg` | `#FFFFFF` | `#0B1020` |
+| `--surface` | `#F6F8FF` | `#0F1630` |
+| `--surface-low` | `#F3F3FF` | `#121B38` |
+| `--surface-container` | `#EBEDFF` | `#162042` |
+| `--surface-high` | `#E3E7FE` | `#1C2951` |
+| `--card` | `#FFFFFF` | `#111A33` |
+| `--ink` | `#0B1020` | `#F5F7FF` |
+| `--muted` | `#5B6580` | `#A9B2CC` |
+| `--line` | `#E3E8F5` | `#243055` |
+| `--link` | `#1A56D6` | `#8FB2FF` |
+| `--primary-text` | `#0054D4` | `#8FB2FF` |
+| `--secondary-text` | `#5700E2` | `#CDBDFF` |
+| `--badge-blue-bg` / `fg` | `#DAE1FF` / `#003FA4` | `#162856` / `#C4D4FF` |
+| `--badge-violet-bg` / `fg` | `#E8DEFF` / `#4F00D0` | `#261B58` / `#E2D6FF` |
+| `--logomark-dim` | `#C7CEE6` | `#2A365C` |
 
-Product block gradients (white text on all):
-- Klaudsense Assist: #216CFD -> #6F34FD
-- Cloud Services: #0B3FB0 -> #216CFD
-- Cyber Security: #3B1FA8 -> #6F34FD
-- AI Applications: #5B2BE0 -> #A23BEA
-
-Contrast: white on #216CFD is about 4.5:1, so use bold or large text on blue.
+Product block gradients (`#FFFFFF` text on all, verified >= 4.5:1 WCAG AA):
+- AI Applications for Business (flagship): `#5B2BE0 -> #A23BEA`
+- Cloud Services: `#0B3FB0 -> #216CFD`
+- Cyber Security: `#3B1FA8 -> #6F34FD`
 
 ## Theme
-Moon/sun icon button (no text). Default follows the system setting; manual choice
-is stored in localStorage. Logo swaps automatically (dark-text on light, white on dark).
+Moon/sun icon button (no text, 44x44px). Default follows the system setting; manual
+choice is stored in `localStorage` and applied to `<html data-theme="...">` before first
+paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on dark).
 
-## Typography (self-hosted, no CDN)
-- **Clash Grotesk** (display; base font of the Klaudsense logo): hero, section titles,
-  product names, any large or standout text. Weights 500, 600, 700.
-- **Inter** (body and UI): descriptions, buttons such as "Book a demo", nav, forms,
-  captions, small text. Weights 400, 500, 600.
+## Typography & Alignment (self-hosted, no CDN)
+- **Clash Grotesk** (`--font-display`): hero, section titles, product names, large
+  standout text. Weights 500, 600, 700.
+- **Inter** (`--font-body`): descriptions, buttons ("Book a demo"), nav, forms,
+  captions, small UI text. Weights 400, 500, 600.
 - Files: `public/fonts/*.woff2`, declared in `src/styles/fonts.css`, `font-display: swap`.
-- Tokens: `--font-display`, `--font-body`, each with a system fallback stack.
-- Sentence case, left-aligned.
+- Centered section titles are allowed where the Stitch layout specifies them; all body
+  and card text stays left-aligned.
+- Sentence case everywhere. **No** eyebrow pills or small uppercase category labels.
 
 ## Shape and spacing
-Radius 24px product boxes and slider, 20px picker, 999px pills. Max width 1200px.
-Section padding 96px desktop / 64px mobile.
+- Deliberate radius hierarchy: `999px` buttons and chips, `24px`–`28px` feature/product
+  cards, `16px`–`20px` inner sub-cards, `12px` form inputs/selects/textareas.
+- Max width `1200px` (`32px` desktop horizontal padding, `16px` mobile).
+- Section padding `96px` desktop / `64px` mobile. Minimum interactive tap target `44px`.
 
 ## Components
-- Buttons: primary gradient pill; secondary outlined pill; white pill on colored panels.
-- Hero chat demo: user bubbles blue, bot bubbles on --surface, source line under answers.
-- Product slider: scroll-snap, two halves (text left, illustration right), arrows + dots.
-- Product blocks (What We Do): colored name panel 1.6fr vs points panel 1fr,
-  alternating sides, dots colored per product.
-- Booking picker: day chips, slot chips (taken slots struck through), selected state uses gradient.
+- **Buttons**: primary gradient pill (`.btn.p`), secondary surface pill (`.btn.s`),
+  white pill on gradient banners (`.btn.on-color`).
+- **Hero chat preview** (`ChatDemo.astro`): titled "Your AI Assistant (Soon)", sample
+  enterprise Q&A with document source badges.
+- **Product showcase** (`ProductSlider.astro`): center-stage peek carousel with
+  cross-fading backdrop, active card elevated, capability scope visual panel on right.
+- **Logomark journey** (`LogomarkJourney.astro`, Home only): uses
+  `public/brand/Klaudsense_Logomark.svg` masked in dim vs. `#216CFD -> #6F34FD`
+  gradient layers, lighting progressively across steps 1 to 4 with non-overlapping
+  popovers on desktop and a vertical curved path on mobile.
+- **Product blocks** (`ProductBlock.astro`, `/what-we-do`): alternating `7fr / 5fr`
+  gradient banner + card-styled capability list.
+- **How we do it** (`HowWeDoIt.astro`, `/what-we-do` only): 4-step vertical timeline
+  with scroll-linked gradient rail and key outcome boxes.
+- **Leadership** (`Leadership.astro`): horizontally scattered 4-photo overlapping stack
+  lifting on hover/focus, paired with editorial headline and summary.
+- **Partner conveyor** (`PartnerConveyor.astro`): edge-masked marquee of
+  `[Partner logo]` slots with hover/focus pause, Pause/Play button, and reduced-motion
+  fallback.
+- **Booking picker** (`BookingPicker.astro`): WIB weekday + hour chips, labeled form
+  fields, loading/error/confirmation states.
 
-## Logo
-Files: white wordmark (dark backgrounds), dark-text wordmark (light backgrounds; the
-prototype uses a generated version, replace with the official file). Gradient swoosh
-and dot are never recolored. Favicon: swoosh + dot only.
-
-## Imagery
-Slider uses placeholder line illustrations (cloud, shield, network). Replace with real
-photography or branded art when available.
+## Logo & Imagery
+- Brand files in `public/brand/`: `logo-light.svg` (dark wordmark), `logo-dark.svg`
+  (white wordmark), `Klaudsense_Logomark.svg` (swoosh + dot), and `public/favicon.svg`.
+- Placeholders are explicitly labeled (`[Partner logo]`, `[Photo]`). No stock imagery.

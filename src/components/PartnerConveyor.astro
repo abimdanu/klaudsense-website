@@ -1,0 +1,173 @@
+---
+const placeholders = Array.from({ length: 6 }, () => "[Partner logo]");
+---
+<section class="conveyor-section" aria-label="Partners and clients">
+  <div class="wrap conveyor-head">
+    <p class="conveyor-title">Trusted by and partnered with</p>
+    <button
+      type="button"
+      class="conveyor-toggle"
+      id="conveyor-toggle"
+      aria-pressed="false"
+      aria-label="Pause partner logo scroll"
+    >
+      <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+      </svg>
+      <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4" />
+      </svg>
+      <span id="conveyor-toggle-text">Pause</span>
+    </button>
+  </div>
+
+  <div class="conveyor-mask" id="conveyor-root">
+    <div class="conveyor-track">
+      <ul class="conveyor-group">
+        {placeholders.map((label) => (
+          <li class="partner-slot">{label}</li>
+        ))}
+      </ul>
+      <ul class="conveyor-group" aria-hidden="true">
+        {placeholders.map((label) => (
+          <li class="partner-slot">{label}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .conveyor-section {
+    padding: 44px 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .conveyor-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .conveyor-title {
+    margin: 0;
+    font: 600 15px/1.4 var(--font-body);
+    color: var(--muted);
+    text-align: center;
+  }
+  .conveyor-toggle {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 500 13px/1 var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .conveyor-toggle:hover {
+    background: var(--surface-container);
+    border-color: var(--muted);
+  }
+  .conveyor-toggle .icon-play {
+    display: none;
+  }
+  .conveyor-toggle[aria-pressed="true"] .icon-pause {
+    display: none;
+  }
+  .conveyor-toggle[aria-pressed="true"] .icon-play {
+    display: block;
+  }
+  .conveyor-mask {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+  .conveyor-track {
+    display: flex;
+    width: max-content;
+    animation: partner-marquee 30s linear infinite;
+  }
+  .conveyor-mask:hover .conveyor-track,
+  .conveyor-mask:focus-within .conveyor-track,
+  .conveyor-mask.paused .conveyor-track {
+    animation-play-state: paused;
+  }
+  .conveyor-group {
+    list-style: none;
+    margin: 0;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .partner-slot {
+    min-width: 156px;
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    font: 500 13.5px/1 var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  @keyframes partner-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .conveyor-toggle {
+      display: none;
+    }
+    .conveyor-mask {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .conveyor-track {
+      width: 100%;
+      animation: none;
+      justify-content: center;
+    }
+    .conveyor-group[aria-hidden="true"] {
+      display: none;
+    }
+    .conveyor-group {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1200px;
+      padding: 4px 16px;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById("conveyor-toggle") as HTMLButtonElement | null;
+  const label = document.getElementById("conveyor-toggle-text");
+  const root = document.getElementById("conveyor-root");
+  if (btn && root && label) {
+    btn.addEventListener("click", () => {
+      const paused = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Resume partner logo scroll" : "Pause partner logo scroll");
+      label.textContent = paused ? "Play" : "Pause";
+      root.classList.toggle("paused", paused);
+    });
+  }
+</script>
