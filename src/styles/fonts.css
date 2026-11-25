@@ -1,7 +1,4 @@
-/* Self-hosted fonts. The .woff2 files are expected in /public/fonts/.
-   If a file is missing it 404s at runtime and the browser falls back to the
-   system stack declared in each @font-face's font-family — the build never breaks.
-   TODO: add the real files (see README summary). */
+/* Self-hosted Clash Grotesk (display) and Inter (body/UI) from /public/fonts/. */
 @font-face {
   font-family: "Clash Grotesk";
   font-style: normal;

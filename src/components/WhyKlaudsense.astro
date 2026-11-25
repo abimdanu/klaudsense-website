@@ -1,22 +1,187 @@
 ---
 const items = [
-  { title: "Trusted & expert advisor", body: "We measure success by your outcomes, not by what we can sell." },
-  { title: "Vendor neutral", body: "We recommend the technologies that best fit your business needs." },
-  { title: "Enterprise experience", body: "Our team has led technology transformations across Indonesia for over 20 years." },
-  { title: "Tailored solution", body: "Every roadmap is designed around your business, goals, and stage of growth." },
-  { title: "Cloud, AI, and security in one strategy", body: "A connected approach instead of managing multiple disconnected vendors." },
+  {
+    title: "Trusted & expert advisor",
+    body: "We measure success by your outcomes, not by what we can sell.",
+    icon: "advisor",
+  },
+  {
+    title: "Vendor neutral",
+    body: "We recommend the technologies that best fit your business needs, independent of vendor quotas.",
+    icon: "balance",
+  },
+  {
+    title: "Enterprise experience",
+    body: "Our team has led technology transformations across Indonesia for over 20 years.",
+    icon: "building",
+  },
+  {
+    title: "Tailored solution",
+    body: "Every roadmap is designed around your business, goals, and stage of growth.",
+    icon: "sliders",
+  },
+  {
+    title: "Cloud, AI, and security in one strategy",
+    body: "A connected approach instead of managing multiple disconnected vendors.",
+    icon: "connected",
+    wide: true,
+  },
 ];
 ---
-<section class="why alt">
+<section class="why-section alt" id="why-klaudsense">
   <div class="wrap">
-    <h2>Why Klaudsense</h2>
-    <div>
-      {items.map((it, i) => (
-        <div class="item" style={i === 0 ? "border-top:0;padding-top:0" : undefined}>
-          <h3>{it.title}</h3>
-          <p>{it.body}</p>
-        </div>
+    <div class="why-head">
+      <h2>Why Klaudsense</h2>
+      <p class="lead why-lead">
+        Independent technology advisory built around your business priorities, clear accountability, and long-term fit.
+      </p>
+    </div>
+
+    <div class="why-grid">
+      {items.map((it) => (
+        <article class:list={["why-card", { "why-card-wide": it.wide }]}>
+          <div class="why-card-body">
+            <span class:list={["why-icon", { "why-icon-grad": it.wide }]} aria-hidden="true">
+              {it.icon === "advisor" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              )}
+              {it.icon === "balance" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18M5 8l7-3 7 3M3 14l3-6 3 6a3 3 0 0 1-6 0ZM15 14l3-6 3 6a3 3 0 0 1-6 0Z" />
+                </svg>
+              )}
+              {it.icon === "building" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" /><path d="M9 6h2M13 6h2M9 10h2M13 10h2M9 14h2M13 14h2M9 22v-4h6v4" />
+                </svg>
+              )}
+              {it.icon === "sliders" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+                  <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+                  <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" />
+                </svg>
+              )}
+              {it.icon === "connected" && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="3" /><circle cx="5" cy="19" r="3" /><circle cx="19" cy="19" r="3" />
+                  <path d="M10.5 7.6 6.5 16.4M13.5 7.6l4 8.8M8 19h8" />
+                </svg>
+              )}
+            </span>
+            <h3>{it.title}</h3>
+            <p>{it.body}</p>
+          </div>
+          {it.wide && (
+            <div class="why-card-cta">
+              <a class="btn p" href="#contact">Book a demo</a>
+            </div>
+          )}
+        </article>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .why-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  .why-lead {
+    text-align: center;
+    max-width: 54ch;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .why-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .why-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(33, 108, 253, 0.35);
+  }
+  .why-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .why-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--badge-blue-bg);
+    color: var(--badge-blue-fg);
+    display: grid;
+    place-items: center;
+  }
+  .why-icon-grad {
+    background: var(--grad);
+    color: #FFFFFF;
+  }
+  .why-card h3 {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.28;
+  }
+  .why-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .why-card-wide {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+  }
+  .why-card-wide .why-card-body {
+    max-width: 44ch;
+  }
+  .why-card-cta {
+    flex-shrink: 0;
+  }
+  @media (max-width: 960px) {
+    .why-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .why-card-wide {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 640px) {
+    .why-grid {
+      grid-template-columns: 1fr;
+    }
+    .why-card {
+      padding: 24px;
+    }
+    .why-card-wide {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .why-card-cta,
+    .why-card-cta .btn {
+      width: 100%;
+    }
+  }
+</style>

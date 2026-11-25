@@ -2,48 +2,210 @@
 import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
-// On the home page the section links are same-page anchors (#approach); on /what-we-do
-// they point at the home page sections (/#approach) so they work from either route.
-interface Props { home?: boolean; }
+interface Props {
+  home?: boolean;
+}
 const { home = true } = Astro.props;
-const approach = home ? "#approach" : "/#approach";
 const about = home ? "#about" : "/#about";
 const contact = home ? "#contact" : "/#contact";
 const links = [
-  { label: "Home", href: "/" },
-  { label: "What We Do", href: "/what-we-do" },
-  { label: "Our Approach", href: approach },
-  { label: "About Us", href: about },
-  { label: "Contact", href: contact },
+  { label: "Home", href: "/", current: home },
+  { label: "What We Do", href: "/what-we-do", current: !home },
+  { label: "About Us", href: about, current: false },
+  { label: "Contact", href: contact, current: false },
 ];
 ---
-<header class="nav">
+<header class="site-nav">
   <div class="wrap nav-bar">
     <Logo />
     <nav class="nav-links" aria-label="Primary">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      {links.map((l) => (
+        <a
+          href={l.href}
+          class:list={["nav-link", { active: l.current }]}
+          aria-current={l.current ? "page" : undefined}
+        >
+          {l.label}
+        </a>
+      ))}
     </nav>
     <div class="nav-actions">
       <ThemeToggle />
       <a class="btn p nav-cta" href={contact}>Book a demo</a>
-      <button class="hamburger" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      <button
+        class="menu-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-mobile"
+      >
+        <svg class="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+        <span>Menu</span>
       </button>
     </div>
   </div>
   <nav class="mobile-menu" id="nav-mobile" aria-label="Mobile">
-    {links.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a class="btn p" href={contact}>Book a demo</a>
+    {links.map((l) => (
+      <a
+        href={l.href}
+        class:list={["mobile-link", { active: l.current }]}
+        aria-current={l.current ? "page" : undefined}
+      >
+        {l.label}
+      </a>
+    ))}
+    <a class="btn p mobile-cta" href={contact}>Book a demo</a>
   </nav>
 </header>
+
+<style>
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: var(--navbg);
+    backdrop-filter: blur(12px);
+    padding-top: env(safe-area-inset-top, 0px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 1px 10px rgba(11, 16, 32, 0.04);
+  }
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    gap: 16px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--muted);
+    font: 500 15px/1 var(--font-body);
+    transition: color 0.16s ease, background-color 0.16s ease;
+  }
+  .nav-link:hover {
+    color: var(--ink);
+    background: var(--surface-low);
+  }
+  .nav-link.active {
+    color: var(--primary-text);
+    font-weight: 600;
+    background: var(--surface-low);
+  }
+  .nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .menu-toggle {
+    display: none;
+    min-height: 44px;
+    padding: 0 14px;
+    gap: 7px;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-low);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 600 14px/1 var(--font-body);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .menu-toggle:hover {
+    background: var(--surface-container);
+    border-color: var(--muted);
+  }
+  .menu-toggle .icon-close {
+    display: none;
+  }
+  .menu-toggle[aria-expanded="true"] .icon-open {
+    display: none;
+  }
+  .menu-toggle[aria-expanded="true"] .icon-close {
+    display: block;
+  }
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 24px 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+  }
+  .mobile-menu.open {
+    display: flex;
+  }
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 8px;
+    text-decoration: none;
+    color: var(--ink);
+    font: 500 16px/1.3 var(--font-body);
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-link.active {
+    color: var(--primary-text);
+    font-weight: 600;
+  }
+  .mobile-link:hover {
+    color: var(--primary-text);
+  }
+  .mobile-cta {
+    margin-top: 14px;
+    align-self: flex-start;
+  }
+  @media (max-width: 900px) {
+    .nav-bar {
+      height: 72px;
+    }
+    .nav-links,
+    .nav-cta {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 640px) {
+    .mobile-menu {
+      padding: 12px 16px 22px;
+    }
+    .mobile-cta {
+      width: 100%;
+    }
+  }
+</style>
+
 <script>
-  const toggle = document.getElementById("nav-toggle");
+  const toggle = document.getElementById("nav-toggle") as HTMLButtonElement | null;
   const menu = document.getElementById("nav-mobile");
   if (toggle && menu) {
-    const setOpen = (open: boolean) => {
+    const setOpen = (open: boolean, returnFocus = false) => {
       toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       menu.classList.toggle("open", open);
+      if (!open && returnFocus) toggle.focus();
     };
     toggle.addEventListener("click", () => {
       const open = toggle.getAttribute("aria-expanded") === "true";
@@ -51,9 +213,11 @@ const links = [
     });
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false, true);
+      }
     });
-    const mq = matchMedia("(min-width: 900px)");
+    const mq = matchMedia("(min-width: 901px)");
     mq.addEventListener("change", (e) => {
       if (e.matches) setOpen(false);
     });

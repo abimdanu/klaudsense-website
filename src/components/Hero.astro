@@ -2,15 +2,133 @@
 import ChatDemo from "./ChatDemo.astro";
 ---
 <section class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Transforming Legacy Into Intelligence</h1>
-      <p>Helping organizations and businesses modernize their technology landscape through cloud transformation, AI adoption, and cybersecurity advisory.</p>
-      <div class="cta">
+  <div class="hero-backdrop" aria-hidden="true">
+    <div class="orb orb-left"></div>
+    <div class="orb orb-right"></div>
+    <svg class="hero-contour" viewBox="0 0 1440 560" fill="none" preserveAspectRatio="none">
+      <path d="M-80 490 C 320 470, 760 340, 1520 70" stroke="url(#hero-line-grad)" stroke-width="1.5" stroke-opacity="0.22" />
+      <path d="M-40 540 C 420 510, 880 390, 1540 150" stroke="url(#hero-line-grad)" stroke-width="1" stroke-opacity="0.14" />
+      <defs>
+        <linearGradient id="hero-line-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#216CFD" />
+          <stop offset="100%" stop-color="#6F34FD" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>
+        Transforming Legacy <span class="hero-accent">Into Intelligence</span>
+      </h1>
+      <p class="hero-sub">
+        Helping organizations and businesses modernize their technology landscape through cloud transformation, AI adoption, and cybersecurity advisory.
+      </p>
+      <div class="hero-cta">
         <a class="btn p" href="#contact">Book a demo</a>
         <a class="btn s" href="/what-we-do">Explore what we do</a>
       </div>
     </div>
-    <ChatDemo />
+
+    <div class="hero-demo">
+      <ChatDemo />
+    </div>
   </div>
 </section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(144px + env(safe-area-inset-top, 0px)) 0 96px;
+    background: var(--bg);
+  }
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+  }
+  .orb-left {
+    top: -120px;
+    left: -140px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(33, 108, 253, 0.16) 0%, rgba(111, 52, 253, 0.06) 60%, transparent 100%);
+  }
+  .orb-right {
+    top: 12%;
+    right: -120px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(111, 52, 253, 0.16) 0%, rgba(33, 108, 253, 0.08) 55%, transparent 100%);
+  }
+  :root[data-theme="dark"] .orb-left {
+    background: radial-gradient(circle, rgba(33, 108, 253, 0.24) 0%, rgba(111, 52, 253, 0.08) 65%, transparent 100%);
+  }
+  :root[data-theme="dark"] .orb-right {
+    background: radial-gradient(circle, rgba(111, 52, 253, 0.24) 0%, rgba(33, 108, 253, 0.1) 60%, transparent 100%);
+  }
+  .hero-contour {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-copy h1 {
+    font-size: clamp(38px, 5.2vw, 60px);
+    line-height: 1.08;
+    max-width: 15ch;
+  }
+  .hero-accent {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: clamp(16.5px, 1.6vw, 18.5px);
+    line-height: 1.6;
+    max-width: 50ch;
+    margin: 22px 0 32px;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-demo {
+    display: flex;
+    justify-content: flex-end;
+  }
+  @media (max-width: 960px) {
+    .hero {
+      padding: calc(116px + env(safe-area-inset-top, 0px)) 0 64px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .hero-copy h1 {
+      max-width: 18ch;
+    }
+    .hero-demo {
+      justify-content: stretch;
+    }
+  }
+</style>

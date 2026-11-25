@@ -1,57 +1,218 @@
 ---
-// Interactive placeholder for Klaudsense Assist. Suggestion buttons post a user bubble,
-// then a bot bubble with a canned answer and a "Source: <document>" line (like the real
-// product citing its knowledge base). Sample KB only; not a real assistant.
+// Interactive knowledge-base assistant preview card in the hero.
 ---
-<div class="chat" aria-label="Interactive chatbot example">
-  <header>
-    <div class="dot"></div>
-    <div>
-      <b>Klaudsense Assist</b>
-      <small>Answers only from your knowledge base</small>
+<div class="chat-card" aria-label="Interactive AI assistant preview">
+  <header class="chat-header">
+    <div class="chat-mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <path d="M8 9h8M8 13h5" />
+      </svg>
+    </div>
+    <div class="chat-titles">
+      <strong class="chat-title">Your AI Assistant (Soon)</strong>
+      <span class="chat-subtitle">Answers grounded in your own documents</span>
     </div>
   </header>
-  <div class="msgs" id="chat-msgs" aria-live="polite">
-    <div class="m b">Hi! Ask me anything. Try one of the questions below.</div>
+
+  <div class="chat-msgs" id="chat-msgs" aria-live="polite">
+    <div class="msg msg-user">How do we keep customer data private when deploying an internal AI assistant?</div>
+    <div class="msg msg-bot">
+      <p>Documents stay inside your private cloud boundary, indexed with role-based access so staff only retrieve answers from files they are authorized to read.</p>
+      <span class="msg-source">Source: Enterprise-AI-Governance-Guide.pdf, p. 4</span>
+    </div>
   </div>
-  <div class="sug" id="chat-sug">
-    <button type="button">Can I return a custom sofa?</button>
-    <button type="button">How long is delivery to Surabaya?</button>
-    <button type="button">Do you offer installments?</button>
+
+  <div class="chat-prompts">
+    <span class="prompts-label">Try a sample question:</span>
+    <div class="prompts-list" id="chat-sug">
+      <button type="button">How do you stay vendor neutral?</button>
+      <button type="button">Can it cite internal SOPs?</button>
+      <button type="button">Where do we start if our systems are legacy?</button>
+    </div>
   </div>
-  <p class="note">Example knowledge base: a furniture retailer. Illustration only.</p>
+
+  <p class="chat-note">Sample preview for illustration. Not connected to a live model.</p>
 </div>
+
+<style>
+  .chat-card {
+    width: 100%;
+    max-width: 500px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-float);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chat-mark {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+  }
+  .chat-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .chat-title {
+    font: 600 16px/1.3 var(--font-display);
+    color: var(--ink);
+  }
+  .chat-subtitle {
+    font: 500 12.5px/1.3 var(--font-body);
+    color: var(--muted);
+  }
+  .chat-msgs {
+    min-height: 208px;
+    max-height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 4px;
+  }
+  .chat-msgs :global(.msg) {
+    max-width: 90%;
+    padding: 12px 15px;
+    border-radius: 18px;
+    font: 400 14px/1.55 var(--font-body);
+  }
+  .chat-msgs :global(.msg p) {
+    margin: 0;
+  }
+  .chat-msgs :global(.msg-user) {
+    align-self: flex-end;
+    background: #1A56D6;
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+    font-weight: 500;
+  }
+  .chat-msgs :global(.msg-bot) {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+  }
+  .chat-msgs :global(.msg-source) {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--surface-container);
+    color: var(--primary-text);
+    font: 500 12px/1.4 var(--font-body);
+  }
+  .chat-prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .prompts-label {
+    font: 500 12.5px/1.3 var(--font-body);
+    color: var(--muted);
+  }
+  .prompts-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .prompts-list button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font: 500 13px/1.3 var(--font-body);
+    text-align: left;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+  }
+  .prompts-list button:hover {
+    background: var(--surface-container);
+    border-color: var(--link);
+  }
+  .prompts-list button:active {
+    transform: translateY(1px);
+  }
+  .chat-note {
+    margin: 0;
+    font: 400 12px/1.4 var(--font-body);
+    color: var(--muted);
+  }
+  @media (max-width: 960px) {
+    .chat-card {
+      max-width: 100%;
+    }
+  }
+</style>
+
 <script>
   type Entry = [answer: string, source: string];
   const KB: Record<string, Entry> = {
-    "Can I return a custom sofa?": ["Custom-made items can be returned within 14 days if unused, minus a 10% handling fee.", "Returns-Policy.pdf, p.2"],
-    "How long is delivery to Surabaya?": ["Delivery to Surabaya takes 3 to 5 working days after your order is confirmed.", "Shipping-Guide.docx"],
-    "Do you offer installments?": ["Yes. 0% installments for 3 or 6 months are available on selected credit cards.", "Payment-FAQ.pdf"],
+    "How do you stay vendor neutral?": [
+      "We start from your workload, budget, and compliance needs before comparing cloud or AI providers, with no tied reseller quotas.",
+      "Advisory-Methodology-Overview.pdf, p. 2",
+    ],
+    "Can it cite internal SOPs?": [
+      "Yes. Every response links back to the exact policy, manual, or contract section used to answer, so teams can verify it immediately.",
+      "Knowledge-Retrieval-Architecture.pdf, p. 7",
+    ],
+    "Where do we start if our systems are legacy?": [
+      "We begin with a readiness assessment to map dependencies, data quality, and security gaps before recommending a phased roadmap.",
+      "Legacy-Modernization-Playbook.pdf, p. 3",
+    ],
   };
+
   const msgs = document.getElementById("chat-msgs");
   const sug = document.getElementById("chat-sug");
   if (msgs && sug) {
     sug.addEventListener("click", (e) => {
-      const target = e.target as HTMLElement;
-      if (target.tagName !== "BUTTON") return;
-      const q = target.textContent ?? "";
+      const btn = (e.target as HTMLElement).closest("button");
+      if (!btn) return;
+      const q = btn.textContent?.trim() ?? "";
       const entry = KB[q];
       if (!entry) return;
+
+      msgs.innerHTML = "";
       const user = document.createElement("div");
-      user.className = "m u";
+      user.className = "msg msg-user";
       user.textContent = q;
       msgs.appendChild(user);
+
       const bot = document.createElement("div");
-      bot.className = "m b";
-      bot.textContent = "…";
+      bot.className = "msg msg-bot";
+      const text = document.createElement("p");
+      text.textContent = "Checking reference documents...";
+      bot.appendChild(text);
       msgs.appendChild(bot);
+
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.setTimeout(() => {
-        bot.textContent = entry[0];
-        const src = document.createElement("i");
+        text.textContent = entry[0];
+        const src = document.createElement("span");
+        src.className = "msg-source";
         src.textContent = "Source: " + entry[1];
         bot.appendChild(src);
         msgs.scrollTop = msgs.scrollHeight;
-      }, 700);
+      }, reduced ? 0 : 320);
     });
   }
 </script>
