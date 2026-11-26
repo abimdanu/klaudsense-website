@@ -23,4 +23,6 @@ anchor: "cyber-security"
 inSlider: true
 sliderText: "Protect cloud-native environments with advanced frameworks, and adopt cloud and AI with confidence."
 illustration: "cyber"
+# image: "/images/products/cyber-security.webp"
+backgroundVideo: "/videos/products/cyber-security.mp4"
 ---

@@ -23,4 +23,6 @@ anchor: "ai-applications"
 inSlider: true
 sliderText: "Find where AI creates real value, then design and deploy it securely at enterprise scale."
 illustration: "ai"
+# image: "/images/products/ai-applications.webp"
+backgroundVideo: "/videos/products/ai-applications.mp4"
 ---

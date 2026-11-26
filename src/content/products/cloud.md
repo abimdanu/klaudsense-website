@@ -25,4 +25,6 @@ anchor: "cloud"
 inSlider: true
 sliderText: "Transition legacy workloads into modern cloud environments, with performance, governance, and cost efficiency in mind."
 illustration: "cloud"
+# image: "/images/products/cloud.webp"
+backgroundVideo: "/videos/products/cloud.mp4"
 ---

@@ -8,9 +8,25 @@ const products = (await getCollection("products"))
 
 <section class="showcase-section" id="solutions" data-active-kind="ai">
   <div class="showcase-bg" aria-hidden="true">
-    <div class="bg-layer bg-ai active" data-bg-index="0"></div>
-    <div class="bg-layer bg-cloud" data-bg-index="1"></div>
-    <div class="bg-layer bg-cyber" data-bg-index="2"></div>
+    {products.map((p, i) => (
+      <div
+        class:list={["bg-layer", `bg-${p.data.illustration}`, { active: i === 0 }]}
+        data-bg-index={i}
+      >
+        {p.data.backgroundVideo && (
+          <video
+            class="bg-video"
+            data-src={p.data.backgroundVideo}
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+          />
+        )}
+      </div>
+    ))}
+    <div class="video-scrim"></div>
     <div class="bg-scrim"></div>
   </div>
 
@@ -88,9 +104,6 @@ const products = (await getCollection("products"))
                       </svg>
                     )}
                   </span>
-                  {p.data.flagship && (
-                    <span class="flagship-tag">Flagship practice</span>
-                  )}
                 </div>
                 <h3>{p.data.title}</h3>
                 <p>{p.data.sliderText}</p>
@@ -102,30 +115,95 @@ const products = (await getCollection("products"))
               </div>
             </div>
 
-            <div class="card-visual" aria-hidden="true">
-              <div class="visual-panel">
-                <div class="visual-header">
-                  <span class="visual-title">Advisory scope</span>
-                  <span class="visual-count">
-                    {p.data.points.length} capabilities
-                  </span>
-                </div>
-                <div class="visual-pillars">
-                  {p.data.pillars.map((pillar, idx) => (
-                    <div class="pillar-row">
-                      <span class="pillar-num">0{idx + 1}</span>
-                      <span class="pillar-text">{pillar}</span>
-                    </div>
-                  ))}
-                </div>
-                <div class="visual-footer">
-                  {p.data.points.slice(0, 2).map((pt) => (
-                    <span class="mini-chip">
-                      {pt.name.split("&")[0].trim()}
-                    </span>
-                  ))}
-                </div>
-              </div>
+            <div class="card-visual" aria-hidden={p.data.image ? undefined : "true"}>
+              {p.data.image ? (
+                <img
+                  class="visual-photo"
+                  src={p.data.image}
+                  alt={p.data.title}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+              ) : p.data.illustration === "ai" ? (
+                <svg class="visual-svg" viewBox="0 0 360 270" fill="none">
+                  <defs>
+                    <linearGradient id="prod-grad-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#216CFD" />
+                      <stop offset="50%" stop-color={p.data.gradientFrom} />
+                      <stop offset="100%" stop-color={p.data.gradientTo} />
+                    </linearGradient>
+                    <radialGradient id="prod-glow-ai" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color={p.data.gradientTo} stop-opacity="0.35" />
+                      <stop offset="60%" stop-color="#6F34FD" stop-opacity="0.12" />
+                      <stop offset="100%" stop-color="#216CFD" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="242" cy="135" r="88" fill="url(#prod-glow-ai)" />
+                  <path d="M56 64 C 122 64, 152 124, 212 132" stroke="url(#prod-grad-ai)" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="4 4" />
+                  <path d="M44 128 C 108 128, 148 135, 206 135" stroke="url(#prod-grad-ai)" stroke-width="2.2" stroke-opacity="0.65" />
+                  <path d="M68 198 C 128 198, 156 146, 212 138" stroke="url(#prod-grad-ai)" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="4 4" />
+                  <path d="M112 92 C 154 98, 178 126, 214 133" stroke="url(#prod-grad-ai)" stroke-width="1.8" stroke-opacity="0.55" />
+                  <path d="M108 172 C 152 168, 178 144, 214 137" stroke="url(#prod-grad-ai)" stroke-width="1.8" stroke-opacity="0.55" />
+                  <circle cx="56" cy="64" r="7" fill="url(#prod-grad-ai)" fill-opacity="0.75" />
+                  <circle cx="44" cy="128" r="9" fill="url(#prod-grad-ai)" fill-opacity="0.9" />
+                  <circle cx="68" cy="198" r="6" fill="url(#prod-grad-ai)" fill-opacity="0.7" />
+                  <circle cx="112" cy="92" r="5" fill="#216CFD" fill-opacity="0.85" />
+                  <circle cx="108" cy="172" r="5.5" fill="#6F34FD" fill-opacity="0.85" />
+                  <circle cx="84" cy="148" r="3.5" fill="url(#prod-grad-ai)" fill-opacity="0.5" />
+                  <circle cx="136" cy="54" r="4" fill="url(#prod-grad-ai)" fill-opacity="0.45" />
+                  <circle cx="144" cy="216" r="4" fill="url(#prod-grad-ai)" fill-opacity="0.45" />
+                  <circle cx="242" cy="135" r="54" stroke="url(#prod-grad-ai)" stroke-width="1.5" stroke-opacity="0.3" />
+                  <circle cx="242" cy="135" r="38" stroke="url(#prod-grad-ai)" stroke-width="2" stroke-opacity="0.55" />
+                  <circle cx="242" cy="135" r="24" fill="url(#prod-grad-ai)" />
+                  <circle cx="242" cy="135" r="9" fill="#FFFFFF" fill-opacity="0.9" />
+                </svg>
+              ) : p.data.illustration === "cloud" ? (
+                <svg class="visual-svg" viewBox="0 0 360 270" fill="none">
+                  <defs>
+                    <linearGradient id="prod-grad-cloud" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color={p.data.gradientFrom} />
+                      <stop offset="55%" stop-color={p.data.gradientTo} />
+                      <stop offset="100%" stop-color="#6F34FD" />
+                    </linearGradient>
+                    <radialGradient id="prod-glow-cloud" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#216CFD" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#216CFD" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="216" cy="108" r="88" fill="url(#prod-glow-cloud)" />
+                  <rect x="48" y="182" width="44" height="34" rx="6" stroke="url(#prod-grad-cloud)" stroke-width="2" fill="url(#prod-grad-cloud)" fill-opacity="0.12" />
+                  <rect x="102" y="192" width="36" height="28" rx="6" stroke="url(#prod-grad-cloud)" stroke-width="2" fill="url(#prod-grad-cloud)" fill-opacity="0.16" />
+                  <rect x="68" y="142" width="32" height="26" rx="5" stroke="url(#prod-grad-cloud)" stroke-width="2" fill="url(#prod-grad-cloud)" fill-opacity="0.22" />
+                  <path d="M84 142 L134 106" stroke="url(#prod-grad-cloud)" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.65" />
+                  <path d="M120 192 L176 138" stroke="url(#prod-grad-cloud)" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.65" />
+                  <path d="M70 182 L152 126" stroke="url(#prod-grad-cloud)" stroke-width="2" stroke-opacity="0.45" />
+                  <path d="M262 152 H160 a36 36 0 0 1 -6.4 -71.4 A48 48 0 0 1 247 64 a34 34 0 0 1 15 88 Z" fill="url(#prod-grad-cloud)" fill-opacity="0.16" stroke="url(#prod-grad-cloud)" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M248 138 H172 a26 26 0 0 1 -4.6 -51.6 A34 34 0 0 1 236 74 a24 24 0 0 1 12 64 Z" fill="url(#prod-grad-cloud)" fill-opacity="0.28" />
+                  <path d="M206 116 V88 M194 98 L206 86 L218 98" stroke="url(#prod-grad-cloud)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              ) : (
+                <svg class="visual-svg" viewBox="0 0 360 270" fill="none">
+                  <defs>
+                    <linearGradient id="prod-grad-cyber" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#216CFD" />
+                      <stop offset="50%" stop-color={p.data.gradientFrom} />
+                      <stop offset="100%" stop-color={p.data.gradientTo} />
+                    </linearGradient>
+                    <radialGradient id="prod-glow-cyber" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#6F34FD" stop-opacity="0.3" />
+                      <stop offset="100%" stop-color="#216CFD" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="180" cy="135" r="96" fill="url(#prod-glow-cyber)" />
+                  <circle cx="180" cy="135" r="94" stroke="url(#prod-grad-cyber)" stroke-width="1.5" stroke-opacity="0.25" stroke-dasharray="6 6" />
+                  <circle cx="180" cy="135" r="72" stroke="url(#prod-grad-cyber)" stroke-width="2" stroke-opacity="0.45" />
+                  <circle cx="180" cy="135" r="52" stroke="url(#prod-grad-cyber)" stroke-width="1.5" stroke-opacity="0.35" />
+                  <path d="M180 74 L224 92 V132 C224 162 204 184 180 194 C156 184 136 162 136 132 V92 Z" fill="url(#prod-grad-cyber)" fill-opacity="0.18" stroke="url(#prod-grad-cyber)" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M180 90 L210 102 V131 C210 152 196 168 180 176 C164 168 150 152 150 131 V102 Z" fill="url(#prod-grad-cyber)" fill-opacity="0.85" />
+                  <path d="M167 134 L176 143 L194 124" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              )}
             </div>
           </div>
         </article>
@@ -208,6 +286,52 @@ const products = (await getCollection("products"))
   .bg-layer.active {
     opacity: 1;
   }
+  .bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .bg-video.is-ready {
+    opacity: 1;
+  }
+  .bg-video.is-ready.is-loop-fade {
+    opacity: 0;
+  }
+  .video-scrim {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: linear-gradient(
+      180deg,
+      rgba(246, 248, 255, 0.94) 0%,
+      rgba(246, 248, 255, 0.93) 36%,
+      rgba(246, 248, 255, 0.74) 58%,
+      rgba(246, 248, 255, 0.9) 100%
+    );
+  }
+  :root[data-theme="dark"] .video-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(15, 22, 48, 0.9) 0%,
+      rgba(15, 22, 48, 0.88) 36%,
+      rgba(15, 22, 48, 0.76) 58%,
+      rgba(15, 22, 48, 0.9) 100%
+    );
+  }
+  .showcase-bg.has-video .video-scrim {
+    opacity: 1;
+  }
+  @media (max-width: 699px), (prefers-reduced-motion: reduce) {
+    .bg-video,
+    .video-scrim {
+      display: none;
+    }
+  }
   .bg-ai {
     background:
       radial-gradient(
@@ -276,7 +400,8 @@ const products = (await getCollection("products"))
     z-index: 1;
     width: 100%;
     overflow: hidden;
-    padding: 16px 0 24px;
+    padding: 40px 0 88px;
+    margin: -24px 0 -64px;
   }
   .carousel-track {
     display: flex;
@@ -340,13 +465,6 @@ const products = (await getCollection("products"))
     place-items: center;
     box-shadow: 0 8px 18px rgba(33, 108, 253, 0.2);
   }
-  .flagship-tag {
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--badge-violet-bg);
-    color: var(--badge-violet-fg);
-    font: 600 12.5px/1.2 var(--font-body);
-  }
   .card-copy h3 {
     font-size: clamp(24px, 2.6vw, 32px);
     font-weight: 600;
@@ -365,82 +483,27 @@ const products = (await getCollection("products"))
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 20px;
-    padding: 22px;
     position: relative;
     overflow: hidden;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    display: grid;
+    place-items: center;
   }
-  .card-visual::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--card-grad);
+  .visual-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
-  .visual-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .visual-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-  .visual-title {
-    font: 600 13.5px/1.3 var(--font-body);
-    color: var(--ink);
-  }
-  .visual-count {
-    font: 500 12.5px/1.3 var(--font-body);
-    color: var(--primary-text);
-    background: var(--badge-blue-bg);
-    color: var(--badge-blue-fg);
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-  .visual-pillars {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .pillar-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--card);
-    border: 1px solid var(--line);
-  }
-  .pillar-num {
-    font: 600 12.5px/1 var(--font-display);
-    color: var(--primary-text);
-  }
-  .pillar-text {
-    font: 500 13.5px/1.35 var(--font-body);
-    color: var(--ink);
-  }
-  .visual-footer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding-top: 2px;
-  }
-  .mini-chip {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--surface-container);
-    color: var(--muted);
-    font: 500 12px/1.3 var(--font-body);
+  .visual-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .showcase-controls {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -512,6 +575,8 @@ const products = (await getCollection("products"))
 </style>
 
 <script>
+  const section = document.getElementById("solutions");
+  const showcaseBg = section?.querySelector<HTMLElement>(".showcase-bg");
   const viewport = document.getElementById("showcase-viewport");
   const track = document.getElementById("showcase-track");
   const cards = Array.from(
@@ -521,12 +586,93 @@ const products = (await getCollection("products"))
     document.querySelectorAll<HTMLButtonElement>(".ctrl-dot"),
   );
   const bgs = Array.from(document.querySelectorAll<HTMLElement>(".bg-layer"));
+  const videos = bgs.map((bg) => bg.querySelector<HTMLVideoElement>(".bg-video"));
   const prevBtn = document.getElementById("showcase-prev");
   const nextBtn = document.getElementById("showcase-next");
 
   if (viewport && track && cards.length > 0) {
     let active = 0;
+    let inView = false;
     const total = cards.length;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const widthQuery = window.matchMedia("(min-width: 700px)");
+    const saveData = Boolean(
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData,
+    );
+
+    const canUseVideo = () =>
+      widthQuery.matches && !motionQuery.matches && !saveData;
+
+    const ensureLoaded = (video: HTMLVideoElement) => {
+      if (!video.src && video.dataset.src && !video.dataset.failed) {
+        video.src = video.dataset.src;
+      }
+    };
+
+    const syncVideos = () => {
+      const allowed = canUseVideo();
+      const shouldPlay = allowed && inView && !document.hidden;
+      const activeVideo = videos[active] ?? null;
+
+      videos.forEach((video, i) => {
+        if (!video) return;
+        if (allowed && inView) ensureLoaded(video);
+
+        if (shouldPlay && i === active && !video.dataset.failed) {
+          video.play()?.catch(() => {});
+        } else {
+          if (!video.paused) video.pause();
+          video.classList.remove("is-loop-fade");
+        }
+      });
+
+      const activeReady =
+        allowed &&
+        Boolean(
+          activeVideo &&
+            activeVideo.classList.contains("is-ready") &&
+            !activeVideo.dataset.failed,
+        );
+      showcaseBg?.classList.toggle("has-video", activeReady);
+    };
+
+    videos.forEach((video) => {
+      if (!video) return;
+      video.addEventListener("loadeddata", () => {
+        if (video.dataset.failed) return;
+        video.classList.add("is-ready");
+        syncVideos();
+      });
+      video.addEventListener("error", () => {
+        video.dataset.failed = "1";
+        video.classList.remove("is-ready", "is-loop-fade");
+        syncVideos();
+      });
+      video.addEventListener("timeupdate", () => {
+        if (video.duration > 2) {
+          const remaining = video.duration - video.currentTime;
+          video.classList.toggle("is-loop-fade", remaining <= 0.6);
+        }
+      });
+    });
+
+    if (section && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          syncVideos();
+        },
+        { rootMargin: "240px 0px" },
+      );
+      observer.observe(section);
+    } else {
+      inView = true;
+    }
+
+    document.addEventListener("visibilitychange", syncVideos);
+    motionQuery.addEventListener("change", syncVideos);
+    widthQuery.addEventListener("change", syncVideos);
 
     const update = () => {
       cards.forEach((card, i) => {
@@ -547,6 +693,7 @@ const products = (await getCollection("products"))
       const cardCenter = activeCard.offsetLeft + activeCard.offsetWidth / 2;
       const offset = vpWidth / 2 - cardCenter;
       track.style.transform = `translateX(${offset}px)`;
+      syncVideos();
     };
 
     const goTo = (index: number) => {

@@ -23,6 +23,8 @@ const products = defineCollection({
     inSlider: z.boolean().default(true),
     sliderText: z.string(),
     illustration: z.enum(["ai", "cloud", "cyber"]),
+    image: z.string().optional(),
+    backgroundVideo: z.string().optional(),
   }),
 });
 
