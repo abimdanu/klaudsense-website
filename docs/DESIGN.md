@@ -70,8 +70,10 @@ paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on d
   gradient banner + card-styled capability list.
 - **How we do it** (`HowWeDoIt.astro`, `/what-we-do` only): 4-step vertical timeline
   with scroll-linked gradient rail and key outcome boxes.
-- **Leadership** (`Leadership.astro`): horizontally scattered 4-photo overlapping stack
-  lifting on hover/focus, paired with editorial headline and summary.
+- **Leadership** (`Leadership.astro`): horizontally scattered 3-card overlapping stack
+  (`aspect-ratio: 3 / 4` portrait frames lifting on hover) paired with editorial
+  headline and summary over `public/images/people-background.jpg` and a theme-aware
+  contrast scrim.
 - **Partner conveyor** (`PartnerConveyor.astro`): edge-masked marquee of
   `[Partner logo]` slots with hover/focus pause, Pause/Play button, and reduced-motion
   fallback.

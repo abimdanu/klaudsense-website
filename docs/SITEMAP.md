@@ -28,10 +28,10 @@ Home | What We Do | About Us | Contact | [theme icon] | [Book a demo]
 5. **Partner conveyor**: "Trusted by and partnered with" horizontal scrolling strip
    using `[Partner logo]` placeholders, with pause on hover/focus, a Pause/Play button,
    and static layout under `prefers-reduced-motion`.
-6. **Leadership / About Us** (`#about`): horizontally scattered stack of 4 overlapping
-   `[Photo]` frames (captioned with Tienniwaty, Roy Adrianto, and Andreas Barli + roles,
-   plus a 4th generic photo frame) paired with "The people behind Klaudsense" headline
-   and summary.
+6. **Leadership / About Us** (`#about`): horizontally scattered stack of 3 overlapping
+   3:4 portrait frames (captioned with Tienniwaty, Roy Adrianto, and Andreas Barli +
+   roles) paired with "The people behind Klaudsense" headline and summary over the
+   `people-background.jpg` section backdrop.
 7. **Contact** (`#contact`): direct contact + Jakarta and Surabaya office cards on the
    left; WIB **Book a demo** day and hour picker on the right.
 8. **Footer**: 3-column footer (Brand blurb, Jakarta & Surabaya offices, Navigation) +

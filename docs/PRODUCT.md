@@ -59,6 +59,6 @@ badges or uppercase category labels, no em dashes.
 
 ## Open content items
 - Partner and client logos for the "Trusted by and partnered with" conveyor (`[Partner logo]` placeholders shown today)
-- Leadership and industry event photos for the 4-frame photo stack (`[Photo]` placeholders shown today)
+- Leadership portrait photos (3:4) for the 3-card photo stack (`[Photo]` placeholders shown until enabled in `Leadership.astro`)
 - Live Google Apps Script endpoint (`PUBLIC_BOOKING_ENDPOINT`) for calendar booking
 - Careers and Insights pages (not built)
