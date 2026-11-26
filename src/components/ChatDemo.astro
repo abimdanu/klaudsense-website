@@ -16,23 +16,22 @@
   </header>
 
   <div class="chat-msgs" id="chat-msgs" aria-live="polite">
-    <div class="msg msg-user">How do we keep customer data private when deploying an internal AI assistant?</div>
     <div class="msg msg-bot">
-      <p>Documents stay inside your private cloud boundary, indexed with role-based access so staff only retrieve answers from files they are authorized to read.</p>
-      <span class="msg-source">Source: Enterprise-AI-Governance-Guide.pdf, p. 4</span>
+      <p>Hi, how can I help you today?</p>
     </div>
+    <div class="msg msg-slot" id="chat-slot" aria-hidden="true"></div>
   </div>
 
-  <div class="chat-prompts">
+  <div class="chat-prompts" id="chat-prompts">
     <span class="prompts-label">Try a sample question:</span>
     <div class="prompts-list" id="chat-sug">
-      <button type="button">How do you stay vendor neutral?</button>
-      <button type="button">Can it cite internal SOPs?</button>
-      <button type="button">Where do we start if our systems are legacy?</button>
+      <button type="button">How much does the Standard package cost?</button>
+      <button type="button">What types of packages do you offer?</button>
+      <button type="button">Can I get a refund if I cancel?</button>
     </div>
   </div>
 
-  <p class="chat-note">Sample preview for illustration. Not connected to a live model.</p>
+  <p class="chat-note">Sample conversation with a fictional company. For illustration only.</p>
 </div>
 
 <style>
@@ -79,13 +78,9 @@
     color: var(--muted);
   }
   .chat-msgs {
-    min-height: 208px;
-    max-height: 260px;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding-right: 4px;
   }
   .chat-msgs :global(.msg) {
     max-width: 90%;
@@ -102,6 +97,16 @@
     color: #FFFFFF;
     border-bottom-right-radius: 4px;
     font-weight: 500;
+  }
+  .chat-msgs :global(.msg-slot) {
+    align-self: flex-end;
+    visibility: hidden;
+    pointer-events: none;
+    border: none;
+    background: transparent;
+  }
+  .chat-msgs :global(.msg-slot)::before {
+    content: "\00a0";
   }
   .chat-msgs :global(.msg-bot) {
     align-self: flex-start;
@@ -167,22 +172,25 @@
 <script>
   type Entry = [answer: string, source: string];
   const KB: Record<string, Entry> = {
-    "How do you stay vendor neutral?": [
-      "We start from your workload, budget, and compliance needs before comparing cloud or AI providers, with no tied reseller quotas.",
-      "Advisory-Methodology-Overview.pdf, p. 2",
+    "How much does the Standard package cost?": [
+      "The Standard package is Rp 450,000 per month and includes up to 5 users.",
+      "Company-Price-List.pdf",
     ],
-    "Can it cite internal SOPs?": [
-      "Yes. Every response links back to the exact policy, manual, or contract section used to answer, so teams can verify it immediately.",
-      "Knowledge-Retrieval-Architecture.pdf, p. 7",
+    "What types of packages do you offer?": [
+      "We offer Standard, Business, and Enterprise. Business adds priority support, and Enterprise adds custom integrations.",
+      "Company-Package-Overview.pdf",
     ],
-    "Where do we start if our systems are legacy?": [
-      "We begin with a readiness assessment to map dependencies, data quality, and security gaps before recommending a phased roadmap.",
-      "Legacy-Modernization-Playbook.pdf, p. 3",
+    "Can I get a refund if I cancel?": [
+      "Yes. You can cancel any time and get a prorated refund for unused full months.",
+      "Company-Refund-Policy.pdf",
     ],
   };
 
   const msgs = document.getElementById("chat-msgs");
   const sug = document.getElementById("chat-sug");
+  const prompts = document.getElementById("chat-prompts");
+  const slot = document.getElementById("chat-slot");
+
   if (msgs && sug) {
     sug.addEventListener("click", (e) => {
       const btn = (e.target as HTMLElement).closest("button");
@@ -191,11 +199,21 @@
       const entry = KB[q];
       if (!entry) return;
 
-      msgs.innerHTML = "";
+      // Remove the clicked prompt button so each is one-time use
+      btn.remove();
+      if (prompts && sug.children.length === 0) {
+        prompts.style.display = "none";
+      }
+
       const user = document.createElement("div");
       user.className = "msg msg-user";
       user.textContent = q;
-      msgs.appendChild(user);
+
+      if (slot && slot.isConnected) {
+        slot.replaceWith(user);
+      } else {
+        msgs.appendChild(user);
+      }
 
       const bot = document.createElement("div");
       bot.className = "msg msg-bot";
@@ -211,7 +229,6 @@
         src.className = "msg-source";
         src.textContent = "Source: " + entry[1];
         bot.appendChild(src);
-        msgs.scrollTop = msgs.scrollHeight;
       }, reduced ? 0 : 320);
     });
   }
