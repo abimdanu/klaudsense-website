@@ -309,24 +309,26 @@ const products = (await getCollection("products"))
     background: linear-gradient(
       180deg,
       rgba(246, 248, 255, 0.94) 0%,
-      rgba(246, 248, 255, 0.93) 36%,
-      rgba(246, 248, 255, 0.74) 58%,
-      rgba(246, 248, 255, 0.9) 100%
+      rgba(246, 248, 255, 0.92) 22%,
+      rgba(246, 248, 255, 0.52) 38%,
+      rgba(246, 248, 255, 0.52) 80%,
+      rgba(246, 248, 255, 0.85) 100%
     );
   }
   :root[data-theme="dark"] .video-scrim {
     background: linear-gradient(
       180deg,
       rgba(15, 22, 48, 0.9) 0%,
-      rgba(15, 22, 48, 0.88) 36%,
-      rgba(15, 22, 48, 0.76) 58%,
-      rgba(15, 22, 48, 0.9) 100%
+      rgba(15, 22, 48, 0.88) 22%,
+      rgba(15, 22, 48, 0.56) 38%,
+      rgba(15, 22, 48, 0.56) 80%,
+      rgba(15, 22, 48, 0.86) 100%
     );
   }
   .showcase-bg.has-video .video-scrim {
     opacity: 1;
   }
-  @media (max-width: 699px), (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce) {
     .bg-video,
     .video-scrim {
       display: none;
@@ -595,14 +597,12 @@ const products = (await getCollection("products"))
     let inView = false;
     const total = cards.length;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const widthQuery = window.matchMedia("(min-width: 700px)");
     const saveData = Boolean(
       (navigator as Navigator & { connection?: { saveData?: boolean } })
         .connection?.saveData,
     );
 
-    const canUseVideo = () =>
-      widthQuery.matches && !motionQuery.matches && !saveData;
+    const canUseVideo = () => !motionQuery.matches && !saveData;
 
     const ensureLoaded = (video: HTMLVideoElement) => {
       if (!video.src && video.dataset.src && !video.dataset.failed) {
@@ -672,7 +672,6 @@ const products = (await getCollection("products"))
 
     document.addEventListener("visibilitychange", syncVideos);
     motionQuery.addEventListener("change", syncVideos);
-    widthQuery.addEventListener("change", syncVideos);
 
     const update = () => {
       cards.forEach((card, i) => {
