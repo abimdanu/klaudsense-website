@@ -1,5 +1,12 @@
 ---
-const placeholders = Array.from({ length: 6 }, () => "[Partner logo]");
+const partners = [
+  { name: "Amazon Web Services (AWS)", src: "/images/partners/partner-aws.svg", width: 53, height: 32 },
+  { name: "Cloudflare", src: "/images/partners/partner-cloudflare.svg", width: 85, height: 28 },
+  { name: "CrowdStrike", src: "/images/partners/partner-crowdstrike.svg", width: 112, height: 21 },
+  { name: "Hewlett Packard Enterprise", src: "/images/partners/partner-hpe.svg", width: 77, height: 32 },
+  { name: "IBM", src: "/images/partners/partner-ibm.svg", width: 75, height: 28 },
+  { name: "Sarana", src: "/images/partners/partner-sarana.svg", width: 112, height: 22 },
+];
 ---
 <section class="conveyor-section" aria-label="Partners and clients">
   <div class="wrap conveyor-head">
@@ -25,13 +32,31 @@ const placeholders = Array.from({ length: 6 }, () => "[Partner logo]");
   <div class="conveyor-mask" id="conveyor-root">
     <div class="conveyor-track">
       <ul class="conveyor-group">
-        {placeholders.map((label) => (
-          <li class="partner-slot">{label}</li>
+        {partners.map((p) => (
+          <li class="partner-slot">
+            <img
+              class="partner-logo"
+              src={p.src}
+              alt={p.name}
+              width={p.width}
+              height={p.height}
+              loading="lazy"
+            />
+          </li>
         ))}
       </ul>
       <ul class="conveyor-group" aria-hidden="true">
-        {placeholders.map((label) => (
-          <li class="partner-slot">{label}</li>
+        {partners.map((p) => (
+          <li class="partner-slot">
+            <img
+              class="partner-logo"
+              src={p.src}
+              alt=""
+              width={p.width}
+              height={p.height}
+              loading="lazy"
+            />
+          </li>
         ))}
       </ul>
     </div>
@@ -112,17 +137,26 @@ const placeholders = Array.from({ length: 6 }, () => "[Partner logo]");
   }
   .partner-slot {
     min-width: 156px;
-    height: 52px;
+    height: 54px;
     padding: 0 22px;
     border-radius: 14px;
-    background: var(--surface);
-    border: 1px dashed var(--line);
-    color: var(--muted);
-    font: 500 13.5px/1 var(--font-body);
+    background: var(--card);
+    border: 1px solid var(--line);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    white-space: nowrap;
+  }
+  :root[data-theme="dark"] .partner-slot {
+    background: #f1f4fc;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .partner-logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 112px;
+    max-height: 30px;
+    object-fit: contain;
   }
   @keyframes partner-marquee {
     from {
