@@ -9,56 +9,58 @@ const partners = [
 ];
 ---
 <section class="conveyor-section" aria-label="Partners and clients">
-  <div class="wrap conveyor-head">
+  <div class="wrap">
     <p class="conveyor-title">Trusted by and partnered with</p>
-    <button
-      type="button"
-      class="conveyor-toggle"
-      id="conveyor-toggle"
-      aria-pressed="false"
-      aria-label="Pause partner logo scroll"
-    >
-      <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <rect x="6" y="4" width="4" height="16" rx="1" />
-        <rect x="14" y="4" width="4" height="16" rx="1" />
-      </svg>
-      <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <polygon points="6 4 20 12 6 20 6 4" />
-      </svg>
-      <span id="conveyor-toggle-text">Pause</span>
-    </button>
-  </div>
 
-  <div class="conveyor-mask" id="conveyor-root">
-    <div class="conveyor-track">
-      <ul class="conveyor-group">
-        {partners.map((p) => (
-          <li class="partner-slot">
-            <img
-              class="partner-logo"
-              src={p.src}
-              alt={p.name}
-              width={p.width}
-              height={p.height}
-              loading="lazy"
-            />
-          </li>
-        ))}
-      </ul>
-      <ul class="conveyor-group" aria-hidden="true">
-        {partners.map((p) => (
-          <li class="partner-slot">
-            <img
-              class="partner-logo"
-              src={p.src}
-              alt=""
-              width={p.width}
-              height={p.height}
-              loading="lazy"
-            />
-          </li>
-        ))}
-      </ul>
+    <div class="conveyor-row">
+      <div class="conveyor-mask" id="conveyor-root">
+        <div class="conveyor-track">
+          <ul class="conveyor-group">
+            {partners.map((p) => (
+              <li class="partner-slot">
+                <img
+                  class="partner-logo"
+                  src={p.src}
+                  alt={p.name}
+                  width={p.width}
+                  height={p.height}
+                  loading="lazy"
+                />
+              </li>
+            ))}
+          </ul>
+          <ul class="conveyor-group" aria-hidden="true">
+            {partners.map((p) => (
+              <li class="partner-slot">
+                <img
+                  class="partner-logo"
+                  src={p.src}
+                  alt=""
+                  width={p.width}
+                  height={p.height}
+                  loading="lazy"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="conveyor-toggle"
+        id="conveyor-toggle"
+        aria-pressed="false"
+        aria-label="Pause partner logo scroll"
+      >
+        <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+        <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+      </button>
     </div>
   </div>
 </section>
@@ -69,33 +71,31 @@ const partners = [
     background: var(--bg);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    overflow: hidden;
-  }
-  .conveyor-head {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
+    overflow: clip;
   }
   .conveyor-title {
-    margin: 0;
+    margin: 0 0 20px;
     font: 600 15px/1.4 var(--font-body);
     color: var(--muted);
     text-align: center;
   }
+  .conveyor-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
   .conveyor-toggle {
-    min-height: 44px;
-    padding: 0 14px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     border-radius: 999px;
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
-    font: 500 13px/1 var(--font-body);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .conveyor-toggle:hover {
@@ -112,10 +112,11 @@ const partners = [
     display: block;
   }
   .conveyor-mask {
-    width: 100%;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    flex: 1;
+    min-width: 0;
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
   }
   .conveyor-track {
     display: flex;
@@ -185,22 +186,19 @@ const partners = [
     .conveyor-group {
       flex-wrap: wrap;
       justify-content: center;
-      max-width: 1200px;
-      padding: 4px 16px;
+      padding: 4px 0;
     }
   }
 </style>
 
 <script>
   const btn = document.getElementById("conveyor-toggle") as HTMLButtonElement | null;
-  const label = document.getElementById("conveyor-toggle-text");
   const root = document.getElementById("conveyor-root");
-  if (btn && root && label) {
+  if (btn && root) {
     btn.addEventListener("click", () => {
       const paused = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", String(paused));
       btn.setAttribute("aria-label", paused ? "Resume partner logo scroll" : "Pause partner logo scroll");
-      label.textContent = paused ? "Play" : "Pause";
       root.classList.toggle("paused", paused);
     });
   }

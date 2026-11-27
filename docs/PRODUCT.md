@@ -51,7 +51,7 @@ trying to solve and build the right solution around it."
 - Andreas Barli, Co-Founder (25+ years leading enterprise IT businesses)
 
 ## Conversion goal
-Primary CTA everywhere: **Book a demo** (WIB day and hour picker -> Google Calendar).
+Primary CTA everywhere: **Let’s talk** (callback request form + WhatsApp option -> Google Calendar).
 
 ## Voice
 Professional, confident, plain-spoken. Outcomes over jargon. Sentence case, no eyebrow
@@ -60,5 +60,5 @@ badges or uppercase category labels, no em dashes.
 ## Open content items
 - Partner and client logos for the "Trusted by and partnered with" conveyor (`[Partner logo]` placeholders shown today)
 - Leadership portrait photos (3:4) for the 3-card photo stack (`[Photo]` placeholders shown until enabled in `Leadership.astro`)
-- Live Google Apps Script endpoint (`PUBLIC_BOOKING_ENDPOINT`) for calendar booking
+- Live Google Apps Script endpoint (`PUBLIC_CONTACT_ENDPOINT`) for calendar callback events
 - Careers and Insights pages (not built)

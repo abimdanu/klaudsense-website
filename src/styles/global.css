@@ -29,6 +29,8 @@
 }
 
 :root {
+  --page-max: 1200px;
+  --page-pad: 32px;
   --blue: #216CFD;
   --violet: #6F34FD;
   --grad: linear-gradient(135deg, #216CFD, #6F34FD);
@@ -82,7 +84,9 @@ html {
   scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px));
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -97,7 +101,10 @@ body {
   overflow-x: clip;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
   line-height: 1.14;
   margin: 0;
@@ -131,9 +138,9 @@ input[type="radio"]:not(:disabled),
 }
 
 .wrap {
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--page-pad);
 }
 
 @media (max-width: 640px) {
@@ -302,7 +309,10 @@ h2 {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

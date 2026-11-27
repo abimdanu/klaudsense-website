@@ -3,7 +3,7 @@
 Static Astro site with two routes (`/` and `/what-we-do`).
 
 ## Navigation (fixed navbar)
-Home | What We Do | About Us | Contact | [theme icon] | [Book a demo]
+Home | What We Do | About Us | Contact | [theme icon] | [Let’s talk]
 - "What We Do" opens `/what-we-do`. "About Us" (`/#about`) and "Contact" (`/#contact`)
   scroll to their Home sections from either route.
 - Below 900px, links collapse into a labeled `Menu` drawer.
@@ -11,7 +11,7 @@ Home | What We Do | About Us | Contact | [theme icon] | [Book a demo]
   stores the choice in `localStorage`.
 
 ## Home (`/`, `#top`)
-1. **Hero**: tagline (`Transforming Legacy Into Intelligence`), subline, `[Book a demo]`
+1. **Hero**: tagline (`Transforming Legacy Into Intelligence`), subline, `[Let’s talk]`
    + `[Explore what we do]`; interactive **Your AI Assistant (Soon)** sample chat preview
    card on the right.
 2. **Product showcase** (`#solutions`): "Time to switch to AI-driven growth" + lead,
@@ -22,18 +22,19 @@ Home | What We Do | About Us | Contact | [theme icon] | [Book a demo]
    logomark swoosh + dot path (Discovery & Assessment, Strategy Development,
    Recommendation, Partnership) with hover/focus/tap popovers on desktop, vertical
    curved path on mobile, and a bottom capability bar (`[See everything we do]` ->
-   `/what-we-do` + `[Book a demo]`).
+   `/what-we-do` + `[Let’s talk]`).
 4. **Why Klaudsense** (`#why-klaudsense`): 5 cards in a 3-column grid; the 5th card
-   spans 2 columns with `[Book a demo]`.
-5. **Partner conveyor**: "Trusted by and partnered with" horizontal scrolling strip
-   using `[Partner logo]` placeholders, with pause on hover/focus, a Pause/Play button,
-   and static layout under `prefers-reduced-motion`.
+   spans 2 columns with `[Let’s talk]`.
+5. **Partner conveyor**: "Trusted by and partnered with" container-bounded scrolling
+   strip using `[Partner logo]` placeholders, with pause on hover/focus, an icon-only
+   Pause/Play button at the right end of the row, and static layout under
+   `prefers-reduced-motion`.
 6. **Leadership / About Us** (`#about`): horizontally scattered stack of 3 overlapping
    3:4 portrait frames (captioned with Tienniwaty, Roy Adrianto, and Andreas Barli +
    roles) paired with "The people behind Klaudsense" headline and summary over the
    `people-background.jpg` section backdrop.
 7. **Contact** (`#contact`): direct contact + Jakarta and Surabaya office cards on the
-   left; WIB **Book a demo** day and hour picker on the right.
+   left; **Let’s talk** callback request form + WhatsApp button on the right.
 8. **Footer**: 3-column footer (Brand blurb, Jakarta & Surabaya offices, Navigation) +
    copyright bar.
 
@@ -44,19 +45,29 @@ Home | What We Do | About Us | Contact | [theme icon] | [Book a demo]
    - `#ai-applications`: AI Applications for Business (Flagship practice)
    - `#cloud`: Cloud Services
    - `#cyber-security`: Cyber Security
-   Each block pairs a gradient summary panel + `[Book a demo]` with card-styled
+   Each block pairs a gradient summary panel + `[Let’s talk]` with card-styled
    capability points.
 3. **How we do it** (`#how-we-do-it`, `HowWeDoIt`): interactive 4-step vertical timeline
    pairing each advisory phase with its key outcome.
 4. **Closing CTA banner**: "Every organization’s priorities are different" +
-   `[Book a demo]`.
+   `[Let’s talk]`.
 
-## Booking flow
-Pick a weekday (next 10) -> pick a 1-hour slot (09-11, 13-16 WIB) -> details (name,
-work email, company, meeting format, topic with AI Applications for Business first,
-optional notes) -> confirm.
-Status: front-end sample availability via `src/lib/booking.ts` until
-`PUBLIC_BOOKING_ENDPOINT` (Google Apps Script web app) is configured.
+## Callback contact flow
+Visitor enters name, preferred channel (`whatsapp` default or `email`), contact detail
+(phone or email), optional company, optional interest area (`AI Applications for Business`,
+`Cloud Services`, `Cyber Security`, `Not sure yet`), optional message, optional preferred
+day (`any` or next 7 weekdays in `Asia/Jakarta`), and optional preferred time window WIB
+(`any`, `morning` 09:00 to 12:00, `afternoon` 13:00 to 17:00), checks consent, and submits
+`[Let’s talk]` or taps `[Chat on WhatsApp]`.
+
+Payload (`POST` via `src/lib/contact.ts` with `Content-Type: text/plain;charset=utf-8` to
+`PUBLIC_CONTACT_ENDPOINT`):
+`{ name, channel, contact, company, interest, message, preferredDay, preferredTime, consent: true, timezone: "Asia/Jakarta", sourcePath, submittedAt, honeypot }`.
+
+Fallbacks when `PUBLIC_CONTACT_ENDPOINT` is unset: dev builds simulate success with a
+local note; production builds hide the form and show the WhatsApp button (if
+`PUBLIC_WHATSAPP_NUMBER` is set) or direct email (`info@klaudsense.co.id`). The legacy
+picker (`BookingPicker.astro`, `src/lib/booking.ts`) stays unused behind `FEATURES.booking = false`.
 
 ## Not building
 - Standalone `/team` page (leadership lives in `#about` on Home)

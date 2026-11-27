@@ -42,7 +42,7 @@ paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on d
 ## Typography & Alignment (self-hosted, no CDN)
 - **Clash Grotesk** (`--font-display`): hero, section titles, product names, large
   standout text. Weights 500, 600, 700.
-- **Inter** (`--font-body`): descriptions, buttons ("Book a demo"), nav, forms,
+- **Inter** (`--font-body`): descriptions, buttons ("Let’s talk"), nav, forms,
   captions, small UI text. Weights 400, 500, 600.
 - Files: `public/fonts/*.woff2`, declared in `src/styles/fonts.css`, `font-display: swap`.
 - Centered section titles are allowed where the Stitch layout specifies them; all body
@@ -74,11 +74,15 @@ paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on d
   (`aspect-ratio: 3 / 4` portrait frames lifting on hover) paired with editorial
   headline and summary over `public/images/people-background.jpg` and a theme-aware
   contrast scrim.
-- **Partner conveyor** (`PartnerConveyor.astro`): edge-masked marquee of
-  `[Partner logo]` slots with hover/focus pause, Pause/Play button, and reduced-motion
-  fallback.
-- **Booking picker** (`BookingPicker.astro`): WIB weekday + hour chips, labeled form
-  fields, loading/error/confirmation states.
+- **Partner conveyor** (`PartnerConveyor.astro`): container-bounded, edge-masked marquee
+  of `[Partner logo]` slots with hover/focus pause, a 44x44px icon-only Pause/Play
+  button on the right, and a reduced-motion fallback.
+- **Callback request form** (`CallbackForm.astro`, gated over `BookingPicker.astro` via
+  `FEATURES.booking = false`): `12px`-radius inputs/selects/textarea (`min-height: 46px`),
+  44px-min pill radio chips (`fieldset`/`legend`) for channel, WIB day, and WIB time window
+  (checked state uses `--grad` with `#FFFFFF` text, focus ring uses `3px solid var(--link)`),
+  consent checkbox, inline `aria-describedby` errors, `aria-live` status banner, WhatsApp
+  secondary button, and accessible confirmation view.
 
 ## Logo & Imagery
 - Brand files in `public/brand/`: `logo-light.svg` (dark wordmark), `logo-dark.svg`

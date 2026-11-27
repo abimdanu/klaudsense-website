@@ -2,7 +2,7 @@
 
 Marketing website for **Klaudsense** (PT. Klaudsense Era Solusi), a vendor-neutral
 technology advisory partner for cloud, cybersecurity, and AI. Goal of the site: make
-business visitors understand what we do and **Book a demo**.
+business visitors understand what we do and **Let’s talk** (request a callback).
 
 ## About the owner (adapt your explanations)
 - The owner is a backend engineer with no frontend background.
@@ -15,7 +15,7 @@ business visitors understand what we do and **Book a demo**.
 ## Source of truth
 Read these before working on content or UI:
 - `docs/PRODUCT.md`: company facts, offerings, voice, content rules
-- `docs/SITEMAP.md`: pages, sections, navigation, booking flow
+- `docs/SITEMAP.md`: pages, sections, navigation, callback contact flow
 - `docs/DESIGN.md`: colors, surface tokens, components, theme behavior
 - `docs/design/stitch/`: desktop light visual references (`screen.png` + `DESIGN.stitch.md`)
 - `docs/prototype/index.html`: legacy prototype reference
@@ -35,7 +35,7 @@ covered, ask instead of inventing it.
 ## Stack
 - Astro (static output), Tailwind CSS v4, TypeScript only where it helps.
 - Interactivity (hero chat preview, product showcase, logomark journey, timeline,
-  partner conveyor, theme toggle, booking picker) uses small vanilla TypeScript/JS
+  partner conveyor, theme toggle, callback form) uses small vanilla TypeScript/JS
   scripts. Do not introduce React or other UI frameworks unless asked.
 - Routes: `/` (Home) and `/what-we-do`. No `/team` page.
 - Product content lives in `src/content/products/` (one markdown file per product), not
@@ -45,7 +45,7 @@ covered, ask instead of inventing it.
 ## Typography and alignment (important)
 - **Clash Grotesk**: display font, the base of the Klaudsense logo. Use for the hero,
   section titles, product names, and large or standout text.
-- **Inter**: body and UI font. Use for descriptions, buttons (for example "Book a demo"),
+- **Inter**: body and UI font. Use for descriptions, buttons (for example "Let’s talk"),
   nav links, form fields, captions, and any small text that should not stand out.
 - Self-host both from `public/fonts/` as `.woff2`. Declare them with `@font-face` in
   `src/styles/fonts.css`. Do not load fonts or icon sets from Google Fonts or any CDN.
@@ -75,7 +75,7 @@ covered, ask instead of inventing it.
 
 ## Content rules
 - Language: English only.
-- The primary call to action is **"Book a demo"** everywhere. Never "Book a consultation".
+- The primary call to action is **"Let’s talk"** everywhere. Never "Book a consultation".
 - Flagship offering is **AI Applications for Business** (singular "Business"), listed
   first, followed by **Cloud Services** and **Cyber Security**. Do not reference
   "Klaudsense Assist"; the hero chat preview is titled **"Your AI Assistant (Soon)"**.
@@ -85,12 +85,14 @@ covered, ask instead of inventing it.
 - Mark any placeholder clearly (`[Partner logo]`, `[Photo]`).
 - Use typographic apostrophes and quotes in visible text (’ “ ”), and avoid em dashes.
 
-## Booking (Book a demo)
-- The day and hour picker is front-end only today, using sample availability.
-- All booking logic lives in one module (`src/lib/booking.ts`), with one function to
-  fetch availability and one to submit a booking. Real data will come from a Google
-  Apps Script web app.
-- The endpoint URL comes from an environment variable (`PUBLIC_BOOKING_ENDPOINT`).
+## Contact flow (Let’s talk callback request)
+- Visitors submit a callback request (optional preferred day and WIB time window) or open
+  WhatsApp directly; the earlier day-and-hour picker is switched off behind a feature
+  flag (`FEATURES.booking = false`).
+- All callback request logic lives in one module (`src/lib/contact.ts`) with
+  `submitCallbackRequest(payload)`. Requests create Google Calendar follow-up events via
+  a Google Apps Script web app.
+- The endpoint URL comes from an environment variable (`PUBLIC_CONTACT_ENDPOINT`).
   Never hardcode URLs, keys, or calendar IDs in the repository.
 - Times are shown in WIB (Asia/Jakarta, UTC+7).
 
