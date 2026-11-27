@@ -5,12 +5,16 @@ description: "As organizations modernize, security becomes increasingly importan
 flagship: false
 points:
   - name: "Security Assessment & Advisory"
+    shortLabel: "Security assessment"
     summary: "Review current exposure, access patterns, and operational gaps across on-premise and cloud systems."
   - name: "Security Architecture Review"
+    shortLabel: "Architecture review"
     summary: "Design network segmentation, identity controls, and data protection into your target architecture."
   - name: "Risk & Compliance Advisory"
+    shortLabel: "Risk & compliance"
     summary: "Align security policies, audit readiness, and risk management with Indonesian regulatory and industry requirements."
   - name: "Cloud Security Advisory"
+    shortLabel: "Cloud security"
     summary: "Secure cloud workloads, deployment pipelines, and shared-responsibility boundaries as teams scale."
 pillars:
   - "Posture & exposure review"

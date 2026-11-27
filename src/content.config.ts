@@ -12,6 +12,7 @@ const products = defineCollection({
     points: z.array(
       z.object({
         name: z.string(),
+        shortLabel: z.string().optional(),
         summary: z.string(),
       })
     ),

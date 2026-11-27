@@ -66,8 +66,10 @@ paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on d
   `public/brand/Klaudsense_Logomark.svg` masked in dim vs. `#216CFD -> #6F34FD`
   gradient layers, lighting progressively across steps 1 to 4 with non-overlapping
   popovers on desktop and a vertical curved path on mobile.
-- **Product blocks** (`ProductBlock.astro`, `/what-we-do`): alternating `7fr / 5fr`
-  gradient banner + card-styled capability list.
+- **Product stack cards** (`ProductCard.astro`, `/what-we-do`): sticky stacking
+  `24px`-radius gradient cards with alternating `7fr / 5fr` layout, interactive
+  capability chips, reserved-height `aria-live="polite"` detail panel, and animated
+  4:3 inline SVGs.
 - **How we do it** (`HowWeDoIt.astro`, `/what-we-do` only): 4-step vertical timeline
   with scroll-linked gradient rail and key outcome boxes.
 - **Leadership** (`Leadership.astro`): horizontally scattered 3-card overlapping stack
@@ -83,6 +85,39 @@ paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on d
   (checked state uses `--grad` with `#FFFFFF` text, focus ring uses `3px solid var(--link)`),
   consent checkbox, inline `aria-describedby` errors, `aria-live` status banner, WhatsApp
   secondary button, and accessible confirmation view.
+
+## Product stack card (`ProductCard.astro` + `what-we-do.astro`)
+- **Card geometry & shadow:** `border-radius: 24px`, `height: min(78svh, 640px)` when
+  stacked, `padding: clamp(22px, 4.2svh, 48px)` desktop / `clamp(16px, 2.4svh, 26px)`
+  mobile, `gap: clamp(20px, 3vw, 44px)` desktop / `clamp(12px, 1.8svh, 20px)` mobile,
+  stack row gap `clamp(28px, 4svh, 48px)` (`24px` at `max-width: 768px`), and
+  `box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 24px 48px -12px rgba(11, 16, 32, 0.28)`.
+- **Gradient endpoints (`135deg`, white `#FFFFFF` text):**
+  - AI Applications for Business: `#5B2BE0` to `#A23BEA` (illustration right)
+  - Cloud Services: `#0B3FB0` to `#216CFD` (illustration left on desktop)
+  - Cyber Security: `#3B1FA8` to `#6F34FD` (illustration right)
+- **Translucent surfaces:** detail panel uses `rgba(11, 16, 32, 0.18)` with
+  `1px solid rgba(255, 255, 255, 0.22)` (`border-radius: 16px`,
+  `padding: clamp(12px, 2svh, 20px) clamp(14px, 2vw, 22px)` desktop / `10px 14px` mobile);
+  illustration frame uses `rgba(255, 255, 255, 0.08)` with
+  `1px solid rgba(255, 255, 255, 0.18)` (`border-radius: 20px`, `4 / 3` desktop,
+  `clamp(88px, 15svh, 148px)` height on mobile).
+- **Chips & progress badge:** `44px`-min pill buttons (`border-radius: 999px`); unselected
+  chips use `rgba(11, 16, 32, 0.18)` fill and `1.5px solid rgba(255, 255, 255, 0.45)`
+  border (`rgba(11, 16, 32, 0.28)` / `#FFFFFF` hover); selected chips use `#FFFFFF` fill
+  with `var(--card-accent)` text (`font-weight: 600`), cross-fading panel copy over `150ms`.
+  Progress badge (`1 / 3`..`3 / 3`, `aria-hidden="true"`) uses `rgba(11, 16, 32, 0.22)`
+  fill and `1px solid rgba(255, 255, 255, 0.24)` at top-right (`clamp(16px, 2.6svh, 28px)`).
+- **Motion, stacking & fallbacks:** sticky cascade offsets `14px`, `28px`, `42px` below
+  the navbar (`80px` desktop, `73px` mobile) plus `env(safe-area-inset-top, 0px)`; scroll
+  progress `--p` (`0..1`) scales receding cards to `0.94`, fades `.card-dim` (`#0B1020`) up
+  to `0.24` opacity, and shifts illustrations `-18px` desktop / `-8px` mobile. Six small
+  `rgba(255, 255, 255, 0.18)` perimeter shapes drift on `13s` to `23s` `ease-in-out`
+  `alternate` loops, paused off screen and when covered. On fine pointers, chips lift `-2px`
+  on hover and `Let’s talk` runs a `400ms` one-cycle `±3deg` wiggle on hover/`:focus-visible`.
+  Short viewports (`< 640px` desktop, `< 760px` mobile, or overflowing content),
+  `prefers-reduced-motion: reduce`, and `<noscript>` drop sticky stacking and animations to
+  show a static vertical card list (with all summaries expanded when JS is off).
 
 ## Logo & Imagery
 - Brand files in `public/brand/`: `logo-light.svg` (dark wordmark), `logo-dark.svg`

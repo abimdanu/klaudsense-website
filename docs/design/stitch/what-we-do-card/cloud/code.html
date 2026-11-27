@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Services Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Clash Grotesk';
+      src: local('Clash Grotesk'), local('ClashGrotesk-Semibold'), local('ClashGrotesk-Medium'), local('Space Grotesk');
+    }
+    .font-display {
+      font-family: 'Clash Grotesk', 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F4F6FB] min-h-screen flex items-center justify-center p-8 font-body antialiased selection:bg-white selection:text-[#0B3FB0]">
+
+  <div class="relative w-full max-w-[1140px]">
+    
+    <!-- Next card sliver peeking below -->
+    <div class="absolute -bottom-3 left-4 right-4 h-6 rounded-b-[24px] bg-gradient-to-r from-[#3B1FA8] to-[#6F34FD] shadow-lg opacity-90 -z-10"></div>
+
+    <!-- Main Card: Cloud Services -->
+    <div class="relative w-full rounded-[24px] bg-gradient-to-br from-[#0B3FB0] to-[#216CFD] text-white p-8 md:p-12 shadow-2xl overflow-hidden border border-white/15">
+      
+      <!-- Subtle ambient background accents -->
+      <div class="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-[#216CFD]/30 blur-3xl pointer-events-none"></div>
+
+      <!-- Two-column grid: Illustration LEFT, Content RIGHT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch relative z-10">
+
+        <!-- Left Column: Illustration Panel -->
+        <div class="lg:col-span-5 relative flex flex-col">
+          <div class="relative w-full h-[400px] lg:h-full min-h-[380px] rounded-[20px] bg-white/[0.08] backdrop-blur-md border border-white/20 p-6 overflow-hidden flex items-center justify-center">
+            
+            <!-- Corner badge -->
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white/90 text-xs font-semibold tracking-wider font-body">
+              2 / 3
+            </div>
+
+            <!-- Code-drawn Abstract Illustration: blocks lifting to cloud -->
+            <svg class="w-full h-full max-h-[340px]" viewBox="0 0 360 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Soft glow behind cloud -->
+                <radialGradient id="cloudGlow" cx="72%" cy="26%" r="45%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+                  <stop offset="60%" stop-color="#216CFD" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#0B3FB0" stop-opacity="0"/>
+                </radialGradient>
+                
+                <!-- Cloud gradient -->
+                <linearGradient id="cloudGrad" x1="200" y1="50" x2="310" y2="140" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#D9E6FF" stop-opacity="0.45"/>
+                </linearGradient>
+
+                <!-- Glass cube gradient -->
+                <linearGradient id="glassCube1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#A8CAFF" stop-opacity="0.3"/>
+                </linearGradient>
+                <linearGradient id="glassCube2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#80B2FF" stop-opacity="0.15"/>
+                </linearGradient>
+
+                <!-- Solid rigid block gradient -->
+                <linearGradient id="solidBlock" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#072975"/>
+                  <stop offset="100%" stop-color="#041B54"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Radial glow behind cloud -->
+              <circle cx="260" cy="95" r="90" fill="url(#cloudGlow)" />
+
+              <!-- Connecting flow lines (thin, dashed/dotted) -->
+              <path d="M 85 240 Q 140 180 230 115" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <path d="M 125 220 Q 170 170 250 125" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="2 4"/>
+              <path d="M 155 250 Q 210 200 270 140" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="3 5"/>
+
+              <!-- Smooth rounded cloud at upper right -->
+              <g transform="translate(195, 60)">
+                <!-- Back soft cloud layer -->
+                <path d="M 45 42 C 45 28 58 18 72 20 C 80 8 96 4 110 12 C 122 6 138 12 142 26 C 154 28 162 38 160 50 C 160 62 150 70 138 70 L 45 70 C 30 70 20 58 24 45 C 28 35 38 32 45 42 Z" 
+                      fill="url(#cloudGrad)" 
+                      stroke="rgba(255,255,255,0.6)" 
+                      stroke-width="1.5"
+                      filter="drop-shadow(0 6px 16px rgba(0,0,0,0.15))"/>
+                <!-- Internal cloud soft highlights -->
+                <ellipse cx="95" cy="36" rx="26" ry="16" fill="white" opacity="0.3" filter="blur(4px)"/>
+                <ellipse cx="65" cy="46" rx="18" ry="10" fill="white" opacity="0.25" filter="blur(3px)"/>
+              </g>
+
+              <!-- Rigid, boxy matte blocks at lower left -->
+              <!-- Block 1 (base anchor) -->
+              <g transform="translate(45, 240)">
+                <path d="M 0 16 L 24 4 L 48 16 L 24 28 Z" fill="#0E358A" stroke="rgba(255,255,255,0.2)" stroke-width="0.75"/>
+                <path d="M 0 16 L 24 28 L 24 56 L 0 44 Z" fill="url(#solidBlock)"/>
+                <path d="M 24 28 L 48 16 L 48 44 L 24 56 Z" fill="#061F5E"/>
+              </g>
+
+              <!-- Block 2 (beside base) -->
+              <g transform="translate(85, 255)">
+                <path d="M 0 14 L 20 4 L 40 14 L 20 24 Z" fill="#0E358A" stroke="rgba(255,255,255,0.2)" stroke-width="0.75"/>
+                <path d="M 0 14 L 20 24 L 20 48 L 0 38 Z" fill="url(#solidBlock)"/>
+                <path d="M 20 24 L 40 14 L 40 38 L 20 48 Z" fill="#061F5E"/>
+              </g>
+
+              <!-- Block 3 (stacked behind) -->
+              <g transform="translate(70, 218)">
+                <path d="M 0 14 L 22 3 L 44 14 L 22 25 Z" fill="#1444AA" stroke="rgba(255,255,255,0.3)" stroke-width="0.75"/>
+                <path d="M 0 14 L 22 25 L 22 50 L 0 39 Z" fill="#092E7E"/>
+                <path d="M 22 25 L 44 14 L 44 39 L 22 50 Z" fill="#072466"/>
+              </g>
+
+              <!-- Blocks softening and lifting upward (translucent glass cubes) -->
+              <!-- Ascending Glass Cube 1 -->
+              <g transform="translate(125, 185)">
+                <path d="M 0 12 L 18 2 L 36 12 L 18 22 Z" fill="url(#glassCube1)" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+                <path d="M 0 12 L 18 22 L 18 40 L 0 30 Z" fill="url(#glassCube2)" stroke="rgba(255,255,255,0.4)" stroke-width="0.75"/>
+                <path d="M 18 22 L 36 12 L 36 30 L 18 40 Z" fill="url(#glassCube1)" opacity="0.6" stroke="rgba(255,255,255,0.5)" stroke-width="0.75"/>
+              </g>
+
+              <!-- Ascending Glass Cube 2 (higher, rotated slightly) -->
+              <g transform="translate(168, 140)">
+                <path d="M 0 10 L 15 2 L 30 10 L 15 18 Z" fill="url(#glassCube1)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+                <path d="M 0 10 L 15 18 L 15 32 L 0 24 Z" fill="url(#glassCube2)" stroke="rgba(255,255,255,0.5)" stroke-width="0.75"/>
+                <path d="M 15 18 L 30 10 L 30 24 L 15 32 Z" fill="url(#glassCube1)" opacity="0.7" stroke="rgba(255,255,255,0.6)" stroke-width="0.75"/>
+              </g>
+
+              <!-- Ascending Glass Cube 3 (gathering into cloud) -->
+              <g transform="translate(215, 110)">
+                <path d="M 0 8 L 12 2 L 24 8 L 12 14 Z" fill="white" opacity="0.8" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
+                <path d="M 0 8 L 12 14 L 12 26 L 0 20 Z" fill="url(#glassCube2)" opacity="0.8" stroke="rgba(255,255,255,0.6)" stroke-width="0.75"/>
+                <path d="M 12 14 L 24 8 L 24 20 L 12 26 Z" fill="url(#glassCube1)" opacity="0.75" stroke="rgba(255,255,255,0.6)" stroke-width="0.75"/>
+              </g>
+
+              <!-- Small cubes drifting upward and fading -->
+              <g transform="translate(285, 45)" opacity="0.65">
+                <path d="M 0 6 L 8 1 L 16 6 L 8 11 Z" fill="white" stroke="rgba(255,255,255,0.8)" stroke-width="0.75"/>
+                <path d="M 0 6 L 8 11 L 8 19 L 0 14 Z" fill="white" opacity="0.4"/>
+                <path d="M 8 11 L 16 6 L 16 14 L 8 19 Z" fill="white" opacity="0.6"/>
+              </g>
+
+              <g transform="translate(245, 30)" opacity="0.4">
+                <path d="M 0 4 L 6 1 L 12 4 L 6 7 Z" fill="white"/>
+                <path d="M 0 4 L 6 7 L 6 13 L 0 10 Z" fill="white" opacity="0.3"/>
+                <path d="M 6 7 L 12 4 L 12 10 L 6 13 Z" fill="white" opacity="0.5"/>
+              </g>
+
+              <!-- Soft luminous dots / nodes along stream -->
+              <circle cx="160" cy="190" r="2.5" fill="white" opacity="0.7"/>
+              <circle cx="205" cy="155" r="2" fill="white" opacity="0.9"/>
+              <circle cx="230" cy="95" r="3" fill="white" opacity="0.8"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Column: Text & Content -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-6">
+          
+          <!-- Name & Tagline -->
+          <div class="space-y-2">
+            <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+              Cloud Services
+            </h2>
+            <p class="font-body text-white/90 text-lg sm:text-xl font-normal">
+              Transition legacy workloads into modern cloud environments.
+            </p>
+          </div>
+
+          <!-- Wrapped rounded chips (first chip selected) -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <!-- Chip 1 (Selected: filled white with card's accent color text) -->
+            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-white text-[#0B3FB0] shadow-sm tracking-wide">
+              Readiness assessment
+            </span>
+            <!-- Chip 2 -->
+            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border border-white/40 text-white hover:bg-white/10 transition-colors tracking-wide">
+              Migration
+            </span>
+            <!-- Chip 3 -->
+            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border border-white/40 text-white hover:bg-white/10 transition-colors tracking-wide">
+              Modernization
+            </span>
+            <!-- Chip 4 -->
+            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border border-white/40 text-white hover:bg-white/10 transition-colors tracking-wide">
+              Cost optimization
+            </span>
+            <!-- Chip 5 -->
+            <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium border border-white/40 text-white hover:bg-white/10 transition-colors tracking-wide">
+              Governance
+            </span>
+          </div>
+
+          <!-- Translucent detail panel below the chips -->
+          <div class="rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/20 p-5 text-white/95 leading-relaxed text-sm sm:text-base font-normal">
+            We help businesses design and implement cloud strategies that fit operational priorities while maintaining performance, governance, and cost efficiency.
+          </div>
+
+          <!-- Action Button -->
+          <div class="pt-2">
+            <button class="inline-flex items-center justify-center px-7 py-3 rounded-full bg-white text-[#0B3FB0] hover:bg-white/95 font-semibold text-sm sm:text-base tracking-wide shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]">
+              Let's talk
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

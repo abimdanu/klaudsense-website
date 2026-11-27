@@ -1,17 +1,21 @@
 ---
 title: "AI Applications for Business"
 tagline: "Deploy AI tools for enterprise efficiency."
-description: "Deploying AI at enterprise scale takes more than plugging in an API. It requires the right infrastructure, the right data, and a clear strategy. We help you find where AI creates real value, design the architecture to support it, and deploy it securely."
+description: "AI is reshaping how businesses operate. We help you identify where AI creates real value, design the architecture to support it, and deploy solutions that are secure, scalable, and aligned with your business objectives."
 flagship: true
 points:
   - name: "AI Use Case Identification & Business Case Development"
-    summary: "Evaluate workflows against operational feasibility, risk, and measurable business outcomes before writing code."
+    shortLabel: "Use-case identification"
+    summary: "Before writing code, we evaluate workflows against operational feasibility, risk, and measurable business outcomes."
   - name: "Enterprise AI Architecture & Infrastructure Design"
-    summary: "Design private retrieval pipelines, data boundaries, and compute topologies suited to your existing environment."
+    shortLabel: "Enterprise AI architecture"
+    summary: "Design pipelines, data boundaries, and topologies suited to your existing environment."
   - name: "AI Application Development & Integration"
-    summary: "Build and connect production AI assistants and workflow tools directly into your customer channels, ERP, and internal systems."
+    shortLabel: "AI app development"
+    summary: "Build and connect AI assistants and workflow tools into your channels, ERP, and other systems."
   - name: "Responsible AI Frameworks & Governance"
-    summary: "Put access controls, source citations, audit trails, and policy guardrails in place from day one."
+    shortLabel: "Responsible AI"
+    summary: "Put access controls and logs in place from day one."
 pillars:
   - "Use-case prioritization"
   - "Grounded enterprise retrieval"

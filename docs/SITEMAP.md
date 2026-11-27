@@ -39,18 +39,7 @@ Home | What We Do | About Us | Contact | [theme icon] | [Let’s talk]
    copyright bar.
 
 ## What We Do page (`/what-we-do`, `#what-we-do`)
-1. **Header**: centered "What we do" title, "Building the foundations for modern,
-   intelligent, and secure businesses", and introductory paragraph.
-2. **Three alternating product blocks** (`7fr / 5fr`):
-   - `#ai-applications`: AI Applications for Business (Flagship practice)
-   - `#cloud`: Cloud Services
-   - `#cyber-security`: Cyber Security
-   Each block pairs a gradient summary panel + `[Let’s talk]` with card-styled
-   capability points.
-3. **How we do it** (`#how-we-do-it`, `HowWeDoIt`): interactive 4-step vertical timeline
-   pairing each advisory phase with its key outcome.
-4. **Closing CTA banner**: "Every organization’s priorities are different" +
-   `[Let’s talk]`.
+Centered "What we do" header ("Building the foundations for modern, intelligent, and secure businesses" + intro paragraph), followed by a sticky vertical stack of three interactive gradient offering cards (`#ai-applications`, `#cloud`, `#cyber-security` via `ProductCard.astro` with wrapped capability chips, a reserved-height detail panel, animated inline SVG scenes, and `[Let’s talk]`, falling back to a static list on short screens, no JS, or `prefers-reduced-motion`), the 4-step `#how-we-do-it` vertical timeline (`HowWeDoIt.astro`), and the closing "Every organization’s priorities are different" `[Let’s talk]` banner.
 
 ## Callback contact flow
 Visitor enters name, preferred channel (`whatsapp` default or `email`), contact detail

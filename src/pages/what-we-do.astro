@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ProductBlock from "../components/ProductBlock.astro";
+import ProductCard from "../components/ProductCard.astro";
 import HowWeDoIt from "../components/HowWeDoIt.astro";
 import { getCollection } from "astro:content";
 
@@ -26,9 +26,26 @@ const products = (await getCollection("products")).sort((a, b) => a.data.order -
     </section>
 
     <section class="wwd-products">
-      <div class="wrap prods-stack">
-        {products.map((p, i) => <ProductBlock product={p} index={i} />)}
+      <div class="wrap prods-stack" id="prods-stack">
+        {products.map((p, i) => <ProductCard product={p} index={i} total={products.length} />)}
       </div>
+      <noscript>
+        <style>
+          .detail-item {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            grid-area: auto !important;
+            margin-top: 8px !important;
+          }
+          .detail-item:first-child {
+            margin-top: 0 !important;
+          }
+          .detail-panel {
+            display: block !important;
+          }
+        </style>
+      </noscript>
     </section>
 
     <HowWeDoIt />
@@ -93,11 +110,12 @@ const products = (await getCollection("products")).sort((a, b) => a.data.order -
   .wwd-products {
     padding: 24px 0 96px;
     background: var(--bg);
+    overflow-x: clip;
   }
   .prods-stack {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: clamp(28px, 4svh, 48px);
   }
   .wwd-closing {
     background: var(--bg);
@@ -144,7 +162,7 @@ const products = (await getCollection("products")).sort((a, b) => a.data.order -
       padding: 16px 0 64px;
     }
     .prods-stack {
-      gap: 28px;
+      gap: 24px;
     }
     .closing-banner {
       padding: 44px 22px;
@@ -152,3 +170,145 @@ const products = (await getCollection("products")).sort((a, b) => a.data.order -
     }
   }
 </style>
+
+<script>
+  const stack = document.getElementById("prods-stack") as HTMLElement | null;
+  if (stack) {
+    const slots = Array.from(
+      stack.querySelectorAll<HTMLElement>("[data-card-slot]"),
+    );
+    const cards = slots.map((slot) =>
+      slot.querySelector<HTMLElement>("[data-prod-card]"),
+    );
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopQuery = window.matchMedia("(min-width: 900px)");
+
+    // Minimum viewport height where min(78svh, 640px) comfortably holds card content
+    // and leaves room below the last sticky offset (desktop >= 640px, mobile >= 760px).
+    const MIN_STACK_H_DESKTOP = 640;
+    const MIN_STACK_H_MOBILE = 760;
+
+    let isStacked = false;
+    let inView = false;
+    let rafId = 0;
+
+    const resetProgress = () => {
+      slots.forEach((slot) => {
+        slot.style.setProperty("--p", "0");
+        slot.classList.remove("is-covered");
+      });
+    };
+
+    const syncLoopSpeed = (card: HTMLElement, p: number) => {
+      if (typeof card.getAnimations !== "function") return;
+      const rate = p <= 0.02 ? 1 : Math.max(0.18, 1 - p * 1.8);
+      card.getAnimations({ subtree: true }).forEach((anim) => {
+        if (
+          typeof anim.updatePlaybackRate === "function" &&
+          anim.effect instanceof KeyframeEffect &&
+          anim.effect.target instanceof Element &&
+          anim.effect.target.classList.contains("anim-loop")
+        ) {
+          anim.updatePlaybackRate(rate);
+        }
+      });
+    };
+
+    const updateStackProgress = () => {
+      if (!isStacked) {
+        resetProgress();
+        return;
+      }
+      for (let i = 0; i < slots.length - 1; i++) {
+        const currSlot = slots[i];
+        const currCard = cards[i];
+        const nextSlot = slots[i + 1];
+        if (!currCard || !nextSlot) continue;
+
+        const currTop = currCard.getBoundingClientRect().top;
+        const nextTop = nextSlot.getBoundingClientRect().top;
+        const cardH = currCard.offsetHeight;
+        const stepSpan = Math.max(1, cardH - 14);
+        const covered = currTop + cardH - nextTop;
+        const p = Math.min(1, Math.max(0, covered / stepSpan));
+        currSlot.style.setProperty("--p", p.toFixed(4));
+        currSlot.classList.toggle("is-covered", p >= 0.45);
+        syncLoopSpeed(currCard, p);
+      }
+      slots[slots.length - 1]?.style.setProperty("--p", "0");
+      slots[slots.length - 1]?.classList.remove("is-covered");
+    };
+
+    const evaluateStackFit = () => {
+      if (motionQuery.matches) {
+        isStacked = false;
+        stack.classList.remove("is-stacked");
+        resetProgress();
+        return;
+      }
+      const minH = desktopQuery.matches
+        ? MIN_STACK_H_DESKTOP
+        : MIN_STACK_H_MOBILE;
+      if (window.innerHeight < minH) {
+        isStacked = false;
+        stack.classList.remove("is-stacked");
+        resetProgress();
+        return;
+      }
+      stack.classList.add("is-stacked");
+      const fitsContent = cards.every(
+        (card) => !card || card.scrollHeight <= card.clientHeight + 2,
+      );
+      isStacked = fitsContent;
+      stack.classList.toggle("is-stacked", isStacked);
+      if (isStacked) {
+        updateStackProgress();
+      } else {
+        resetProgress();
+      }
+    };
+
+    const onScroll = () => {
+      if (!inView || !isStacked || rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateStackProgress();
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          if (inView && isStacked) updateStackProgress();
+        },
+        { rootMargin: "160px 0px" },
+      );
+      io.observe(stack);
+
+      const cardIo = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const slot = entry.target as HTMLElement;
+            slot.classList.toggle("is-in-view", entry.isIntersecting);
+            if (entry.isIntersecting) {
+              slot.classList.add("is-entered");
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      slots.forEach((slot) => cardIo.observe(slot));
+    } else {
+      inView = true;
+      slots.forEach((slot) => slot.classList.add("is-in-view", "is-entered"));
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", evaluateStackFit, { passive: true });
+    motionQuery.addEventListener("change", evaluateStackFit);
+    desktopQuery.addEventListener("change", evaluateStackFit);
+
+    evaluateStackFit();
+  }
+</script>

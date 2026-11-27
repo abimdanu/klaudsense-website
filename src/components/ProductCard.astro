@@ -1,0 +1,1086 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  product: CollectionEntry<"products">;
+  index: number;
+  total: number;
+}
+
+const { product, index, total } = Astro.props;
+const visualLeft = index % 2 === 1;
+const stackOffset = (index + 1) * 14;
+const tailPad = (total - 1 - index) * 14;
+const grad = `linear-gradient(135deg, ${product.data.gradientFrom}, ${product.data.gradientTo})`;
+const panelId = `${product.data.anchor}-panel`;
+---
+
+<div
+  class="card-slot"
+  id={product.data.anchor}
+  data-card-slot
+  data-card-index={index}
+  style={`--stack-offset: ${stackOffset}px; --tail-pad: ${tailPad}px; --card-index: ${index}; --p: 0;`}
+>
+  <article
+    class:list={["prod-card", { "visual-left": visualLeft }]}
+    style={`--card-grad: ${grad}; --card-accent: ${product.data.gradientFrom};`}
+    data-prod-card
+  >
+    <div class="card-dim" aria-hidden="true"></div>
+
+    <div class="card-shapes" aria-hidden="true">
+      <svg class="card-shape shape-a anim-loop" width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <svg class="card-shape shape-b anim-loop" width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <svg class="card-shape shape-c anim-loop" width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
+        <circle cx="4" cy="4" r="4" />
+      </svg>
+      <svg class="card-shape shape-d anim-loop" width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <rect x="1.5" y="1.5" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <svg class="card-shape shape-e anim-loop" width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <svg class="card-shape shape-f anim-loop" width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div class="card-grid">
+      <div class="card-copy">
+        <div class="card-head">
+          <h2>{product.data.title}</h2>
+          <p class="card-tagline">{product.data.tagline}</p>
+
+          <div class="chip-list" data-chip-group>
+            {product.data.points.map((pt, j) => (
+              <button
+                type="button"
+                class:list={["chip-btn", { "is-selected": j === 0 }]}
+                data-chip-index={j}
+                aria-expanded={j === 0 ? "true" : "false"}
+                aria-controls={panelId}
+              >
+                {pt.shortLabel ?? pt.name}
+              </button>
+            ))}
+          </div>
+
+          <div class="detail-panel" id={panelId} aria-live="polite">
+            {product.data.points.map((pt, j) => (
+              <p
+                class:list={["detail-item", { "is-shown": j === 0 }]}
+                data-detail-index={j}
+                aria-hidden={j === 0 ? "false" : "true"}
+              >
+                {pt.summary}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <a class="btn on-color card-cta" href="/#contact">
+            Let’s talk
+          </a>
+        </div>
+      </div>
+
+      <div class="card-visual" aria-hidden="true">
+        <div class="visual-frame">
+          <div class="visual-parallax">
+            {product.data.illustration === "ai" && (
+              <svg
+                class="visual-scene scene-ai"
+                viewBox="0 0 360 320"
+                fill="none"
+                preserveAspectRatio="xMidYMid meet"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <radialGradient id="ai-core-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46" />
+                    <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.15" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                {/* Radiating outer & inner rings */}
+                <circle
+                  class="scene-draw"
+                  pathLength="100"
+                  cx="180"
+                  cy="160"
+                  r="134"
+                  stroke="rgba(255,255,255,0.18)"
+                  stroke-dasharray="5 6"
+                  stroke-width="1.3"
+                />
+                <circle
+                  class="scene-draw"
+                  pathLength="100"
+                  cx="180"
+                  cy="160"
+                  r="68"
+                  stroke="rgba(255,255,255,0.36)"
+                  stroke-width="1.6"
+                />
+                <circle cx="180" cy="160" r="58" fill="url(#ai-core-halo)" />
+
+                {/* Orbiting ring with satellite nodes */}
+                <g transform="translate(180 160)">
+                  <g class="ai-orbit anim-loop">
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="102"
+                      stroke="rgba(255,255,255,0.3)"
+                      stroke-dasharray="8 5"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="102" cy="0" r="4.5" fill="#FFFFFF" fill-opacity="0.94" />
+                    <circle cx="102" cy="0" r="9" stroke="rgba(255,255,255,0.38)" stroke-width="1.1" />
+                    <circle cx="-72.1" cy="-72.1" r="3.5" fill="#FFFFFF" fill-opacity="0.76" />
+                  </g>
+                </g>
+
+                {/* Converging dashed data lines reaching outer nodes */}
+                <g class="ai-lines">
+                  <line class="ai-flow anim-loop" x1="34" y1="54" x2="180" y2="160" stroke="rgba(255,255,255,0.48)" stroke-dasharray="5 5" stroke-width="1.3" />
+                  <line class="ai-flow anim-loop flow-b" x1="118" y1="26" x2="180" y2="160" stroke="rgba(255,255,255,0.38)" stroke-dasharray="4 5" stroke-width="1.2" />
+                  <line class="ai-flow anim-loop" x1="324" y1="54" x2="180" y2="160" stroke="rgba(255,255,255,0.5)" stroke-dasharray="5 5" stroke-width="1.3" />
+                  <line class="ai-flow anim-loop flow-b" x1="248" y1="24" x2="180" y2="160" stroke="rgba(255,255,255,0.4)" stroke-dasharray="4 5" stroke-width="1.2" />
+                  <line class="ai-flow anim-loop flow-b" x1="24" y1="176" x2="180" y2="160" stroke="rgba(255,255,255,0.42)" stroke-dasharray="4 5" stroke-width="1.25" />
+                  <line class="ai-flow anim-loop" x1="336" y1="154" x2="180" y2="160" stroke="rgba(255,255,255,0.46)" stroke-dasharray="5 5" stroke-width="1.25" />
+                  <line class="ai-flow anim-loop flow-b" x1="64" y1="278" x2="180" y2="160" stroke="rgba(255,255,255,0.44)" stroke-dasharray="4 5" stroke-width="1.25" />
+                  <line class="ai-flow anim-loop" x1="300" y1="274" x2="180" y2="160" stroke="rgba(255,255,255,0.5)" stroke-dasharray="5 5" stroke-width="1.3" />
+                </g>
+
+                {/* Scattered outer nodes near frame edges */}
+                <circle cx="34" cy="54" r="4.5" fill="#FFFFFF" />
+                <circle cx="34" cy="54" r="9.5" stroke="rgba(255,255,255,0.38)" stroke-width="1.1" />
+                <circle cx="118" cy="26" r="3.5" fill="#FFFFFF" fill-opacity="0.86" />
+                <circle cx="324" cy="54" r="5" fill="#FFFFFF" />
+                <circle cx="324" cy="54" r="10" stroke="rgba(255,255,255,0.38)" stroke-width="1.1" />
+                <circle cx="248" cy="24" r="3.5" fill="#FFFFFF" fill-opacity="0.88" />
+                <circle cx="24" cy="176" r="4" fill="#FFFFFF" fill-opacity="0.88" />
+                <circle cx="336" cy="154" r="4.5" fill="#FFFFFF" fill-opacity="0.94" />
+                <circle cx="64" cy="278" r="4.5" fill="#FFFFFF" fill-opacity="0.92" />
+                <circle cx="300" cy="274" r="5" fill="#FFFFFF" />
+                <circle cx="300" cy="274" r="10" stroke="rgba(255,255,255,0.38)" stroke-width="1.1" />
+
+                {/* Larger pulsing core */}
+                <g transform="translate(180 160)">
+                  <g class="ai-core-pulse anim-loop">
+                    <circle cx="0" cy="0" r="32" fill="rgba(255,255,255,0.18)" />
+                    <circle cx="0" cy="0" r="20" fill="rgba(255,255,255,0.34)" />
+                    <circle cx="0" cy="0" r="11" fill="#FFFFFF" />
+                  </g>
+                </g>
+              </svg>
+            )}
+
+            {product.data.illustration === "cloud" && (
+              <svg
+                class="visual-scene scene-cloud"
+                viewBox="0 0 360 320"
+                fill="none"
+                preserveAspectRatio="xMidYMid meet"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <radialGradient id="cloud-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34" />
+                    <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="cloud-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+                    <stop offset="100%" stop-color="#DCE9FF" stop-opacity="0.82" />
+                  </linearGradient>
+                </defs>
+
+                {/* Migration diagonal tracks spanning bottom-left to top-right */}
+                <line class="scene-draw" pathLength="100" x1="100" y1="226" x2="254" y2="114" stroke="rgba(255,255,255,0.34)" stroke-dasharray="4 5" stroke-width="1.3" />
+                <line class="scene-draw" pathLength="100" x1="126" y1="244" x2="278" y2="132" stroke="rgba(255,255,255,0.24)" stroke-dasharray="4 5" stroke-width="1.2" />
+
+                {/* Rigid boxy legacy cluster anchored bottom-left */}
+                <g transform="translate(26 226)">
+                  <path d="M0 16 26 3 52 16 26 29 Z" fill="#1444AA" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+                  <path d="M0 16 26 29v28L0 44 Z" fill="#0B2E82" />
+                  <path d="M26 29 52 16v28L26 57 Z" fill="#071F5E" />
+                </g>
+                <g transform="translate(76 242)">
+                  <path d="M0 14 22 3 44 14 22 25 Z" fill="#174BB8" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+                  <path d="M0 14 22 25v24L0 38 Z" fill="#0B2E82" />
+                  <path d="M22 25 44 14v24L22 49 Z" fill="#071F5E" />
+                </g>
+                <g transform="translate(54 196)">
+                  <path d="M0 14 24 2 48 14 24 26 Z" fill="#1C56CC" stroke="rgba(255,255,255,0.36)" stroke-width="1" />
+                  <path d="M0 14 24 26v26L0 40 Z" fill="#0E3794" />
+                  <path d="M24 26 48 14v26L24 52 Z" fill="#09266E" />
+                </g>
+
+                {/* Lifting translucent cubes transitioning diagonally upward */}
+                <g class="cloud-cube-rise anim-loop rise-a">
+                  <g transform="translate(132 164)">
+                    <path d="M0 11 18 2 36 11 18 20 Z" fill="rgba(255,255,255,0.54)" stroke="rgba(255,255,255,0.88)" stroke-width="1.1" />
+                    <path d="M0 11 18 20v20L0 31 Z" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" />
+                    <path d="M18 20 36 11v20L18 40 Z" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.46)" stroke-width="0.9" />
+                  </g>
+                </g>
+                <g class="cloud-cube-rise anim-loop rise-b">
+                  <g transform="translate(182 124)">
+                    <path d="M0 9 15 1.5 30 9 15 16.5 Z" fill="rgba(255,255,255,0.7)" stroke="rgba(255,255,255,0.92)" stroke-width="1.1" />
+                    <path d="M0 9 15 16.5v16L0 25 Z" fill="rgba(255,255,255,0.36)" stroke="rgba(255,255,255,0.58)" stroke-width="0.9" />
+                    <path d="M15 16.5 30 9v16L15 32.5 Z" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" />
+                  </g>
+                </g>
+
+                {/* Large floating cloud at top right */}
+                <circle cx="256" cy="96" r="78" fill="url(#cloud-halo)" />
+                <g class="cloud-float anim-loop">
+                  <g transform="translate(174 44) scale(1.16)">
+                    <path
+                      d="M36 46c0-13 11-23 24-21 8-12 24-16 36-8 11-5 25 2 28 15 11 2 18 11 17 22-1 11-10 18-21 18H36c-13 0-22-10-18-22 3-9 11-12 18-4Z"
+                      fill="url(#cloud-fill)"
+                      stroke="#FFFFFF"
+                      stroke-opacity="0.88"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M46 42c6-9 18-13 28-8 6-9 18-11 27-5"
+                      stroke="#FFFFFF"
+                      stroke-opacity="0.68"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+
+                {/* Small cubes drifting upward and fading */}
+                <g class="cloud-cube-rise anim-loop rise-c">
+                  <g transform="translate(274 34)">
+                    <path d="M0 5.5 9 1 18 5.5 9 10 Z" fill="#FFFFFF" fill-opacity="0.86" />
+                    <path d="M0 5.5 9 10v9L0 14.5 Z" fill="#FFFFFF" fill-opacity="0.46" />
+                    <path d="M9 10 18 5.5v9L9 19 Z" fill="#FFFFFF" fill-opacity="0.64" />
+                  </g>
+                </g>
+                <g class="cloud-cube-rise anim-loop rise-d">
+                  <g transform="translate(228 24)">
+                    <path d="M0 4.5 7 1 14 4.5 7 8 Z" fill="#FFFFFF" fill-opacity="0.74" />
+                    <path d="M0 4.5 7 8v7L0 11.5 Z" fill="#FFFFFF" fill-opacity="0.36" />
+                    <path d="M7 8 14 4.5v7L7 15 Z" fill="#FFFFFF" fill-opacity="0.54" />
+                  </g>
+                </g>
+              </svg>
+            )}
+
+            {product.data.illustration === "cyber" && (
+              <svg
+                class="visual-scene scene-cyber"
+                viewBox="0 0 360 320"
+                fill="none"
+                preserveAspectRatio="xMidYMid meet"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <radialGradient id="cyber-halo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36" />
+                    <stop offset="48%" stop-color="#A88BFF" stop-opacity="0.24" />
+                    <stop offset="100%" stop-color="#3B1FA8" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="shield-fill" x1="108" y1="56" x2="252" y2="262" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.44" />
+                    <stop offset="48%" stop-color="#D7C7FF" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#6F34FD" stop-opacity="0.34" />
+                  </linearGradient>
+                </defs>
+
+                <circle cx="180" cy="160" r="126" fill="url(#cyber-halo)" />
+
+                {/* Large tilted rotating orbital rings reaching near frame edges */}
+                <g transform="translate(180 160) rotate(-22)">
+                  <g class="cyber-ring-a anim-loop">
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="144"
+                      ry="56"
+                      stroke="rgba(255,255,255,0.44)"
+                      stroke-dasharray="10 6"
+                      stroke-width="1.5"
+                    />
+                    <circle cx="144" cy="0" r="4.2" fill="#FFFFFF" />
+                    <circle cx="144" cy="0" r="8.5" stroke="rgba(255,255,255,0.38)" stroke-width="1.1" />
+                  </g>
+                </g>
+
+                <g transform="translate(180 160) rotate(32)">
+                  <g class="cyber-ring-b anim-loop">
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="126"
+                      ry="46"
+                      stroke="rgba(255,255,255,0.36)"
+                      stroke-dasharray="6 5"
+                      stroke-width="1.3"
+                    />
+                    <circle cx="-126" cy="0" r="3.6" fill="#FFFFFF" fill-opacity="0.9" />
+                  </g>
+                </g>
+
+                <g transform="translate(180 160) rotate(4)">
+                  <g class="cyber-ring-c anim-loop">
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="102"
+                      ry="34"
+                      stroke="rgba(255,255,255,0.3)"
+                      stroke-dasharray="4 4"
+                      stroke-width="1.2"
+                    />
+                  </g>
+                </g>
+
+                {/* Larger central shield */}
+                <path
+                  class="scene-draw"
+                  pathLength="100"
+                  d="M180 56c44 0 72 15 72 56 0 72-52 124-72 144-20-20-72-72-72-144 0-41 28-56 72-56Z"
+                  fill="url(#shield-fill)"
+                  stroke="rgba(255,255,255,0.7)"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M180 72c34 0 58 11 58 40 0 54-39 98-58 118-19-20-58-64-58-118 0-29 24-40 58-40Z"
+                  stroke="rgba(255,255,255,0.3)"
+                  stroke-width="1.1"
+                />
+                <line
+                  x1="180"
+                  y1="72"
+                  x2="180"
+                  y2="240"
+                  stroke="rgba(255,255,255,0.34)"
+                  stroke-dasharray="6 4"
+                  stroke-width="1.3"
+                />
+
+                {/* Shield edge light sweep */}
+                <path
+                  class="cyber-sweep anim-loop"
+                  pathLength="100"
+                  d="M180 56c44 0 72 15 72 56 0 72-52 124-72 144-20-20-72-72-72-144 0-41 28-56 72-56Z"
+                  stroke="#FFFFFF"
+                  stroke-opacity="0.94"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-dasharray="20 80"
+                />
+              </svg>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<style>
+  .card-slot {
+    --nav-h: 80px;
+    position: relative;
+    z-index: calc(1 + var(--card-index));
+    scroll-margin-top: var(--stack-offset);
+  }
+  :global(.prods-stack.is-stacked) .card-slot {
+    position: sticky;
+    top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + var(--stack-offset));
+    padding-bottom: var(--tail-pad);
+  }
+  .prod-card {
+    --card-frame-bg: rgba(255, 255, 255, 0.08);
+    --card-frame-border: rgba(255, 255, 255, 0.18);
+    --card-frame-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --card-section-gap: clamp(24px, 4svh, 40px);
+    position: relative;
+    overflow: clip;
+    border-radius: 24px;
+    background: var(--card-grad);
+    color: #ffffff;
+    padding: clamp(28px, 3.2vw, 48px);
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.3),
+      0 24px 48px -12px rgba(11, 16, 32, 0.28);
+    transform-origin: center top;
+  }
+  :global(.prods-stack.is-stacked) .prod-card {
+    min-height: var(--stack-card-h, auto);
+    transform: scale(calc(1 - var(--p) * 0.06));
+    will-change: transform;
+  }
+  .card-dim {
+    position: absolute;
+    inset: 0;
+    background: #0b1020;
+    opacity: calc(var(--p) * 0.24);
+    pointer-events: none;
+    z-index: 3;
+    border-radius: inherit;
+  }
+  .card-grid {
+    position: relative;
+    z-index: 1;
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(20px, 3vw, 44px);
+    align-items: stretch;
+  }
+  .prod-card.visual-left .card-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .prod-card.visual-left .card-copy {
+    order: 2;
+  }
+  .prod-card.visual-left .card-visual {
+    order: 1;
+  }
+  .card-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .card-head h2 {
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, min(3.8vw, 5.4svh), 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .card-tagline {
+    margin: clamp(8px, 1.2svh, 14px) 0 0;
+    font: 400 clamp(14.5px, min(1.5vw, 2.1svh), 18px) / 1.45 var(--font-body);
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 52ch;
+  }
+  .chip-list {
+    margin-top: var(--card-section-gap);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .card-shapes {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .card-shape {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.18);
+  }
+  .shape-a {
+    top: 6%;
+    left: 3%;
+    animation: shape-float-a 14s ease-in-out -2s infinite alternate;
+  }
+  .shape-b {
+    top: 12%;
+    right: 24%;
+    animation: shape-float-b 18s ease-in-out -7s infinite alternate;
+  }
+  .shape-c {
+    bottom: 8%;
+    left: 46%;
+    animation: shape-float-a 13s ease-in-out -4s infinite alternate;
+  }
+  .shape-d {
+    top: 9%;
+    left: 49%;
+    animation: shape-float-b 21s ease-in-out -11s infinite alternate;
+  }
+  .shape-e {
+    bottom: 8%;
+    right: 5%;
+    animation: shape-float-a 16s ease-in-out -5s infinite alternate;
+  }
+  .shape-f {
+    bottom: 7%;
+    left: 4%;
+    animation: shape-float-b 23s ease-in-out -14s infinite alternate;
+  }
+  @keyframes shape-float-a {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(8px, -10px, 0) rotate(12deg);
+    }
+  }
+  @keyframes shape-float-b {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    to {
+      transform: translate3d(-9px, 9px, 0) rotate(-14deg);
+    }
+  }
+
+  .chip-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    background: rgba(11, 16, 32, 0.18);
+    color: #ffffff;
+    font: 600 14px/1.2 var(--font-body);
+    transition:
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease;
+  }
+  .chip-btn:hover {
+    border-color: #ffffff;
+    background: rgba(11, 16, 32, 0.28);
+  }
+  .chip-btn.is-selected {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--card-accent);
+  }
+  .chip-btn:focus-visible,
+  .card-cta:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+  .detail-panel {
+    margin-top: clamp(12px, 2.2svh, 22px);
+    padding: clamp(12px, 2svh, 20px) clamp(14px, 2vw, 22px);
+    border-radius: 16px;
+    background: var(--card-frame-bg);
+    border: 1px solid var(--card-frame-border);
+    box-shadow: var(--card-frame-shadow);
+    display: grid;
+    align-items: center;
+  }
+  .detail-item {
+    grid-area: 1 / 1;
+    margin: 0;
+    font: 400 clamp(13.5px, min(1.3vw, 2svh), 15.5px) / 1.5 var(--font-body);
+    color: #ffffff;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
+  }
+  .detail-item.is-shown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 0s;
+  }
+  .card-actions {
+    margin-top: var(--card-section-gap);
+    display: flex;
+    align-items: center;
+  }
+  .card-cta {
+    color: var(--card-accent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-cta:hover,
+    .card-cta:focus-visible {
+      animation: btn-wiggle 400ms ease-in-out 1;
+    }
+  }
+  @keyframes btn-wiggle {
+    0% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(-3deg);
+    }
+    55% {
+      transform: rotate(3deg);
+    }
+    80% {
+      transform: rotate(-1.5deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+  .card-visual {
+    align-self: stretch;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .visual-frame {
+    width: 100%;
+    height: 100%;
+    padding: clamp(10px, 1.3vw, 16px);
+    border-radius: 20px;
+    background: var(--card-frame-bg);
+    border: 1px solid var(--card-frame-border);
+    box-shadow: var(--card-frame-shadow);
+    overflow: visible;
+    display: grid;
+    place-items: center;
+  }
+  .visual-parallax {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  :global(.prods-stack.is-stacked) .visual-parallax {
+    transform: translate3d(0, calc(var(--p) * -12px), 0);
+  }
+  .visual-scene {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  :global(.prods-stack.is-stacked) .visual-scene {
+    opacity: 0;
+    transform: scale(0.94);
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :global(.prods-stack.is-stacked) .card-slot.is-entered .visual-scene {
+    opacity: 1;
+    transform: scale(1);
+  }
+  :global(.prods-stack.is-stacked) .scene-draw {
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :global(.prods-stack.is-stacked) .card-slot.is-entered .scene-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .anim-loop {
+    animation-play-state: paused;
+  }
+  .card-slot.is-in-view.is-entered:not(.is-covered) .anim-loop {
+    animation-play-state: running;
+  }
+
+  .ai-flow {
+    animation: ai-dash-flow 3.6s linear infinite;
+  }
+  .ai-flow.flow-b {
+    animation-duration: 4.8s;
+  }
+  .ai-core-pulse {
+    animation: ai-pulse 4.2s ease-in-out infinite alternate;
+  }
+  .ai-orbit {
+    animation: scene-spin 28s linear infinite;
+  }
+
+  .cloud-float {
+    animation: cloud-bob 6.5s ease-in-out infinite alternate;
+  }
+  .cloud-cube-rise {
+    animation: cube-drift 6.4s ease-in-out infinite;
+  }
+  .cloud-cube-rise.rise-b {
+    animation-delay: -1.8s;
+    animation-duration: 7.2s;
+  }
+  .cloud-cube-rise.rise-c {
+    animation-delay: -3.1s;
+    animation-duration: 5.8s;
+  }
+  .cloud-cube-rise.rise-d {
+    animation-delay: -4.6s;
+    animation-duration: 6.8s;
+  }
+
+  .cyber-ring-a {
+    animation: scene-spin 22s linear infinite;
+  }
+  .cyber-ring-b {
+    animation: scene-spin 32s linear reverse infinite;
+  }
+  .cyber-ring-c {
+    animation: scene-spin 42s linear infinite;
+  }
+  .cyber-sweep {
+    animation: shield-sweep 5.5s linear infinite;
+  }
+
+  @keyframes ai-dash-flow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+  @keyframes ai-pulse {
+    from {
+      transform: scale(0.95);
+      opacity: 0.86;
+    }
+    to {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+  }
+  @keyframes scene-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes cloud-bob {
+    from {
+      transform: translate3d(0, 2px, 0);
+    }
+    to {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+  @keyframes cube-drift {
+    0% {
+      transform: translate3d(-3px, 10px, 0);
+      opacity: 0.7;
+    }
+    35% {
+      opacity: 0.95;
+    }
+    100% {
+      transform: translate3d(5px, -16px, 0);
+      opacity: 0;
+    }
+  }
+  @keyframes shield-sweep {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .card-slot {
+      --nav-h: 73px;
+    }
+    .card-grid,
+    .prod-card.visual-left .card-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      gap: clamp(12px, 1.8svh, 18px);
+      align-content: start;
+    }
+    .card-copy,
+    .prod-card.visual-left .card-copy {
+      order: 2;
+    }
+    .card-visual,
+    .prod-card.visual-left .card-visual {
+      order: 1;
+      align-self: start;
+      height: auto;
+    }
+    .visual-frame {
+      height: clamp(192px, 24svh, 228px);
+      padding: 10px 12px;
+    }
+    :global(.prods-stack.is-stacked) .visual-parallax {
+      transform: translate3d(0, calc(var(--p) * -6px), 0);
+    }
+    .visual-scene {
+      max-height: 100%;
+    }
+    .prod-card {
+      --card-section-gap: clamp(18px, 2.6svh, 26px);
+    }
+    .card-head h2,
+    .prod-card.visual-left .card-head h2 {
+      font-size: clamp(24px, 6.2vw, 34px);
+    }
+    .chip-list {
+      gap: 6px 8px;
+    }
+    .chip-btn {
+      padding: 0 14px;
+      font-size: 13.5px;
+    }
+    .detail-panel {
+      margin-top: clamp(10px, 1.4svh, 14px);
+      padding: 10px 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.prods-stack.is-stacked) .card-slot {
+      position: relative;
+      top: auto;
+      padding-bottom: 0;
+    }
+    :global(.prods-stack.is-stacked) .prod-card {
+      min-height: 0;
+      transform: none;
+      will-change: auto;
+    }
+    .card-dim {
+      display: none;
+    }
+    :global(.prods-stack.is-stacked) .visual-parallax,
+    :global(.prods-stack.is-stacked) .visual-scene {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    :global(.prods-stack.is-stacked) .scene-draw {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+    .anim-loop {
+      animation: none;
+    }
+    .chip-btn,
+    .detail-item {
+      transition: none;
+    }
+    .card-cta:hover,
+    .card-cta:focus-visible {
+      transform: none;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const stack = document.getElementById("prods-stack") as HTMLElement | null;
+  const cardRoots = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-prod-card]"),
+  );
+
+  if (stack && cardRoots.length > 0) {
+    const desktopQuery = window.matchMedia("(min-width: 900px)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const heads = Array.from(stack.querySelectorAll<HTMLElement>(".card-head"));
+    let syncing = false;
+
+    const syncStackHeights = () => {
+      if (syncing) return;
+      syncing = true;
+      stack.style.removeProperty("--stack-card-h");
+      if (motionQuery.matches) {
+        syncing = false;
+        return;
+      }
+      const maxH = Math.ceil(
+        Math.max(...cardRoots.map((el) => el.offsetHeight)),
+      );
+      const navH = desktopQuery.matches ? 80 : 73;
+      if (maxH > window.innerHeight - navH - 42) {
+        stack.classList.remove("is-stacked");
+        syncing = false;
+        return;
+      }
+      stack.style.setProperty("--stack-card-h", `${maxH}px`);
+      window.requestAnimationFrame(() => {
+        syncing = false;
+      });
+    };
+
+    if ("ResizeObserver" in window && heads.length > 0) {
+      const ro = new ResizeObserver(syncStackHeights);
+      heads.forEach((el) => ro.observe(el));
+    }
+    window.addEventListener("resize", syncStackHeights, { passive: true });
+    desktopQuery.addEventListener("change", syncStackHeights);
+    motionQuery.addEventListener("change", syncStackHeights);
+    syncStackHeights();
+  }
+
+  cardRoots.forEach((card) => {
+    const group = card.querySelector<HTMLElement>("[data-chip-group]");
+    const panel = card.querySelector<HTMLElement>(".detail-panel");
+    const chips = Array.from(
+      card.querySelectorAll<HTMLButtonElement>("[data-chip-index]"),
+    );
+    const details = Array.from(
+      card.querySelectorAll<HTMLElement>("[data-detail-index]"),
+    );
+    if (!group || !panel || chips.length === 0 || details.length === 0) return;
+
+    const CHIP_INTERVAL_MS = 6000;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const slot = card.closest<HTMLElement>("[data-card-slot]");
+
+    let timerIndex = 0;
+    let preview: number | null = null;
+    let usedPointer = false;
+    let remainingMs = CHIP_INTERVAL_MS;
+    let tickStart = 0;
+    let timeoutId = 0;
+    let isVisible = slot ? slot.classList.contains("is-in-view") : true;
+    let isCovered = slot ? slot.classList.contains("is-covered") : false;
+    let isHovered = false;
+    let isFocused = false;
+
+    const renderChips = (announce = false) => {
+      panel.setAttribute("aria-live", announce ? "polite" : "off");
+      const shown = preview ?? timerIndex;
+      chips.forEach((btn, idx) => {
+        const selected = idx === shown;
+        btn.classList.toggle("is-selected", selected);
+        btn.setAttribute("aria-expanded", String(selected));
+      });
+      details.forEach((item, idx) => {
+        const active = idx === shown;
+        item.classList.toggle("is-shown", active);
+        item.setAttribute("aria-hidden", String(!active));
+      });
+    };
+
+    const clearTimer = () => {
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+        timeoutId = 0;
+      }
+    };
+
+    const pauseTimer = () => {
+      if (!timeoutId) return;
+      clearTimer();
+      const elapsed = performance.now() - tickStart;
+      remainingMs = Math.max(50, remainingMs - elapsed);
+    };
+
+    const canAdvance = () =>
+      chips.length > 1 &&
+      !motionQuery.matches &&
+      !document.hidden &&
+      isVisible &&
+      !isCovered &&
+      !isHovered &&
+      !isFocused;
+
+    const scheduleTimer = () => {
+      clearTimer();
+      if (!canAdvance()) return;
+      tickStart = performance.now();
+      timeoutId = window.setTimeout(() => {
+        timeoutId = 0;
+        timerIndex = (timerIndex + 1) % chips.length;
+        remainingMs = CHIP_INTERVAL_MS;
+        renderChips(false);
+        scheduleTimer();
+      }, remainingMs);
+    };
+
+    const syncTimerState = () => {
+      if (canAdvance()) {
+        if (!timeoutId) scheduleTimer();
+      } else {
+        pauseTimer();
+      }
+    };
+
+    chips.forEach((btn, idx) => {
+      btn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        isHovered = true;
+        preview = idx;
+        pauseTimer();
+        renderChips(true);
+      });
+      btn.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        isHovered = false;
+        if (preview === idx) {
+          preview = null;
+          renderChips(false);
+        }
+        syncTimerState();
+      });
+      btn.addEventListener("pointerdown", () => {
+        usedPointer = true;
+      });
+      btn.addEventListener("focus", () => {
+        if (usedPointer) {
+          usedPointer = false;
+          return;
+        }
+        isFocused = true;
+        preview = idx;
+        pauseTimer();
+        renderChips(true);
+      });
+      btn.addEventListener("click", () => {
+        timerIndex = idx;
+        preview = null;
+        remainingMs = CHIP_INTERVAL_MS;
+        renderChips(true);
+        if (canAdvance()) {
+          scheduleTimer();
+        } else {
+          clearTimer();
+        }
+      });
+    });
+
+    group.addEventListener("focusout", (e) => {
+      const next = (e as FocusEvent).relatedTarget as Node | null;
+      if (!next || !group.contains(next)) {
+        isFocused = false;
+        preview = null;
+        renderChips(false);
+        syncTimerState();
+      }
+    });
+
+    if (slot) {
+      const mo = new MutationObserver(() => {
+        isVisible = slot.classList.contains("is-in-view");
+        isCovered = slot.classList.contains("is-covered");
+        syncTimerState();
+      });
+      mo.observe(slot, { attributes: true, attributeFilter: ["class"] });
+    } else if ("IntersectionObserver" in window) {
+      const cardIo = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries.some((entry) => entry.isIntersecting);
+          syncTimerState();
+        },
+        { threshold: 0.2 },
+      );
+      cardIo.observe(card);
+    }
+
+    document.addEventListener("visibilitychange", syncTimerState);
+    motionQuery.addEventListener("change", syncTimerState);
+    syncTimerState();
+  });
+</script>
