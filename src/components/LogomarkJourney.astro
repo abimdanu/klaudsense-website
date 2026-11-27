@@ -40,9 +40,16 @@ const steps = [
 ---
 
 <section class="journey-section" id="approach" style="--scroll-progress: 1;">
+  <div class="journey-bg" aria-hidden="true">
+    <div class="journey-bg-stage">
+      <span class="journey-blob j-blob-a"></span>
+      <span class="journey-blob j-blob-b"></span>
+      <span class="journey-blob j-blob-c"></span>
+      <span class="journey-grid"></span>
+    </div>
+  </div>
   <div class="journey-pin" id="journey-pin">
     <div class="journey-sticky" id="journey-sticky">
-      <div class="journey-glow" aria-hidden="true"></div>
       <div class="wrap">
         <div class="journey-head">
           <h2>Our approach</h2>
@@ -169,6 +176,13 @@ const steps = [
     --journey-mobile-pin-distance: 220svh;
     --nav-offset: calc(80px + env(safe-area-inset-top, 0px));
     --mobile-nav-offset: calc(73px + env(safe-area-inset-top, 0px));
+    --j-blob-blue: 33, 108, 253;
+    --j-blob-violet: 111, 52, 253;
+    --j-blob-magenta: 162, 59, 234;
+    --j-blob-a-alpha: 0.14;
+    --j-blob-b-alpha: 0.16;
+    --j-blob-c-alpha: 0.13;
+    --grid-dot: rgba(11, 16, 32, 0.1);
     position: relative;
     overflow-x: clip;
     background: linear-gradient(135deg, #f2f6ff 0%, #f5f1ff 100%);
@@ -176,10 +190,138 @@ const steps = [
     border-bottom: 1px solid var(--line);
   }
   :root[data-theme="dark"] .journey-section {
+    --j-blob-a-alpha: 0.2;
+    --j-blob-b-alpha: 0.24;
+    --j-blob-c-alpha: 0.19;
+    --grid-dot: rgba(235, 240, 255, 0.1);
     background: #0b1020;
+  }
+  .journey-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: clip;
+  }
+  .journey-bg-stage {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+  }
+  .journey-blob {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+    animation-play-state: paused;
+  }
+  .j-blob-a {
+    left: 14%;
+    top: 32%;
+    width: 62%;
+    max-width: 820px;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle,
+      rgba(var(--j-blob-blue), var(--j-blob-a-alpha)) 0%,
+      rgba(var(--j-blob-blue), calc(var(--j-blob-a-alpha) * 0.4)) 42%,
+      transparent 70%
+    );
+    animation: j-drift-a 34s ease-in-out -4s infinite alternate;
+  }
+  .j-blob-b {
+    right: -6%;
+    top: 4%;
+    width: 56%;
+    max-width: 740px;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle,
+      rgba(var(--j-blob-violet), var(--j-blob-b-alpha)) 0%,
+      rgba(var(--j-blob-violet), calc(var(--j-blob-b-alpha) * 0.36)) 44%,
+      transparent 70%
+    );
+    animation: j-drift-b 42s ease-in-out -15s infinite alternate;
+  }
+  .j-blob-c {
+    right: 4%;
+    top: 10%;
+    width: 38%;
+    max-width: 500px;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle,
+      rgba(var(--j-blob-magenta), var(--j-blob-c-alpha)) 0%,
+      rgba(var(--j-blob-magenta), calc(var(--j-blob-c-alpha) * 0.3)) 42%,
+      transparent 68%
+    );
+    animation: j-drift-c 29s ease-in-out -9s infinite alternate;
+  }
+  .journey-grid {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    -webkit-mask-image: radial-gradient(
+      ellipse 66% 60% at 58% 60%,
+      #000 18%,
+      rgba(0, 0, 0, 0.45) 55%,
+      transparent 85%
+    );
+    mask-image: radial-gradient(
+      ellipse 66% 60% at 58% 60%,
+      #000 18%,
+      rgba(0, 0, 0, 0.45) 55%,
+      transparent 85%
+    );
+  }
+  .journey-grid::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    will-change: transform;
+    animation: j-grid-drift 40s linear infinite;
+    animation-play-state: paused;
+  }
+  .journey-section.is-in-view .journey-blob,
+  .journey-section.is-in-view .journey-grid::before {
+    animation-play-state: running;
+  }
+  @keyframes j-drift-a {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(3.5%, -2.5%, 0) scale(1.04);
+    }
+  }
+  @keyframes j-drift-b {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(-3%, 3.5%, 0) scale(1.03);
+    }
+  }
+  @keyframes j-drift-c {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(-4%, -3%, 0) scale(0.97);
+    }
+  }
+  @keyframes j-grid-drift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(24px, 24px, 0);
+    }
   }
   .journey-pin {
     position: relative;
+    z-index: 1;
   }
   .journey-sticky {
     position: relative;
@@ -199,20 +341,35 @@ const steps = [
       padding: clamp(32px, 5svh, 80px) 0 clamp(28px, 4svh, 56px);
     }
   }
-  .journey-glow {
-    display: none;
+  @media (min-width: 900px) and (min-height: 600px) {
+    .journey-section.pin-ready .journey-bg-stage {
+      position: sticky;
+      top: var(--nav-offset);
+      height: calc(100svh - var(--nav-offset));
+    }
   }
-  :root[data-theme="dark"] .journey-glow {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      680px 320px at 62% 46%,
-      rgba(111, 52, 253, 0.16),
-      rgba(33, 108, 253, 0.06) 58%,
-      transparent 100%
-    );
+  @media (max-width: 899px) {
+    .journey-grid {
+      -webkit-mask-image: radial-gradient(
+        ellipse 78% 58% at 50% 56%,
+        #000 16%,
+        rgba(0, 0, 0, 0.45) 54%,
+        transparent 85%
+      );
+      mask-image: radial-gradient(
+        ellipse 78% 58% at 50% 56%,
+        #000 16%,
+        rgba(0, 0, 0, 0.45) 54%,
+        transparent 85%
+      );
+    }
+  }
+  @media (max-width: 899px) and (min-height: 600px) {
+    .journey-section.m-pin-ready .journey-bg-stage {
+      position: sticky;
+      top: var(--mobile-nav-offset);
+      height: calc(100svh - var(--mobile-nav-offset));
+    }
   }
   .journey-head {
     position: relative;
@@ -626,6 +783,16 @@ const steps = [
     .journey-section.m-pin-ready .journey-mobile {
       position: static;
       padding: 0;
+    }
+    .journey-section.pin-ready .journey-bg-stage,
+    .journey-section.m-pin-ready .journey-bg-stage {
+      position: absolute;
+      inset: 0;
+      height: auto;
+    }
+    .journey-blob,
+    .journey-grid::before {
+      animation: none;
     }
     .journey-stage.is-manual .logomark-lit,
     .marker-btn,
@@ -1069,6 +1236,7 @@ const steps = [
       const io = new IntersectionObserver(
         (entries) => {
           inView = entries.some((entry) => entry.isIntersecting);
+          section.classList.toggle("is-in-view", inView);
           if (inView) refreshLayoutAndProgress();
         },
         { rootMargin: "120px 0px" },
@@ -1076,6 +1244,7 @@ const steps = [
       io.observe(section);
     } else {
       inView = true;
+      section.classList.add("is-in-view");
     }
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
