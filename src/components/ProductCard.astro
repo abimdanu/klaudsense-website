@@ -80,6 +80,7 @@ const panelId = `${product.data.anchor}-panel`;
                 {pt.summary}
               </p>
             ))}
+            <span class="detail-progress" data-chip-progress aria-hidden="true"></span>
           </div>
         </div>
 
@@ -567,6 +568,8 @@ const panelId = `${product.data.anchor}-panel`;
     outline-offset: 3px;
   }
   .detail-panel {
+    position: relative;
+    overflow: clip;
     margin-top: clamp(12px, 2.2svh, 22px);
     padding: clamp(12px, 2svh, 20px) clamp(14px, 2vw, 22px);
     border-radius: 16px;
@@ -575,6 +578,33 @@ const panelId = `${product.data.anchor}-panel`;
     box-shadow: var(--card-frame-shadow);
     display: grid;
     align-items: center;
+  }
+  .detail-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.82);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  .detail-progress.is-running {
+    opacity: 1;
+    animation: chip-progress 6000ms linear forwards;
+  }
+  .detail-progress.is-paused {
+    animation-play-state: paused;
+  }
+  @keyframes chip-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
   .detail-item {
     grid-area: 1 / 1;
@@ -794,48 +824,88 @@ const panelId = `${product.data.anchor}-panel`;
     }
     .card-grid,
     .prod-card.visual-left .card-grid {
+      position: static;
       grid-template-columns: 1fr;
-      grid-template-rows: auto 1fr;
-      gap: clamp(12px, 1.8svh, 18px);
+      grid-template-rows: auto;
+      gap: 0;
       align-content: start;
     }
     .card-copy,
     .prod-card.visual-left .card-copy {
-      order: 2;
+      order: 1;
+      position: relative;
+      z-index: 2;
     }
     .card-visual,
     .prod-card.visual-left .card-visual {
-      order: 1;
-      align-self: start;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.2;
+      align-self: auto;
       height: auto;
     }
     .visual-frame {
-      height: clamp(192px, 24svh, 228px);
-      padding: 10px 12px;
+      background: none;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+    .visual-parallax {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
     }
     :global(.prods-stack.is-stacked) .visual-parallax {
       transform: translate3d(0, calc(var(--p) * -6px), 0);
     }
     .visual-scene {
-      max-height: 100%;
+      width: min(82%, 310px);
+      height: auto;
+      max-height: none;
+      margin: 0 -8% -6% 0;
     }
     .prod-card {
-      --card-section-gap: clamp(18px, 2.6svh, 26px);
+      --card-pad: clamp(22px, 5vw, 30px);
+      --card-section-gap: clamp(20px, 3svh, 28px);
+      padding: var(--card-pad);
     }
     .card-head h2,
     .prod-card.visual-left .card-head h2 {
-      font-size: clamp(24px, 6.2vw, 34px);
+      font-size: clamp(23px, 6vw, 32px);
     }
     .chip-list {
-      gap: 6px 8px;
+      position: relative;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: visible;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-inline: calc(var(--card-pad) * -1);
+      padding: 4px var(--card-pad);
+      gap: 8px;
+    }
+    .chip-list::-webkit-scrollbar {
+      display: none;
     }
     .chip-btn {
-      padding: 0 14px;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      min-height: 44px;
+      padding: 0 15px;
       font-size: 13.5px;
     }
     .detail-panel {
-      margin-top: clamp(10px, 1.4svh, 14px);
-      padding: 10px 14px;
+      margin-top: clamp(14px, 2svh, 18px);
+      padding: 14px 16px;
     }
   }
 
@@ -864,6 +934,10 @@ const panelId = `${product.data.anchor}-panel`;
       transition: none;
     }
     .anim-loop {
+      animation: none;
+    }
+    .detail-progress {
+      display: none;
       animation: none;
     }
     .chip-btn,
@@ -926,6 +1000,7 @@ const panelId = `${product.data.anchor}-panel`;
   cardRoots.forEach((card) => {
     const group = card.querySelector<HTMLElement>("[data-chip-group]");
     const panel = card.querySelector<HTMLElement>(".detail-panel");
+    const progressBar = card.querySelector<HTMLElement>("[data-chip-progress]");
     const chips = Array.from(
       card.querySelectorAll<HTMLButtonElement>("[data-chip-index]"),
     );
@@ -962,6 +1037,17 @@ const panelId = `${product.data.anchor}-panel`;
         item.classList.toggle("is-shown", active);
         item.setAttribute("aria-hidden", String(!active));
       });
+      const activeBtn = chips[shown];
+      if (activeBtn && group.scrollWidth > group.clientWidth) {
+        const targetLeft = Math.max(
+          0,
+          activeBtn.offsetLeft - (group.clientWidth - activeBtn.offsetWidth) / 2,
+        );
+        group.scrollTo({
+          left: targetLeft,
+          behavior: motionQuery.matches ? "auto" : "smooth",
+        });
+      }
     };
 
     const clearTimer = () => {
@@ -969,13 +1055,6 @@ const panelId = `${product.data.anchor}-panel`;
         window.clearTimeout(timeoutId);
         timeoutId = 0;
       }
-    };
-
-    const pauseTimer = () => {
-      if (!timeoutId) return;
-      clearTimer();
-      const elapsed = performance.now() - tickStart;
-      remainingMs = Math.max(50, remainingMs - elapsed);
     };
 
     const canAdvance = () =>
@@ -987,8 +1066,37 @@ const panelId = `${product.data.anchor}-panel`;
       !isHovered &&
       !isFocused;
 
+    const syncProgressState = () => {
+      if (!progressBar) return;
+      if (motionQuery.matches || chips.length <= 1) {
+        progressBar.classList.remove("is-running", "is-paused");
+        return;
+      }
+      progressBar.classList.toggle("is-paused", !canAdvance());
+    };
+
+    const restartProgressBar = () => {
+      if (!progressBar || chips.length <= 1 || motionQuery.matches) {
+        progressBar?.classList.remove("is-running", "is-paused");
+        return;
+      }
+      progressBar.classList.remove("is-running");
+      void progressBar.offsetWidth;
+      progressBar.classList.add("is-running");
+      syncProgressState();
+    };
+
+    const pauseTimer = () => {
+      syncProgressState();
+      if (!timeoutId) return;
+      clearTimer();
+      const elapsed = performance.now() - tickStart;
+      remainingMs = Math.max(50, remainingMs - elapsed);
+    };
+
     const scheduleTimer = () => {
       clearTimer();
+      syncProgressState();
       if (!canAdvance()) return;
       tickStart = performance.now();
       timeoutId = window.setTimeout(() => {
@@ -996,11 +1104,13 @@ const panelId = `${product.data.anchor}-panel`;
         timerIndex = (timerIndex + 1) % chips.length;
         remainingMs = CHIP_INTERVAL_MS;
         renderChips(false);
+        restartProgressBar();
         scheduleTimer();
       }, remainingMs);
     };
 
     const syncTimerState = () => {
+      syncProgressState();
       if (canAdvance()) {
         if (!timeoutId) scheduleTimer();
       } else {
@@ -1043,6 +1153,8 @@ const panelId = `${product.data.anchor}-panel`;
         preview = null;
         remainingMs = CHIP_INTERVAL_MS;
         renderChips(true);
+        restartProgressBar();
+        syncProgressState();
         if (canAdvance()) {
           scheduleTimer();
         } else {
@@ -1080,7 +1192,15 @@ const panelId = `${product.data.anchor}-panel`;
     }
 
     document.addEventListener("visibilitychange", syncTimerState);
-    motionQuery.addEventListener("change", syncTimerState);
+    motionQuery.addEventListener("change", () => {
+      if (motionQuery.matches) {
+        syncProgressState();
+      } else {
+        restartProgressBar();
+      }
+      syncTimerState();
+    });
+    restartProgressBar();
     syncTimerState();
   });
 </script>

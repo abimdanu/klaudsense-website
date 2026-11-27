@@ -253,6 +253,14 @@ import { FEATURES } from "../lib/features";
     flex-direction: column;
     gap: clamp(10px, 2svh, 24px);
   }
+  @media (min-width: 900px) {
+    .contact-info-inner {
+      gap: 0;
+    }
+    .info-cards {
+      margin-top: clamp(28px, 4.5svh, 48px);
+    }
+  }
   @media (min-width: 900px) and (min-height: 600px) {
     .contact-info {
       position: sticky;
@@ -271,7 +279,7 @@ import { FEATURES } from "../lib/features";
 
   .contact-intro h2 {
     color: #ffffff;
-    font-size: clamp(22px, min(2.6vw, 4.2svh), 38px);
+    font-size: clamp(26px, min(3.2vw, 5svh), 46px);
     line-height: 1.14;
   }
   .contact-intro .lead {
