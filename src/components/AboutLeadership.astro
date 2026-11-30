@@ -1,0 +1,914 @@
+---
+const leaders = [
+  {
+    id: "tienniwaty",
+    name: "Tienniwaty",
+    role: "Co-Founder & Managing Director",
+    alt: "Tienniwaty, Co-Founder & Managing Director of Klaudsense",
+    photo: "/images/people/people-tienniwaty.jpg",
+    bio: "Over 16 years in enterprise technology, cloud adoption, and digital transformation across Indonesia. Tienniwaty has held leadership roles at IBM and Google Cloud, building trusted relationships with enterprise clients and leading regional go-to-market strategies. At Klaudsense, she brings that network and consultative approach to help organizations make confident decisions on their path from legacy to AI.",
+    shortBio:
+      "Over 16 years in enterprise technology, cloud adoption, and digital transformation across Indonesia, with leadership roles at IBM and Google Cloud.",
+  },
+  {
+    id: "roy",
+    name: "Roy Adrianto",
+    role: "Co-Founder & Director of Technology",
+    alt: "Roy Adrianto, Co-Founder & Director of Technology at Klaudsense",
+    photo: "/images/people/people-roy.jpg",
+    bio: "A technology leader and IT architect with deep experience designing infrastructure solutions for medium to large enterprises across banking, manufacturing, and other industries. Roy's career includes roles at IBM and some of Indonesia's leading IT solution providers, where he spent years studying technology trends and translating them into practical solutions for enterprise clients. At Klaudsense, he ensures every recommendation is grounded in real-world feasibility and built for long-term value.",
+    shortBio:
+      "IT architect experienced in designing enterprise infrastructures across banking and manufacturing, with a career spanning IBM and leading Indonesian IT providers.",
+  },
+  {
+    id: "andreas",
+    name: "Andreas Barli",
+    role: "Co-Founder",
+    alt: "Andreas Barli, Co-Founder of Klaudsense",
+    photo: "/images/people/people-andreas.jpg",
+    bio: "Over 25 years leading enterprise IT solutions businesses in Indonesia, spanning network IT infrastructure, high profile ERP implementation, cybersecurity and digital transformation. Andreas Barli has built and scaled IT technology operations serving multinational enterprises, private and state owned companies, and government institutions. He brings that operational depth and strategic perspective to Klaudsense, strengthening the company's foundation as it grows",
+    shortBio:
+      "Over 25 years leading enterprise IT businesses in Indonesia across network infrastructure, ERP, cybersecurity, and digital transformation.",
+  },
+] as const;
+---
+
+<section class="about-leadership" id="leadership" aria-labelledby="leadership-heading" data-about-leadership>
+  <div class="leadership-bg" aria-hidden="true">
+    <svg
+      class="leadership-curves"
+      viewBox="0 0 1440 720"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="leadership-curve-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#216CFD" />
+          <stop offset="100%" stop-color="#6F34FD" />
+        </linearGradient>
+      </defs>
+      <path d="M-80 610 C 340 560, 790 390, 1520 90" stroke="url(#leadership-curve-grad)" stroke-width="1.5" />
+      <path d="M-60 680 C 410 615, 880 455, 1540 190" stroke="url(#leadership-curve-grad)" stroke-width="1.5" />
+      <path d="M-120 220 C 310 175, 760 280, 1520 510" stroke="url(#leadership-curve-grad)" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="wrap leadership-inner">
+    <h2 id="leadership-heading">Leadership</h2>
+
+    <div class="leadership-row" data-leadership-row data-active="none">
+      {leaders.map((leader, idx) => (
+        <div class="leader-slot" data-leader-slot={idx}>
+          <article class="leader-card" data-leader-card={idx}>
+            <div class="portrait-box" data-portrait-trigger={idx}>
+              <img
+                class="portrait-img"
+                src={leader.photo}
+                alt={leader.alt}
+                width="600"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+              <button
+                type="button"
+                class="toggle-btn"
+                data-leader-toggle={idx}
+                aria-expanded="false"
+                aria-controls={`leader-bio-${leader.id}`}
+                aria-label={`Read bio for ${leader.name}`}
+                data-open-label={`Read bio for ${leader.name}`}
+                data-close-label={`Close bio for ${leader.name}`}
+              >
+                <svg class="icon-plus" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="5" cy="12" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="19" cy="12" r="2" />
+                </svg>
+                <svg class="icon-minus" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="leader-meta">
+              <h3>{leader.name}</h3>
+              <p>{leader.role}</p>
+            </div>
+          </article>
+
+          <aside
+            class="leader-bio"
+            id={`leader-bio-${leader.id}`}
+            aria-label={`${leader.name} biography`}
+            data-leader-bio={idx}
+            hidden
+          >
+            <div class="bio-head">
+              <span class="bio-rule" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="bio-close"
+                data-leader-close={idx}
+                aria-label={`Close ${leader.name} biography`}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+            <p class="bio-copy bio-copy--full">{leader.bio}</p>
+            <p class="bio-copy bio-copy--short">{leader.shortBio}</p>
+          </aside>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      .toggle-btn,
+      .bio-close {
+        display: none !important;
+      }
+      .leader-bio[hidden] {
+        display: flex !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        position: static !important;
+        margin-top: 12px !important;
+      }
+    </style>
+  </noscript>
+</section>
+
+<style>
+  .about-leadership {
+    position: relative;
+    padding: 96px 0;
+    background: var(--bg);
+    overflow: clip;
+  }
+  .leadership-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: clip;
+    background:
+      radial-gradient(640px 420px at 88% 14%, rgba(33, 108, 253, 0.08) 0%, transparent 70%),
+      radial-gradient(620px 440px at 12% 86%, rgba(111, 52, 253, 0.07) 0%, transparent 72%);
+  }
+  :root[data-theme="dark"] .leadership-bg {
+    background:
+      radial-gradient(640px 420px at 88% 14%, rgba(33, 108, 253, 0.16) 0%, transparent 70%),
+      radial-gradient(620px 440px at 12% 86%, rgba(111, 52, 253, 0.15) 0%, transparent 72%);
+  }
+  .leadership-curves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.07;
+  }
+  :root[data-theme="dark"] .leadership-curves {
+    opacity: 0.11;
+  }
+
+  .leadership-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .leadership-inner h2 {
+    margin: 0 0 40px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(30px, 3.6vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .leadership-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+  .leader-slot {
+    min-width: 0;
+    position: relative;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .leader-card {
+    position: relative;
+    z-index: 2;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 24px;
+    padding: 14px 14px 20px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.24s ease,
+      filter 0.24s ease,
+      box-shadow 0.24s ease,
+      border-color 0.24s ease;
+  }
+  .leader-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+  }
+  .portrait-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 18px;
+    overflow: clip;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .portrait-box:hover .portrait-img {
+    transform: scale(1.02);
+  }
+
+  .toggle-btn {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      transform 0.16s ease,
+      border-color 0.16s ease;
+  }
+  .toggle-btn::before,
+  .bio-close::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+  }
+  .toggle-btn:hover {
+    transform: scale(1.05);
+    border-color: var(--blue);
+  }
+  .toggle-btn .icon-minus {
+    display: none;
+  }
+  .leader-slot.is-active .toggle-btn {
+    background: var(--grad);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(33, 108, 253, 0.35);
+  }
+  :root[data-theme="dark"] .leader-slot.is-active .toggle-btn {
+    border-color: var(--card);
+  }
+  .leader-slot.is-active .toggle-btn .icon-plus {
+    display: none;
+  }
+  .leader-slot.is-active .toggle-btn .icon-minus {
+    display: block;
+  }
+
+  .leader-meta {
+    padding: 16px 6px 0;
+  }
+  .leader-meta h3 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .leader-meta p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  /* Frame 4 authoritative selected treatment: var(--card) interior inside 2px brand gradient frame */
+  .leader-slot.is-active .leader-card {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      var(--grad) border-box;
+    box-shadow:
+      0 22px 46px -12px rgba(33, 108, 253, 0.24),
+      var(--shadow-float);
+    transform: none;
+  }
+  :root[data-theme="dark"] .leader-slot.is-active .leader-card {
+    box-shadow:
+      0 24px 52px -10px rgba(111, 52, 253, 0.34),
+      var(--shadow-float);
+  }
+
+  .leader-bio {
+    position: relative;
+    z-index: 1;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow-float);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-44px, 0, 0) scale(0.97);
+    transition:
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease;
+  }
+  [data-leader-slot="2"] .leader-bio {
+    transform: translate3d(44px, 0, 0) scale(0.97);
+  }
+  .leader-bio.is-open,
+  [data-leader-slot="2"] .leader-bio.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .leader-bio[hidden] {
+    display: none;
+  }
+  .bio-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+  .bio-close {
+    position: relative;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    transition:
+      background-color 0.16s ease,
+      border-color 0.16s ease;
+  }
+  .bio-close:hover {
+    background: var(--surface-high);
+    border-color: var(--blue);
+  }
+  .bio-copy {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--ink);
+    text-align: left;
+  }
+  .bio-copy--full {
+    display: block;
+  }
+  .bio-copy--short {
+    display: none;
+  }
+  .bio-rule {
+    display: block;
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 280px;
+    height: 2.5px;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  @media (min-width: 900px) {
+    .leadership-row {
+      min-height: var(--row-h, auto);
+    }
+    .leadership-row.has-active {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+    }
+    .leadership-row.has-active .leader-slot.is-active {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+      z-index: 20;
+    }
+    .leadership-row.has-active .leader-slot.is-active .leader-card {
+      width: min(360px, calc((100vw - 120px) / 3));
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .leadership-row.has-active .leader-slot.is-active .leader-bio {
+      width: clamp(340px, 34vw, 480px);
+      min-height: 240px;
+      position: relative;
+      z-index: 1;
+    }
+    .leader-slot:not(.is-active) .leader-bio {
+      position: absolute;
+      top: 50%;
+      width: clamp(320px, 31vw, 440px);
+      min-height: 240px;
+      margin-top: -120px;
+      z-index: 1;
+    }
+    .leader-slot[data-leader-slot="0"]:not(.is-active) .leader-bio,
+    .leader-slot[data-leader-slot="1"]:not(.is-active) .leader-bio {
+      left: calc(100% - 26px);
+      padding: 24px 28px 24px 50px;
+    }
+    .leader-slot[data-leader-slot="2"]:not(.is-active) .leader-bio {
+      right: calc(100% - 26px);
+      padding: 24px 50px 24px 28px;
+    }
+    .leader-slot[data-leader-slot="2"]:not(.is-active) .bio-head {
+      flex-direction: row-reverse;
+    }
+    .leadership-row.has-active[data-active="0"] .leader-slot.is-active .leader-bio,
+    .leadership-row.has-active[data-active="1"] .leader-slot.is-active .leader-bio {
+      margin-left: -26px;
+      padding: 24px 28px 24px 50px;
+    }
+    .leadership-row.has-active[data-active="2"] .leader-slot.is-active {
+      flex-direction: row-reverse;
+    }
+    .leadership-row.has-active[data-active="2"] .leader-slot.is-active .leader-bio {
+      margin-right: -26px;
+      padding: 24px 50px 24px 28px;
+    }
+    .leadership-row.has-active[data-active="2"] .leader-slot.is-active .bio-head {
+      flex-direction: row-reverse;
+    }
+
+    /* Inactive dimmed deck styling */
+    .leadership-row.has-active .leader-slot:not(.is-active) {
+      flex: 0 0 auto;
+      position: relative;
+      cursor: pointer;
+    }
+    .leadership-row.has-active .leader-slot:not(.is-active) .leader-card {
+      width: clamp(185px, 17vw, 240px);
+      opacity: 0.56;
+      filter: grayscale(1);
+      transform: scale(0.88);
+    }
+    .leadership-row.has-active .leader-slot:not(.is-active):hover .leader-card,
+    .leadership-row.has-active .leader-slot:not(.is-active):focus-within .leader-card {
+      opacity: 0.88;
+      filter: grayscale(0.2);
+      transform: scale(0.91);
+    }
+
+    /* Case 0: Roy & Andreas stacked on right */
+    .leadership-row.has-active[data-active="0"] .leader-slot[data-leader-slot="1"] {
+      z-index: 2;
+      margin-left: -24px;
+    }
+    .leadership-row.has-active[data-active="0"] .leader-slot[data-leader-slot="1"] .leader-card {
+      transform-origin: left center;
+    }
+    .leadership-row.has-active[data-active="0"] .leader-slot[data-leader-slot="2"] {
+      z-index: 1;
+      margin-left: clamp(-145px, -10.5vw, -105px);
+    }
+    .leadership-row.has-active[data-active="0"] .leader-slot[data-leader-slot="2"] .leader-card {
+      transform-origin: right center;
+    }
+
+    /* Case 1: Tienniwaty left, Andreas right tucked behind middle active Roy deck */
+    .leadership-row.has-active[data-active="1"] {
+      justify-content: center;
+      gap: 0;
+    }
+    .leadership-row.has-active[data-active="1"] .leader-slot.is-active .leader-bio {
+      width: clamp(320px, 31vw, 440px);
+      min-height: 240px;
+    }
+    .leadership-row.has-active[data-active="1"] .leader-slot:not(.is-active) .leader-card {
+      width: clamp(170px, 14.5vw, 215px);
+      opacity: 0.56;
+      filter: grayscale(1);
+      transform: scale(0.86);
+    }
+    .leadership-row.has-active[data-active="1"] .leader-slot[data-leader-slot="0"] {
+      z-index: 2;
+      margin-right: clamp(-56px, -4vw, -30px);
+    }
+    .leadership-row.has-active[data-active="1"] .leader-slot[data-leader-slot="0"] .leader-card {
+      transform-origin: left center;
+    }
+    .leadership-row.has-active[data-active="1"] .leader-slot[data-leader-slot="2"] {
+      z-index: 2;
+      margin-left: clamp(-56px, -4vw, -30px);
+    }
+    .leadership-row.has-active[data-active="1"] .leader-slot[data-leader-slot="2"] .leader-card {
+      transform-origin: right center;
+    }
+
+    /* Case 2 (Frame 4): Tienniwaty & Roy stacked on left */
+    .leadership-row.has-active[data-active="2"] .leader-slot[data-leader-slot="0"] {
+      z-index: 1;
+    }
+    .leadership-row.has-active[data-active="2"] .leader-slot[data-leader-slot="0"] .leader-card {
+      transform-origin: left center;
+    }
+    .leadership-row.has-active[data-active="2"] .leader-slot[data-leader-slot="1"] {
+      z-index: 2;
+      margin-left: clamp(-145px, -10.5vw, -105px);
+      margin-right: -24px;
+    }
+    .leadership-row.has-active[data-active="2"] .leader-slot[data-leader-slot="1"] .leader-card {
+      transform-origin: right center;
+    }
+
+    /* Ensure focused or hovered stacked card rises cleanly above adjacent deck */
+    .leadership-row.has-active .leader-slot:not(.is-active):hover,
+    .leadership-row.has-active .leader-slot:not(.is-active):focus-within {
+      z-index: 25;
+    }
+  }
+
+  @layer base {
+    @media (max-width: 899px) {
+      .leader-bio[hidden] {
+        display: flex !important;
+      }
+    }
+  }
+
+  @media (max-width: 899px) {
+    .leadership-curves {
+      opacity: 0.28;
+    }
+    :root[data-theme="dark"] .leadership-curves {
+      opacity: 0.36;
+    }
+    .leadership-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 100%;
+    }
+    .leader-slot {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(14px, 3.5vw, 24px);
+      align-items: center;
+      transition: none;
+    }
+    .leader-slot + .leader-slot {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    [data-leader-slot="0"] .leader-bio,
+    [data-leader-slot="2"] .leader-bio {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    [data-leader-slot="0"] .leader-card,
+    [data-leader-slot="2"] .leader-card {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    [data-leader-slot="1"] {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+    [data-leader-slot="1"] .leader-card {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    [data-leader-slot="1"] .leader-bio {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .leader-bio,
+    .leader-bio[hidden],
+    [data-leader-slot] .leader-bio,
+    [data-leader-slot] .leader-bio[hidden] {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      pointer-events: auto !important;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      padding: 16px 18px;
+      margin-top: 0 !important;
+      gap: 0;
+      transition: none;
+    }
+    :root[data-theme="dark"] .leader-bio,
+    :root[data-theme="dark"] .leader-bio[hidden] {
+      background: rgba(19, 26, 48, 0.9);
+    }
+    [data-leader-slot="0"] .leader-bio,
+    [data-leader-slot="0"] .leader-bio[hidden],
+    [data-leader-slot="2"] .leader-bio,
+    [data-leader-slot="2"] .leader-bio[hidden] {
+      margin-right: -14px;
+      padding-right: 26px;
+    }
+    [data-leader-slot="1"] .leader-bio,
+    [data-leader-slot="1"] .leader-bio[hidden] {
+      margin-left: -14px;
+      padding-left: 26px;
+    }
+    .toggle-btn,
+    .bio-close,
+    .bio-head,
+    .bio-rule {
+      display: none !important;
+    }
+    .bio-copy {
+      opacity: 1 !important;
+      color: var(--ink);
+      font-size: clamp(13px, 3.6vw, 15px);
+      line-height: 1.55;
+      text-align: left;
+      margin: 0;
+    }
+    .bio-copy--full {
+      display: none !important;
+    }
+    .bio-copy--short {
+      display: block !important;
+    }
+    .bio-copy--short::after {
+      content: "";
+      display: block;
+      width: 32px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--grad);
+      margin-top: 12px;
+    }
+
+    .leader-card {
+      position: relative;
+      z-index: 2;
+      padding: 0;
+      border: none;
+      border-radius: 20px;
+      overflow: clip;
+      background: transparent;
+      box-shadow:
+        0 14px 32px -6px rgba(11, 16, 32, 0.22),
+        0 4px 12px -2px rgba(11, 16, 32, 0.12);
+      transform: none !important;
+      cursor: default;
+      transition: none;
+    }
+    :root[data-theme="dark"] .leader-card {
+      box-shadow:
+        0 16px 36px -6px rgba(0, 0, 0, 0.55),
+        0 4px 14px -2px rgba(0, 0, 0, 0.35);
+    }
+    .portrait-box {
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      border: none;
+      cursor: default;
+    }
+    .portrait-box::after {
+      content: "";
+      position: absolute;
+      inset: 40% 0 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 16, 32, 0) 0%,
+        rgba(11, 16, 32, 0.82) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    .portrait-box:hover .portrait-img {
+      transform: none;
+    }
+    .leader-meta {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .leader-meta h3 {
+      color: #ffffff;
+      font-size: clamp(15px, 4.1vw, 18px);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .leader-meta p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: clamp(11.5px, 3.2vw, 13px);
+      line-height: 1.3;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-leadership {
+      padding: 64px 0;
+    }
+    .leadership-inner h2 {
+      margin-bottom: 28px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .leader-slot,
+    .leader-bio,
+    .leader-card,
+    .portrait-img,
+    .toggle-btn,
+    .bio-close {
+      transition: none;
+    }
+    .leader-card:hover,
+    .portrait-box:hover .portrait-img,
+    .toggle-btn:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-about-leadership]");
+  if (section) {
+    const row = section.querySelector<HTMLElement>("[data-leadership-row]");
+    const slots = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-leader-slot]"),
+    );
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopQuery = window.matchMedia("(min-width: 900px)");
+    const closeTimers = new Map<number, number>();
+    let activeIdx: number | null = null;
+
+    const lockDesktopRowHeight = () => {
+      if (!row) return;
+      if (desktopQuery.matches && activeIdx === null) {
+        row.style.removeProperty("--row-h");
+        row.style.setProperty("--row-h", `${row.offsetHeight}px`);
+      } else if (!desktopQuery.matches) {
+        row.style.removeProperty("--row-h");
+      }
+    };
+
+    const setActive = (next: number | null, restoreFocusToIdx: number | null = null) => {
+      if (next !== null && !desktopQuery.matches) return;
+      if (next !== null && activeIdx === null) {
+        lockDesktopRowHeight();
+      }
+      activeIdx = next;
+      row?.classList.toggle("has-active", next !== null);
+      row?.setAttribute("data-active", next === null ? "none" : String(next));
+
+      slots.forEach((slot, idx) => {
+        const isActive = idx === next;
+        slot.classList.toggle("is-active", isActive);
+
+        const toggle = slot.querySelector<HTMLButtonElement>("[data-leader-toggle]");
+        const bio = slot.querySelector<HTMLElement>("[data-leader-bio]");
+
+        if (toggle) {
+          toggle.setAttribute("aria-expanded", String(isActive));
+          const openLabel = toggle.dataset.openLabel || "Read bio";
+          const closeLabel = toggle.dataset.closeLabel || "Close bio";
+          toggle.setAttribute("aria-label", isActive ? closeLabel : openLabel);
+        }
+
+        if (bio) {
+          const pending = closeTimers.get(idx);
+          if (pending) {
+            window.clearTimeout(pending);
+            closeTimers.delete(idx);
+          }
+
+          if (isActive) {
+            bio.hidden = false;
+            if (!motionQuery.matches) {
+              void bio.offsetWidth;
+            }
+            bio.classList.add("is-open");
+          } else if (!bio.hidden) {
+            bio.classList.remove("is-open");
+            if (motionQuery.matches || !desktopQuery.matches) {
+              bio.hidden = true;
+            } else {
+              const timerId = window.setTimeout(() => {
+                bio.hidden = true;
+                closeTimers.delete(idx);
+              }, 280);
+              closeTimers.set(idx, timerId);
+            }
+          }
+        }
+      });
+
+      if (restoreFocusToIdx !== null && desktopQuery.matches) {
+        const toggle = slots[restoreFocusToIdx]?.querySelector<HTMLButtonElement>(
+          "[data-leader-toggle]",
+        );
+        toggle?.focus();
+      }
+    };
+
+    slots.forEach((slot, idx) => {
+      const toggle = slot.querySelector<HTMLButtonElement>("[data-leader-toggle]");
+      const portrait = slot.querySelector<HTMLElement>("[data-portrait-trigger]");
+      const closeBtn = slot.querySelector<HTMLButtonElement>("[data-leader-close]");
+      const card = slot.querySelector<HTMLElement>("[data-leader-card]");
+
+      toggle?.addEventListener("click", (e) => {
+        if (!desktopQuery.matches) return;
+        e.stopPropagation();
+        setActive(activeIdx === idx ? null : idx);
+      });
+
+      portrait?.addEventListener("click", () => {
+        if (!desktopQuery.matches) return;
+        setActive(activeIdx === idx ? null : idx);
+      });
+
+      card?.addEventListener("click", (e) => {
+        if (!desktopQuery.matches) return;
+        if (activeIdx !== null && activeIdx !== idx && !(e.target as HTMLElement).closest("button")) {
+          setActive(idx);
+        }
+      });
+
+      closeBtn?.addEventListener("click", () => {
+        if (!desktopQuery.matches) return;
+        setActive(null, idx);
+      });
+    });
+
+    section.addEventListener("keydown", (e) => {
+      if (!desktopQuery.matches) return;
+      if (e.key === "Escape" && activeIdx !== null) {
+        const prev = activeIdx;
+        setActive(null, prev);
+      }
+    });
+
+    desktopQuery.addEventListener("change", () => {
+      if (!desktopQuery.matches) {
+        setActive(null);
+        row?.style.removeProperty("--row-h");
+      } else if (activeIdx === null) {
+        lockDesktopRowHeight();
+      }
+    });
+  }
+</script>

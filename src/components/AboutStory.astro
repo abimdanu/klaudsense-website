@@ -1,0 +1,616 @@
+---
+const slides = [
+  {
+    label: "The problem",
+    statement:
+      "Businesses often receive product-led recommendations before they fully understand their own challenges and priorities.",
+  },
+  {
+    label: "Our belief",
+    statement:
+      "Klaudsense was established to take a different approach: technology decisions should begin with the business itself.",
+  },
+  {
+    label: "Our mission",
+    statement:
+      "Our mission is to be a trusted partner that helps you make confident technology decisions and unlock the full value of transformation.",
+  },
+];
+---
+
+<section class="story-section" id="our-story" aria-label="Our story" data-story-root>
+  <div class="story-bg" aria-hidden="true">
+    <svg
+      class="story-constellation"
+      viewBox="0 0 650 500"
+      fill="none"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <g transform="translate(460 250)">
+        <g class="story-orbit story-orbit-outer anim-loop">
+          <circle
+            cx="0"
+            cy="0"
+            r="210"
+            stroke="rgba(255,255,255,0.42)"
+            stroke-width="1.2"
+            stroke-dasharray="5 7"
+          />
+          <circle cx="148.5" cy="-148.5" r="5" fill="#FFFFFF" fill-opacity="0.9" />
+          <circle cx="148.5" cy="-148.5" r="11" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+        </g>
+        <g class="story-orbit story-orbit-inner anim-loop">
+          <circle cx="0" cy="0" r="144" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" />
+          <circle cx="0" cy="0" r="82" stroke="rgba(255,255,255,0.5)" stroke-width="1.4" stroke-dasharray="6 6" />
+        </g>
+      </g>
+
+      <line class="story-flow anim-loop" x1="170" y1="350" x2="336" y2="220" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="6 6" />
+      <line class="story-flow anim-loop flow-slow" x1="336" y1="220" x2="460" y2="250" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="5 5" />
+      <line x1="336" y1="220" x2="404" y2="108" stroke="rgba(255,255,255,0.32)" stroke-width="1.1" stroke-dasharray="4 4" />
+      <line class="story-flow anim-loop" x1="460" y1="250" x2="572" y2="162" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" stroke-dasharray="5 5" />
+      <line x1="460" y1="250" x2="508" y2="382" stroke="rgba(255,255,255,0.35)" stroke-width="1.1" />
+      <line x1="336" y1="220" x2="296" y2="386" stroke="rgba(255,255,255,0.28)" stroke-width="1.1" />
+      <line x1="296" y1="386" x2="508" y2="382" stroke="rgba(255,255,255,0.32)" stroke-width="1.1" stroke-dasharray="3 5" />
+
+      <circle cx="170" cy="350" r="5.5" fill="#FFFFFF" fill-opacity="0.9" />
+      <circle cx="170" cy="350" r="13" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" />
+
+      <circle cx="336" cy="220" r="7.5" fill="#FFFFFF" />
+      <circle cx="336" cy="220" r="17" stroke="rgba(255,255,255,0.34)" stroke-width="1.4" />
+
+      <g transform="translate(460 250)">
+        <g class="story-core-pulse anim-loop">
+          <circle cx="0" cy="0" r="24" stroke="rgba(255,255,255,0.38)" stroke-width="1.8" />
+          <circle cx="0" cy="0" r="10" fill="#FFFFFF" />
+        </g>
+      </g>
+
+      <circle cx="404" cy="108" r="4.5" fill="#FFFFFF" fill-opacity="0.82" />
+      <circle cx="572" cy="162" r="6.5" fill="#FFFFFF" fill-opacity="0.94" />
+      <circle cx="572" cy="162" r="14" stroke="rgba(255,255,255,0.24)" stroke-width="1.1" />
+      <circle cx="508" cy="382" r="5.5" fill="#FFFFFF" fill-opacity="0.86" />
+      <circle cx="296" cy="386" r="4" fill="#FFFFFF" fill-opacity="0.72" />
+    </svg>
+  </div>
+
+  <div class="wrap story-inner">
+    <div class="story-bars" role="group" aria-label="Story chapters">
+      {slides.map((s, idx) => (
+        <button
+          type="button"
+          class:list={["story-seg", { "is-active": idx === 0 }]}
+          data-story-seg={idx}
+          aria-pressed={idx === 0 ? "true" : "false"}
+        >
+          <span class="seg-label">{s.label}</span>
+          <span class="seg-track" aria-hidden="true">
+            <span class="seg-fill"></span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <div class="story-stage" data-story-stage aria-live="off">
+      {slides.map((s, idx) => (
+        <div
+          class:list={["story-slide", { "is-shown": idx === 0 }]}
+          data-story-slide={idx}
+          aria-hidden={idx === 0 ? "false" : "true"}
+        >
+          <span class="noscript-label">{s.label}</span>
+          <p class="story-quote">{s.statement}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="story-controls">
+      <button
+        type="button"
+        class="story-btn"
+        id="story-toggle"
+        aria-pressed="false"
+        aria-label="Pause story"
+      >
+        <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4" height="14" rx="1" />
+          <rect x="14" y="5" width="4" height="14" rx="1" />
+        </svg>
+        <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="7 5 19 12 7 19 7 5" />
+        </svg>
+      </button>
+
+      <div class="story-nav">
+        <span class="story-counter" id="story-counter" aria-hidden="true">1 / {slides.length}</span>
+        <button
+          type="button"
+          class="story-btn"
+          id="story-prev"
+          aria-label="Previous story"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="story-btn"
+          id="story-next"
+          aria-label="Next story"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      .story-bars,
+      .story-controls {
+        display: none !important;
+      }
+      .story-stage {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 28px !important;
+      }
+      .story-slide {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        grid-area: auto !important;
+      }
+      .noscript-label {
+        display: block !important;
+        margin-bottom: 8px !important;
+        font: 600 14px/1.3 var(--font-body) !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+      }
+    </style>
+  </noscript>
+</section>
+
+<style>
+  .story-section {
+    position: relative;
+    overflow: clip;
+    padding: 96px 0;
+    background: var(--grad);
+    color: #ffffff;
+  }
+  .story-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 54%;
+    pointer-events: none;
+    opacity: 0.2;
+    z-index: 0;
+  }
+  .story-constellation {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .anim-loop {
+    animation-play-state: paused;
+  }
+  .story-section.is-in-view .anim-loop {
+    animation-play-state: running;
+  }
+  .story-orbit-outer {
+    animation: story-spin 44s linear infinite;
+  }
+  .story-orbit-inner {
+    animation: story-spin 30s linear reverse infinite;
+  }
+  .story-flow {
+    animation: story-dash 4.5s linear infinite;
+  }
+  .story-flow.flow-slow {
+    animation-duration: 6s;
+  }
+  .story-core-pulse {
+    animation: story-pulse 4s ease-in-out infinite alternate;
+  }
+  @keyframes story-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes story-dash {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  @keyframes story-pulse {
+    from {
+      transform: scale(0.94);
+      opacity: 0.84;
+    }
+    to {
+      transform: scale(1.08);
+      opacity: 1;
+    }
+  }
+
+  .story-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .story-bars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .story-seg {
+    min-height: 44px;
+    padding: 4px 0 8px;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    transition: color 0.16s ease;
+  }
+  .story-seg:hover,
+  .story-seg.is-active,
+  .story-seg.is-done {
+    color: #ffffff;
+  }
+  .seg-label {
+    font: 500 14px/1.3 var(--font-body);
+  }
+  .seg-track {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    overflow: clip;
+  }
+  .seg-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background: #ffffff;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .story-seg.is-done .seg-fill {
+    transform: scaleX(1);
+  }
+  .story-seg.is-active.is-running .seg-fill {
+    animation: story-bar-fill 6000ms linear forwards;
+  }
+  .story-seg.is-active.is-paused .seg-fill {
+    animation-play-state: paused;
+  }
+  @keyframes story-bar-fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .story-stage {
+    display: grid;
+    align-items: center;
+    max-width: 58rem;
+    min-height: clamp(180px, 24svh, 240px);
+  }
+  .story-slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      visibility 0s linear 220ms;
+  }
+  .story-slide.is-shown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      visibility 0s linear 0s;
+  }
+  .noscript-label {
+    display: none;
+  }
+  .story-quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(28px, 3.8vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+
+  .story-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .story-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .story-counter {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: rgba(11, 16, 32, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font: 600 13px/1 var(--font-body);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .story-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    background: rgba(11, 16, 32, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    transition:
+      background-color 0.16s ease,
+      border-color 0.16s ease;
+  }
+  .story-btn:hover {
+    background: rgba(11, 16, 32, 0.34);
+    border-color: #ffffff;
+  }
+  .story-btn .icon-play {
+    display: none;
+  }
+  .story-btn[aria-pressed="true"] .icon-pause {
+    display: none;
+  }
+  .story-btn[aria-pressed="true"] .icon-play {
+    display: block;
+  }
+  .story-seg:focus-visible,
+  .story-btn:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .story-section {
+      padding: 64px 0;
+    }
+    .story-bg {
+      width: 100%;
+      opacity: 0.16;
+    }
+    .story-inner {
+      gap: 28px;
+    }
+    .story-bars {
+      gap: 12px;
+    }
+    .seg-label {
+      font-size: 13px;
+    }
+    .story-stage {
+      min-height: 170px;
+    }
+    .story-controls {
+      padding-top: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim-loop {
+      animation: none;
+    }
+    .story-seg.is-active .seg-fill,
+    .story-seg.is-active.is-running .seg-fill {
+      animation: none;
+      transform: scaleX(1);
+    }
+    .story-slide {
+      transform: none;
+      transition: none;
+    }
+    #story-toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-story-root]");
+  if (root) {
+    const stage = root.querySelector<HTMLElement>("[data-story-stage]");
+    const segments = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-story-seg]"),
+    );
+    const slides = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-story-slide]"),
+    );
+    const toggleBtn = document.getElementById("story-toggle") as HTMLButtonElement | null;
+    const prevBtn = document.getElementById("story-prev") as HTMLButtonElement | null;
+    const nextBtn = document.getElementById("story-next") as HTMLButtonElement | null;
+    const counter = document.getElementById("story-counter");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const SLIDE_MS = 6000;
+    let active = 0;
+    let userPaused = false;
+    let inView = true;
+    let remainingMs = SLIDE_MS;
+    let tickStart = 0;
+    let timeoutId = 0;
+
+    const shouldRun = () =>
+      !motionQuery.matches &&
+      !userPaused &&
+      inView &&
+      !document.hidden;
+
+    const clearTimer = () => {
+      if (timeoutId) {
+        window.clearTimeout(timeoutId);
+        timeoutId = 0;
+      }
+    };
+
+    const syncBarState = () => {
+      const running = shouldRun();
+      segments.forEach((seg, idx) => {
+        seg.classList.toggle("is-paused", idx === active && !running);
+      });
+    };
+
+    const restartActiveBar = () => {
+      segments.forEach((seg, idx) => {
+        seg.classList.remove("is-running", "is-paused");
+        if (idx === active && !motionQuery.matches) {
+          void seg.offsetWidth;
+          seg.classList.add("is-running");
+        }
+      });
+      syncBarState();
+    };
+
+    const renderSlide = (announce = false) => {
+      stage?.setAttribute("aria-live", announce ? "polite" : "off");
+      segments.forEach((seg, idx) => {
+        seg.classList.toggle("is-active", idx === active);
+        seg.classList.toggle("is-done", idx < active);
+        seg.setAttribute("aria-pressed", String(idx === active));
+      });
+      slides.forEach((slide, idx) => {
+        const shown = idx === active;
+        slide.classList.toggle("is-shown", shown);
+        slide.setAttribute("aria-hidden", String(!shown));
+      });
+      if (counter) {
+        counter.textContent = `${active + 1} / ${slides.length}`;
+      }
+    };
+
+    const pauseTimer = () => {
+      syncBarState();
+      if (!timeoutId) return;
+      clearTimer();
+      remainingMs = Math.max(50, remainingMs - (performance.now() - tickStart));
+    };
+
+    const scheduleTimer = () => {
+      clearTimer();
+      syncBarState();
+      if (!shouldRun()) return;
+      tickStart = performance.now();
+      timeoutId = window.setTimeout(() => {
+        timeoutId = 0;
+        active = (active + 1) % slides.length;
+        remainingMs = SLIDE_MS;
+        renderSlide(false);
+        restartActiveBar();
+        scheduleTimer();
+      }, remainingMs);
+    };
+
+    const syncTimer = () => {
+      if (shouldRun()) {
+        if (!timeoutId) scheduleTimer();
+      } else {
+        pauseTimer();
+      }
+    };
+
+    const goTo = (index: number, announce = true) => {
+      active = (index + slides.length) % slides.length;
+      remainingMs = SLIDE_MS;
+      renderSlide(announce);
+      restartActiveBar();
+      if (shouldRun()) {
+        scheduleTimer();
+      } else {
+        clearTimer();
+      }
+    };
+
+    segments.forEach((seg, idx) => {
+      seg.addEventListener("click", () => goTo(idx, true));
+    });
+
+    prevBtn?.addEventListener("click", () => goTo(active - 1, true));
+    nextBtn?.addEventListener("click", () => goTo(active + 1, true));
+
+    toggleBtn?.addEventListener("click", () => {
+      userPaused = !userPaused;
+      toggleBtn.setAttribute("aria-pressed", String(userPaused));
+      toggleBtn.setAttribute("aria-label", userPaused ? "Play story" : "Pause story");
+      syncTimer();
+    });
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((entry) => entry.isIntersecting);
+          root.classList.toggle("is-in-view", inView);
+          syncTimer();
+        },
+        { rootMargin: "120px 0px" },
+      );
+      io.observe(root);
+    } else {
+      root.classList.add("is-in-view");
+    }
+
+    document.addEventListener("visibilitychange", syncTimer);
+    motionQuery.addEventListener("change", () => {
+      if (motionQuery.matches) {
+        clearTimer();
+        restartActiveBar();
+      } else {
+        remainingMs = SLIDE_MS;
+        restartActiveBar();
+        scheduleTimer();
+      }
+    });
+
+    renderSlide(false);
+    restartActiveBar();
+    syncTimer();
+  }
+</script>

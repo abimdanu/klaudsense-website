@@ -4,17 +4,23 @@ import "../styles/fonts.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 
+type ActivePage = "home" | "what-we-do" | "about-us";
+
 interface Props {
   title?: string;
   description?: string;
   home?: boolean;
+  activePage?: ActivePage;
 }
 const {
   title = "Klaudsense | Transforming Legacy Into Intelligence",
   description = "Helping organizations and businesses modernize their technology landscape through cloud transformation, AI adoption, and cybersecurity advisory.",
   home = true,
+  activePage,
 } = Astro.props;
-const skipHref = home ? "#top" : "#what-we-do";
+const currentPage: ActivePage = activePage ?? (home ? "home" : "what-we-do");
+const isHome = currentPage === "home";
+const skipHref = isHome ? "#top" : currentPage === "about-us" ? "#about-main" : "#what-we-do";
 ---
 <!doctype html>
 <html lang="en">
@@ -36,9 +42,9 @@ const skipHref = home ? "#top" : "#what-we-do";
   </head>
   <body>
     <a class="skip-link" href={skipHref}>Skip to main content</a>
-    <Navbar home={home} />
+    <Navbar home={isHome} activePage={currentPage} />
     <slot />
-    <Footer home={home} />
+    <Footer home={isHome} />
   </body>
 </html>
 <style>

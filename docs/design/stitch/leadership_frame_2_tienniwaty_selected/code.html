@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leadership - Frame 2 (Tienniwaty Selected)</title>
+<!-- Google Font & Tailwind CDN -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Syne:wght@700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            title: ['Syne', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#216CFD',
+              purple: '#6F34FD',
+            }
+          },
+          boxShadow: {
+            'elevation-active': '0 20px 40px -12px rgba(33, 108, 253, 0.18), 0 8px 16px -6px rgba(15, 23, 42, 0.08)',
+            'paper': '0 18px 36px -8px rgba(15, 23, 42, 0.10), 0 4px 12px -2px rgba(15, 23, 42, 0.04)',
+            'overlap-seam': '14px 0 24px -6px rgba(15, 23, 42, 0.14)',
+            'card-subtle': '0 10px 25px -5px rgba(15, 23, 42, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="custom-gradient-borders">
+    /* Gradient outline for the active leadership card */
+    .active-gradient-border {
+      position: relative;
+      background: #FFFFFF;
+      background-clip: padding-box;
+      border: 2px solid transparent;
+      border-radius: 1.5rem;
+    }
+    .active-gradient-border::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      bottom: -2px;
+      left: -2px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, #216CFD, #6F34FD);
+    }
+  </style>
+<style data-purpose="typography-and-effects">
+    /* Custom typography accents */
+    .leadership-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .bio-text {
+      font-size: 17px;
+      line-height: 1.65;
+      color: #334155;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="min-h-screen flex items-center justify-center bg-[#F6F8FF] p-6 lg:p-12 text-slate-900 font-sans antialiased selection:bg-brand-blue selection:text-white">
+<!-- BEGIN: LeadershipSection -->
+<main class="w-full max-w-[1200px] mx-auto py-8">
+<!-- Section Heading -->
+<header class="mb-10">
+<h1 class="leadership-title font-title text-slate-900">Leadership</h1>
+</header>
+<!-- Leadership Showcase Container -->
+<div class="relative flex items-center justify-start min-h-[500px]" data-purpose="interactive-showcase-container">
+<!-- BEGIN: Active Unit (Tienniwaty + Tucked Paper) -->
+<div class="relative flex items-center z-20" data-purpose="active-profile-group">
+<!-- 1. Tienniwaty Base Card -->
+<article class="relative z-20 w-[310px] active-gradient-border p-3 shadow-elevation-active bg-white flex-shrink-0" data-purpose="active-member-card">
+<!-- 3:4 Aspect Ratio Portrait Container -->
+<div class="relative w-full aspect-[3/4] rounded-2xl bg-gradient-to-b from-[#EEF2FF] to-[#E0E7FE] flex items-center justify-center overflow-hidden shadow-inner">
+<!-- User Placeholder Avatar Graphic -->
+<svg aria-hidden="true" class="w-24 h-24 text-[#9CB6FD]" fill="currentColor" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" fill-rule="evenodd"></path>
+</svg>
+<!-- Active Minus Button -->
+<button aria-label="Collapse Tienniwaty profile details" class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-gradient-to-tr from-[#216CFD] to-[#6F34FD] text-white flex items-center justify-center shadow-md hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#216CFD] transition-transform active:scale-95" data-purpose="collapse-button" type="button">
+<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</button>
+</div>
+<!-- Member Details -->
+<div class="pt-3.5 pb-1 px-1">
+<h2 class="text-base font-bold text-slate-900 tracking-tight">Tienniwaty</h2>
+<p class="text-xs text-slate-500 font-medium mt-0.5">Co-Founder &amp; Managing Director</p>
+</div>
+</article>
+<!-- 2. Tucked Paper Card (Slides out behind Tienniwaty to the right) -->
+<aside aria-label="Tienniwaty Biography" class="relative z-10 w-[435px] h-[252px] -ml-[28px] -mt-[42px] bg-white rounded-3xl border border-[#E3E8F5] shadow-paper flex flex-col justify-between p-7 pl-11 flex-shrink-0" data-purpose="tucked-paper-bio">
+<!-- Overlap Seam Shadow Indicator (Simulates shadow cast by the photo onto paper) -->
+<div class="absolute left-0 top-0 bottom-0 w-8 pointer-events-none rounded-l-3xl shadow-overlap-seam opacity-90"></div>
+<!-- Top Action: Close Button -->
+<div class="w-full flex justify-end">
+<button aria-label="Close bio" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400" type="button">
+<svg class="w-3.5 h-3.5 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<!-- Bio Content (No headers/labels, purely statement) -->
+<div class="my-auto pr-3">
+<p class="bio-text">
+              Over 16 years in enterprise technology, cloud adoption, and digital transformation across Indonesia, with leadership roles at IBM and Google Cloud.
+            </p>
+</div>
+<!-- Empty bottom spacer to maintain balance with top close icon -->
+<div class="h-1"></div>
+</aside>
+</div>
+<!-- END: Active Unit -->
+<!-- BEGIN: Stacked Inactive Cards (Roy Adrianto & Andreas Barli) -->
+<div class="relative flex items-center -ml-16 z-0" data-purpose="stacked-inactive-profiles">
+<!-- Roy Adrianto Card (Scaled 90%, Grayscale, Faded) -->
+<article class="relative z-[2] w-[310px] rounded-3xl border border-slate-200/80 bg-white p-3 shadow-card-subtle opacity-55 grayscale scale-90 origin-left transition-all flex-shrink-0" data-purpose="inactive-member-roy">
+<div class="relative w-full aspect-[3/4] rounded-2xl bg-slate-100 flex items-center justify-center overflow-hidden">
+<svg aria-hidden="true" class="w-24 h-24 text-slate-300" fill="currentColor" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" fill-rule="evenodd"></path>
+</svg>
+<!-- Inactive Expand Plus Button -->
+<button aria-label="Expand Roy Adrianto profile" class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white text-slate-600 flex items-center justify-center shadow" type="button">
+<svg class="w-4 h-4 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</button>
+</div>
+<div class="pt-3.5 pb-1 px-1">
+<h2 class="text-base font-bold text-slate-800 tracking-tight">Roy Adrianto</h2>
+<p class="text-xs text-slate-500 font-medium mt-0.5">Co-Founder &amp; Director of Technology</p>
+</div>
+</article>
+<!-- Andreas Barli Card (Scaled 90%, Stacked further behind Roy) -->
+<article class="relative z-[1] w-[310px] -ml-[190px] rounded-3xl border border-slate-200/80 bg-white p-3 shadow-card-subtle opacity-55 grayscale scale-90 origin-left transition-all flex-shrink-0" data-purpose="inactive-member-andreas">
+<div class="relative w-full aspect-[3/4] rounded-2xl bg-slate-100 flex items-center justify-center overflow-hidden">
+<svg aria-hidden="true" class="w-24 h-24 text-slate-300" fill="currentColor" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" fill-rule="evenodd"></path>
+</svg>
+<!-- Inactive Expand Plus Button -->
+<button aria-label="Expand Andreas Barli profile" class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white text-slate-600 flex items-center justify-center shadow" type="button">
+<svg class="w-4 h-4 stroke-[2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+</button>
+</div>
+<div class="pt-3.5 pb-1 px-1">
+<h2 class="text-base font-bold text-slate-800 tracking-tight">Andreas Barli</h2>
+<p class="text-xs text-slate-500 font-medium mt-0.5">Co-Founder</p>
+</div>
+</article>
+</div>
+<!-- END: Stacked Inactive Cards -->
+</div>
+</main>
+<!-- END: LeadershipSection -->
+</body></html>

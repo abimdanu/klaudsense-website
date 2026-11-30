@@ -2,16 +2,19 @@
 import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 
+type ActivePage = "home" | "what-we-do" | "about-us";
+
 interface Props {
   home?: boolean;
+  activePage?: ActivePage;
 }
-const { home = true } = Astro.props;
-const about = home ? "#about" : "/#about";
-const contact = home ? "#contact" : "/#contact";
+const { home = true, activePage } = Astro.props;
+const currentPage: ActivePage = activePage ?? (home ? "home" : "what-we-do");
+const contact = currentPage === "home" ? "#contact" : "/#contact";
 const links = [
-  { label: "Home", href: "/", current: home },
-  { label: "What We Do", href: "/what-we-do", current: !home },
-  { label: "About Us", href: about, current: false },
+  { label: "Home", href: "/", current: currentPage === "home" },
+  { label: "What We Do", href: "/what-we-do", current: currentPage === "what-we-do" },
+  { label: "About Us", href: "/about-us", current: currentPage === "about-us" },
   { label: "Contact", href: contact, current: false },
 ];
 ---

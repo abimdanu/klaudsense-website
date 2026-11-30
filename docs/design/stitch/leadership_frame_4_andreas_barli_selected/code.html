@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leadership Section - Andreas Barli Selected</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#216CFD',
+              purple: '#6F34FD'
+            }
+          },
+          boxShadow: {
+            'card-soft': '0 20px 40px -15px rgba(26, 42, 85, 0.08), 0 0 1px 1px rgba(26, 42, 85, 0.04)',
+            'paper': '0 16px 36px -12px rgba(24, 38, 77, 0.12), 0 0 0 1px rgba(226, 232, 240, 0.8)',
+            'overlap': '-12px 0 24px -8px rgba(15, 23, 42, 0.14), 0 24px 48px -12px rgba(33, 108, 253, 0.12)'
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Typography & Custom Styles -->
+<style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+    .title-font {
+      font-family: 'Clash Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    .body-font {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style data-purpose="card-accents">
+    /* Subtle gradient border wrapper for selected active leader card */
+    .active-gradient-border {
+      background: linear-gradient(135deg, #216CFD 0%, #6F34FD 100%);
+      padding: 2.5px;
+      border-radius: 1.75rem;
+    }
+    
+    /* Paper card tuck overlap illusion */
+    .paper-tuck-shadow {
+      box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08), 
+                  0 4px 6px -2px rgba(15, 23, 42, 0.04),
+                  inset 0 0 0 1px rgba(226, 232, 240, 0.85);
+    }
+  </style>
+<!-- END: Typography & Custom Styles -->
+</head>
+<body class="min-h-screen flex items-center justify-center bg-[#F6F8FF] p-6 md:p-12 text-slate-800 antialiased body-font select-none">
+<!-- BEGIN: Leadership Section Container -->
+<main class="w-full max-w-[1200px] mx-auto py-8">
+<!-- Section Header -->
+<header class="mb-10 pl-2">
+<h1 class="title-font text-[32px] font-bold tracking-tight text-slate-900 leading-snug">
+        Leadership
+      </h1>
+</header>
+<!-- Main Dynamic Presentation Area -->
+<section aria-label="Leadership Team Showcase" class="relative w-full flex items-center justify-between min-h-[580px] overflow-visible">
+<!-- BEGIN: Inactive Stacked Leaders (Left Column) -->
+<!-- Scaled down to ~90%, overlapping like a deck of cards, desaturated/dimmed -->
+<div class="relative flex items-center z-0 scale-[0.88] origin-left -space-x-28 translate-y-2 opacity-55 grayscale hover:grayscale-0 hover:opacity-80 transition-all duration-300 pointer-events-auto" data-purpose="stacked-inactive-cards">
+<!-- Card 1: Tienniwaty -->
+<article class="w-[300px] flex-shrink-0 bg-white rounded-3xl p-3 shadow-card-soft border border-slate-200/70" data-purpose="inactive-card-tienniwaty">
+<!-- Portrait Avatar Box (3:4 ratio) -->
+<div class="relative w-full aspect-[3/4] bg-[#E8EDFD] rounded-2xl flex items-center justify-center overflow-hidden">
+<svg aria-hidden="true" class="w-24 h-24 text-[#A8BEFD]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"></path>
+</svg>
+<!-- Inactive Plus Action Button -->
+<button aria-label="Expand Tienniwaty details" class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-slate-500 hover:text-slate-900 transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Meta Info -->
+<div class="pt-4 pb-2 px-2">
+<h2 class="text-base font-bold text-slate-800">Tienniwaty</h2>
+<p class="text-xs text-slate-500 font-medium tracking-wide mt-0.5">Co-Founder &amp; Managing Director</p>
+</div>
+</article>
+<!-- Card 2: Roy Adrianto (Overlapped above Tienniwaty) -->
+<article class="w-[300px] flex-shrink-0 bg-white rounded-3xl p-3 shadow-card-soft border border-slate-200/70 relative z-10 translate-y-3" data-purpose="inactive-card-roy">
+<!-- Portrait Avatar Box (3:4 ratio) -->
+<div class="relative w-full aspect-[3/4] bg-[#E8EDFD] rounded-2xl flex items-center justify-center overflow-hidden">
+<svg aria-hidden="true" class="w-24 h-24 text-[#A8BEFD]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"></path>
+</svg>
+<!-- Inactive Plus Action Button -->
+<button aria-label="Expand Roy Adrianto details" class="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white shadow-md flex items-center justify-center text-slate-500 hover:text-slate-900 transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Meta Info -->
+<div class="pt-4 pb-2 px-2">
+<h2 class="text-base font-bold text-slate-800">Roy Adrianto</h2>
+<p class="text-xs text-slate-500 font-medium tracking-wide mt-0.5">Co-Founder &amp; Director of Technology</p>
+</div>
+</article>
+</div>
+<!-- END: Inactive Stacked Leaders -->
+<!-- BEGIN: Active Tucked-Paper Presentation Unit (Right Side) -->
+<!-- Represents a paper tucked inside a book: Tucked note card on left + Andreas photo card on right -->
+<div class="relative flex items-center justify-end z-10" data-purpose="active-interactive-pair">
+<!-- TUCKED PAPER CARD (Tucked behind Andreas photo by 28px) -->
+<!-- Shorter than photo (~60% height), vertically centered, ~1.4x photo width, no gap -->
+<section aria-label="Andreas Barli Biography" class="relative z-10 mr-[-28px] w-[420px] h-[260px] bg-white rounded-3xl paper-tuck-shadow p-8 flex flex-col justify-between" data-purpose="tucked-bio-paper">
+<!-- Bio Close Action -->
+<div class="flex items-center justify-start">
+<button aria-label="Close biography paper" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Pure Bio Content ONLY (No name, role, headers, or category labels) -->
+<blockquote class="pr-6 my-auto">
+<p class="text-[17px] leading-[1.65] font-normal text-slate-700 text-left">
+              Over 25 years leading enterprise IT businesses in Indonesia across network infrastructure, ERP, cybersecurity, and digital transformation.
+            </p>
+</blockquote>
+<!-- Subtle bottom decorative line to hint at fine paper stationery texture -->
+<div class="w-12 h-1 bg-slate-100 rounded-full"></div>
+</section>
+<!-- END: Tucked Paper Card -->
+<!-- ACTIVE LEADER CARD: Andreas Barli (Photo Card) -->
+<!-- Higher z-index (z-20) casting shadow onto the paper underneath on the left -->
+<article class="relative z-20 w-[300px] flex-shrink-0" data-purpose="selected-leader-card">
+<!-- Gradient border container -->
+<div class="active-gradient-border shadow-overlap">
+<div class="bg-white rounded-[26px] p-3">
+<!-- 3:4 Aspect Ratio Portrait Container -->
+<div class="relative w-full aspect-[3/4] bg-[#E8EDFD] rounded-2xl flex items-center justify-center overflow-hidden">
+<!-- Andreas Avatar Graphic -->
+<svg aria-hidden="true" class="w-28 h-28 text-[#98B4FD]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"></path>
+</svg>
+<!-- Minus Icon Action Button (Active State) -->
+<button aria-label="Collapse Andreas Barli bio" class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-slate-800 hover:bg-slate-50 transition-transform active:scale-95" type="button">
+<svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M20 12H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Metadata below photo -->
+<div class="pt-4 pb-2 px-2">
+<h2 class="text-base font-bold text-slate-900 tracking-tight">Andreas Barli</h2>
+<p class="text-xs text-slate-500 font-medium tracking-wide mt-0.5">Co-Founder</p>
+</div>
+</div>
+</div>
+</article>
+<!-- END: Active Leader Card -->
+</div>
+<!-- END: Active Tucked-Paper Presentation Unit -->
+</section>
+<!-- END: Main Dynamic Presentation Area -->
+</main>
+<!-- END: Leadership Section Container -->
+</body></html>

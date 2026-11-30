@@ -1,11 +1,12 @@
-# Sitemap (v0.4)
+# Sitemap (v0.5)
 
-Static Astro site with two routes (`/` and `/what-we-do`).
+Static Astro site with three routes (`/`, `/what-we-do`, and `/about-us`).
 
 ## Navigation (fixed navbar)
 Home | What We Do | About Us | Contact | [theme icon] | [Let’s talk]
-- "What We Do" opens `/what-we-do`. "About Us" (`/#about`) and "Contact" (`/#contact`)
-  scroll to their Home sections from either route.
+- "What We Do" opens `/what-we-do`.
+- "About Us" opens `/about-us`.
+- "Contact" (`/#contact`) scrolls to the Contact section on Home from any route.
 - Below 900px, links collapse into a labeled `Menu` drawer.
 - Theme icon (moon/sun) toggles light and dark mode (`data-theme` on `<html>`) and
   stores the choice in `localStorage`.
@@ -40,6 +41,12 @@ Home | What We Do | About Us | Contact | [theme icon] | [Let’s talk]
 
 ## What We Do page (`/what-we-do`, `#what-we-do`)
 Centered "What we do" header ("Building the foundations for modern, intelligent, and secure businesses" + intro paragraph), followed by a sticky vertical stack of three interactive gradient offering cards (`#ai-applications`, `#cloud`, `#cyber-security` via `ProductCard.astro` with wrapped capability chips, a reserved-height detail panel, animated inline SVG scenes, and `[Let’s talk]`, falling back to a static list on short screens, no JS, or `prefers-reduced-motion`), the 4-step `#how-we-do-it` vertical timeline (`HowWeDoIt.astro`), and the closing "Every organization’s priorities are different" `[Let’s talk]` banner.
+
+## About Us page (`/about-us`, `#about-main`)
+1. **Hero**: centered "About us" display heading and "Technology decisions should begin with the business itself." subline over pure-CSS theme-aware radial gradients.
+2. **Our story** (`#our-story`, `AboutStory.astro`): full-bleed `135deg` brand gradient showcase with 3 clickable story chapters (`The problem`, `Our belief`, `Our mission`), auto-advancing `6000ms` progress indicator, right-anchored coded SVG constellation (`opacity: 0.2`), `Pause`/`Play` toggle button, `1 / 3` counter pill, and `Prev`/`Next` controls.
+3. **Our northstar** (`#northstar`, `AboutNorthstar.astro`): two-column desktop split pairing the "Our northstar" display heading with a 2x2 grid of principle cards (`Client outcomes first`, `Independent advice`, `Practical transformation`, `Long-term partnerships`).
+4. **Leadership** (`#leadership`, `AboutLeadership.astro`): interactive 3-card portrait row (`Tienniwaty`, `Roy Adrianto`, `Andreas Barli`) over `people-background.jpg` with theme-aware scrim; expanding a leader reveals their tucked bio card alongside dimmed inactive cards on desktop or inline below the selected card on mobile (`< 900px`).
 
 ## Callback contact flow
 Visitor enters name, preferred channel (`whatsapp` default or `email`), contact detail

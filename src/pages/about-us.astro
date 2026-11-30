@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AboutStory from "../components/AboutStory.astro";
+import AboutNorthstar from "../components/AboutNorthstar.astro";
+import AboutLeadership from "../components/AboutLeadership.astro";
+---
+
+<BaseLayout
+  home={false}
+  activePage="about-us"
+  title="About Us | Klaudsense"
+  description="Technology decisions should begin with the business itself. Learn how Klaudsense approaches cloud, cybersecurity, and AI advisory."
+>
+  <main id="about-main">
+    <section class="about-hero">
+      <div class="about-hero-bg" aria-hidden="true"></div>
+      <div class="wrap about-hero-inner">
+        <h1>About us</h1>
+        <p class="about-sub">
+          Technology decisions should begin with the business itself.
+        </p>
+      </div>
+    </section>
+
+    <AboutStory />
+    <AboutNorthstar />
+    <AboutLeadership />
+  </main>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    position: relative;
+    overflow: clip;
+    padding: calc(144px + env(safe-area-inset-top, 0px)) 0 64px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        680px 300px at 38% 42%,
+        rgba(33, 108, 253, 0.1),
+        transparent 72%
+      ),
+      radial-gradient(
+        640px 300px at 64% 58%,
+        rgba(111, 52, 253, 0.08),
+        transparent 72%
+      );
+  }
+  :root[data-theme="dark"] .about-hero-bg {
+    background:
+      radial-gradient(
+        680px 300px at 38% 42%,
+        rgba(33, 108, 253, 0.16),
+        transparent 72%
+      ),
+      radial-gradient(
+        640px 300px at 64% 58%,
+        rgba(111, 52, 253, 0.15),
+        transparent 72%
+      );
+  }
+  .about-hero-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .about-hero-inner h1 {
+    color: var(--ink);
+  }
+  .about-sub {
+    margin: 18px 0 0;
+    font: 400 clamp(18px, 2.2vw, 22px) / 1.5 var(--font-body);
+    color: var(--muted);
+    max-width: 52ch;
+  }
+
+  @media (max-width: 768px) {
+    .about-hero {
+      padding: calc(116px + env(safe-area-inset-top, 0px)) 0 48px;
+    }
+    .about-sub {
+      margin-top: 14px;
+    }
+  }
+</style>
