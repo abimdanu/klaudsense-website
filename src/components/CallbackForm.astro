@@ -1,11 +1,5 @@
 ---
-// Contact form and direct email fallback backed by src/lib/contact.ts.
-const endpointConfigured = Boolean(
-  import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim(),
-);
-const isDev = import.meta.env.DEV;
-const canShowForm = endpointConfigured || isDev;
-
+// Contact form backed by src/lib/contact.ts -> /api/contact.
 const privacyUrl = import.meta.env.PUBLIC_PRIVACY_URL?.trim() ?? "";
 const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
 
@@ -26,15 +20,12 @@ const interestOptions = [
     </p>
   </div>
 
-  {
-    canShowForm ? (
-      <>
-        <form
-          id="cb-form"
-          class="cb-form"
-          novalidate
-          data-response-promise={responsePromise}
-        >
+  <form
+    id="cb-form"
+    class="cb-form"
+    novalidate
+    data-response-promise={responsePromise}
+  >
           <div class="hp-field" aria-hidden="true">
             <label for="cb-website">Website</label>
             <input
@@ -168,37 +159,20 @@ const interestOptions = [
           </button>
         </form>
 
-        <div
-          id="cb-done"
-          class="done-state"
-          tabindex="-1"
-          aria-live="polite"
-          hidden
-        >
-          <p class="done-summary" id="cb-done-summary" />
-          <p class="sample-note" id="cb-done-dev-note" hidden>
-            Dev mode: PUBLIC_CONTACT_ENDPOINT is unset, so this submission was
-            simulated locally.
-          </p>
-          <div class="done-actions">
-            <button type="button" class="btn s" id="cb-reset">
-              Send another request
-            </button>
-          </div>
-        </div>
-      </>
-    ) : (
-      <div class="no-endpoint-fallback">
-        <p>
-          Reach our team directly at{" "}
-          <a class="fallback-email" href="mailto:info@klaudsense.co.id">
-            info@klaudsense.co.id
-          </a>
-          .
-        </p>
-      </div>
-    )
-  }
+  <div
+    id="cb-done"
+    class="done-state"
+    tabindex="-1"
+    aria-live="polite"
+    hidden
+  >
+    <p class="done-summary" id="cb-done-summary" />
+    <div class="done-actions">
+      <button type="button" class="btn s" id="cb-reset">
+        Send another request
+      </button>
+    </div>
+  </div>
 </div>
 
 <style>
@@ -491,9 +465,6 @@ const interestOptions = [
     const doneSummary = document.getElementById(
       "cb-done-summary",
     ) as HTMLElement;
-    const doneDevNote = document.getElementById(
-      "cb-done-dev-note",
-    ) as HTMLElement;
     const resetBtn = document.getElementById("cb-reset") as HTMLButtonElement;
     const hpInput = document.getElementById("cb-website") as HTMLInputElement;
 
@@ -689,7 +660,6 @@ const interestOptions = [
       const promisePart = promise ? ` ${promise}` : "";
 
       doneSummary.textContent = `Thanks, ${displayName}. We received your message and will reply to ${email}${promisePart}.`;
-      doneDevNote.hidden = !result.simulated;
 
       form.hidden = true;
       doneEl.hidden = false;

@@ -1,6 +1,5 @@
 // Contact request client for "Let's talk".
-// Posts JSON as text/plain to a Google Apps Script web app (PUBLIC_CONTACT_ENDPOINT)
-// so browsers skip CORS preflight requests. Never hardcode URLs, keys, or IDs.
+// Submits JSON to the internal Astro server endpoint (/api/contact).
 
 export const ALLOWED_INTERESTS = [
   "AI Applications for Business",
@@ -28,7 +27,6 @@ export type ContactResult =
   | {
       ok: true;
       duplicate?: boolean;
-      simulated?: boolean;
     }
   | {
       ok: false;
@@ -36,42 +34,19 @@ export type ContactResult =
       networkError?: boolean;
     };
 
-const ENDPOINT = import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim() ?? "";
-
-export const isContactEndpointConfigured = (): boolean => ENDPOINT.length > 0;
+const ENDPOINT = "/api/contact";
 
 export async function submitCallbackRequest(
   payload: ContactPayload,
 ): Promise<ContactResult> {
-  if (!ENDPOINT) {
-    if (import.meta.env.DEV) {
-      await new Promise((resolve) => setTimeout(resolve, 420));
-      return { ok: true, simulated: true };
-    }
-    return {
-      ok: false,
-      error:
-        "Contact requests are unavailable right now. Please email us directly at info@klaudsense.co.id.",
-    };
-  }
-
   try {
     const res = await fetch(ENDPOINT, {
       method: "POST",
       headers: {
-        "Content-Type": "text/plain;charset=utf-8",
+        "Content-Type": "application/json",
       },
       body: JSON.stringify(payload),
     });
-
-    if (!res.ok) {
-      return {
-        ok: false,
-        error:
-          "We could not send your request right now. Please try again or email info@klaudsense.co.id.",
-        networkError: true,
-      };
-    }
 
     let data: unknown;
     try {
@@ -86,6 +61,7 @@ export async function submitCallbackRequest(
     }
 
     if (
+      res.ok &&
       typeof data === "object" &&
       data !== null &&
       "ok" in data &&
