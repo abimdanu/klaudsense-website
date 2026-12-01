@@ -1,0 +1,485 @@
+---
+interface Props {
+  state?: 1 | 2 | 3;
+  idPrefix?: string;
+  class?: string;
+}
+
+const { state = 1, idPrefix = "fd", class: className } = Astro.props;
+
+const cloudGradId = `${idPrefix}-cloud-grad`;
+const aiGradId = `${idPrefix}-ai-grad`;
+
+// Staggered rigid blocks for the Legacy base (bottom row: 4, top row: 3)
+const legacyBottomRow = [
+  { x: 74, w: 78 },
+  { x: 158, w: 74 },
+  { x: 238, w: 84 },
+  { x: 328, w: 78 },
+];
+const legacyTopRow = [
+  { x: 82, w: 102 },
+  { x: 192, w: 96 },
+  { x: 296, w: 102 },
+];
+---
+
+<svg
+  class:list={["foundation-svg", className]}
+  viewBox="40 120 400 404"
+  preserveAspectRatio="xMidYMid meet"
+  fill="none"
+  aria-hidden="true"
+  data-state={String(state)}
+  data-foundation-diagram
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id={cloudGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#216CFD" />
+      <stop offset="100%" stop-color="#0B3FB0" />
+    </linearGradient>
+    <linearGradient id={aiGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B2BE0" />
+      <stop offset="100%" stop-color="#A23BEA" />
+    </linearGradient>
+  </defs>
+
+  {/* Legacy base: rigid, slightly misaligned blocks with hairline cracks */}
+  <g class="layer-legacy">
+    {legacyTopRow.map((b) => (
+      <rect
+        class="legacy-block"
+        x={b.x}
+        y="390"
+        width={b.w}
+        height="42"
+        rx="3"
+      />
+    ))}
+    {legacyBottomRow.map((b) => (
+      <rect
+        class="legacy-block"
+        x={b.x}
+        y="438"
+        width={b.w}
+        height="42"
+        rx="3"
+      />
+    ))}
+    <path
+      class="legacy-crack"
+      d="M156 390 L149 406 L157 418 L152 432"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      class="legacy-crack"
+      d="M292 438 L285 453 L294 466 L288 480"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <text class="diagram-label diagram-label-legacy" x="240" y="508" text-anchor="middle">
+      Legacy
+    </text>
+  </g>
+
+  {/* Cloud foundation slab (States 2 and 3) */}
+  <g class="layer-cloud">
+    <rect
+      class="cloud-slab"
+      x="74"
+      y="278"
+      width="332"
+      height="86"
+      rx="16"
+      fill={`url(#${cloudGradId})`}
+    />
+    <rect
+      class="cloud-rim"
+      x="74.75"
+      y="278.75"
+      width="330.5"
+      height="84.5"
+      rx="15.25"
+    />
+    <text class="diagram-label diagram-label-on-grad" x="240" y="326" text-anchor="middle">
+      Cloud
+    </text>
+  </g>
+
+  {/* AI slab: dashed ghost in States 1 & 2, filled gradient in State 3 */}
+  <g class="layer-ai">
+    <g class="ai-wobble">
+      <rect
+        class="ai-ghost-slab"
+        x="74"
+        y="174"
+        width="332"
+        height="84"
+        rx="16"
+      />
+      <rect
+        class="ai-filled-slab"
+        x="74"
+        y="174"
+        width="332"
+        height="84"
+        rx="16"
+        fill={`url(#${aiGradId})`}
+      />
+      <rect
+        class="ai-rim"
+        x="74.75"
+        y="174.75"
+        width="330.5"
+        height="82.5"
+        rx="15.25"
+      />
+      <circle class="ai-pulse-ring" cx="240" cy="216" r="56" />
+      <text class="diagram-label diagram-label-ai-ghost" x="240" y="221" text-anchor="middle">
+        AI
+      </text>
+      <text class="diagram-label diagram-label-ai-filled" x="240" y="221" text-anchor="middle">
+        AI
+      </text>
+    </g>
+  </g>
+
+  {/* Security perimeter wrapping active layers */}
+  <g class="layer-security layer-security-s2">
+    <rect
+      class="security-outer"
+      x="58"
+      y="262"
+      width="364"
+      height="234"
+      rx="24"
+      pathLength="100"
+    />
+    <rect
+      class="security-inner"
+      x="68"
+      y="272"
+      width="344"
+      height="98"
+      rx="18"
+      pathLength="100"
+    />
+    <rect
+      class="security-inner"
+      x="68"
+      y="384"
+      width="344"
+      height="102"
+      rx="10"
+      pathLength="100"
+    />
+    <g class="security-badge">
+      <rect class="security-badge-bg" x="146" y="247" width="188" height="30" rx="15" />
+      <text class="diagram-label diagram-label-security" x="240" y="262" text-anchor="middle" dominant-baseline="central">
+        Security · Every Layer
+      </text>
+    </g>
+  </g>
+
+  <g class="layer-security layer-security-s3">
+    <rect
+      class="security-outer"
+      x="58"
+      y="158"
+      width="364"
+      height="338"
+      rx="24"
+      pathLength="100"
+    />
+    <rect
+      class="security-inner"
+      x="68"
+      y="168"
+      width="344"
+      height="96"
+      rx="18"
+      pathLength="100"
+    />
+    <rect
+      class="security-inner"
+      x="68"
+      y="272"
+      width="344"
+      height="98"
+      rx="18"
+      pathLength="100"
+    />
+    <rect
+      class="security-inner"
+      x="68"
+      y="384"
+      width="344"
+      height="102"
+      rx="10"
+      pathLength="100"
+    />
+    <g class="security-badge">
+      <rect class="security-badge-bg" x="146" y="143" width="188" height="30" rx="15" />
+      <text class="diagram-label diagram-label-security" x="240" y="158" text-anchor="middle" dominant-baseline="central">
+        Security · Every Layer
+      </text>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .foundation-svg {
+    --fd-legacy-fill: #ebefff;
+    --fd-legacy-stroke: #76819e;
+    --fd-legacy-crack: #5b6580;
+    --fd-legacy-text: #5b6580;
+    --fd-cloud-rim: rgba(255, 255, 255, 0.24);
+    --fd-ai-ghost-fill: rgba(111, 52, 253, 0.06);
+    --fd-ai-ghost-stroke: #5700e2;
+    --fd-ai-ghost-text: #5700e2;
+    --fd-ai-rim: rgba(255, 255, 255, 0.24);
+    --fd-security: #6f34fd;
+    --fd-security-inner: rgba(111, 52, 253, 0.45);
+    --fd-security-badge-bg: #ffffff;
+    --fd-security-text: #5700e2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  :root[data-theme="dark"] .foundation-svg {
+    --fd-legacy-fill: #17203d;
+    --fd-legacy-stroke: #5c6b96;
+    --fd-legacy-crack: #a9b2cc;
+    --fd-legacy-text: #a9b2cc;
+    --fd-cloud-rim: rgba(143, 178, 255, 0.65);
+    --fd-ai-ghost-fill: rgba(180, 155, 255, 0.1);
+    --fd-ai-ghost-stroke: #b49bff;
+    --fd-ai-ghost-text: #cdbdff;
+    --fd-ai-rim: rgba(205, 189, 255, 0.65);
+    --fd-security: #b49bff;
+    --fd-security-inner: rgba(180, 155, 255, 0.52);
+    --fd-security-badge-bg: #1c1842;
+    --fd-security-text: #e2d6ff;
+  }
+
+  .legacy-block {
+    fill: var(--fd-legacy-fill);
+    stroke: var(--fd-legacy-stroke);
+    stroke-width: 1.5;
+  }
+  .legacy-crack {
+    stroke: var(--fd-legacy-crack);
+    stroke-width: 1.5;
+  }
+
+  .cloud-rim {
+    fill: none;
+    stroke: var(--fd-cloud-rim);
+    stroke-width: 1.5;
+  }
+
+  .ai-ghost-slab {
+    fill: var(--fd-ai-ghost-fill);
+    stroke: var(--fd-ai-ghost-stroke);
+    stroke-width: 2;
+    stroke-dasharray: 8 6;
+  }
+  .ai-rim {
+    fill: none;
+    stroke: var(--fd-ai-rim);
+    stroke-width: 1.5;
+  }
+  .ai-pulse-ring {
+    fill: none;
+    stroke: var(--fd-security);
+    stroke-width: 2;
+    opacity: 0;
+  }
+
+  .security-outer {
+    fill: none;
+    stroke: var(--fd-security);
+    stroke-width: 3;
+  }
+  .security-inner {
+    fill: none;
+    stroke: var(--fd-security-inner);
+    stroke-width: 1.25;
+  }
+  .security-badge-bg {
+    fill: var(--fd-security-badge-bg);
+    stroke: var(--fd-security);
+    stroke-width: 1.5;
+  }
+
+  .diagram-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .diagram-label-legacy {
+    fill: var(--fd-legacy-text);
+  }
+  .diagram-label-on-grad,
+  .diagram-label-ai-filled {
+    fill: #ffffff;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .diagram-label-ai-ghost {
+    fill: var(--fd-ai-ghost-text);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .diagram-label-security {
+    fill: var(--fd-security-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  /* Animated SVG layers (transform, opacity, stroke-dashoffset only) */
+  .layer-cloud {
+    transition:
+      transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms ease;
+  }
+  .layer-ai {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ai-wobble {
+    transform-origin: 240px 216px;
+  }
+  .ai-ghost-slab,
+  .ai-filled-slab,
+  .ai-rim,
+  .diagram-label-ai-ghost,
+  .diagram-label-ai-filled {
+    transition: opacity 500ms ease;
+  }
+  .ai-pulse-ring {
+    transform-origin: 240px 216px;
+  }
+
+  .layer-security {
+    transition: opacity 400ms ease-out;
+  }
+  .security-outer,
+  .security-inner {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+    transition:
+      stroke-dashoffset 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 320ms ease;
+  }
+  .security-badge,
+  .diagram-label-security {
+    transition: opacity 320ms ease;
+  }
+
+  @keyframes fd-ai-wobble {
+    0% {
+      transform: translate3d(-2px, -3px, 0) rotate(-1.2deg);
+    }
+    100% {
+      transform: translate3d(2px, 3px, 0) rotate(1.2deg);
+    }
+  }
+  @keyframes fd-ring-pulse {
+    0% {
+      transform: scale(0.75);
+      opacity: 0.72;
+    }
+    100% {
+      transform: scale(1.85);
+      opacity: 0;
+    }
+  }
+
+  /* State 1: Legacy + wobbling AI ghost above it, no Cloud, no Security */
+  .foundation-svg[data-state="1"] .layer-cloud {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0);
+    pointer-events: none;
+  }
+  .foundation-svg[data-state="1"] .layer-security-s2,
+  .foundation-svg[data-state="1"] .layer-security-s3,
+  .foundation-svg[data-state="1"] .ai-filled-slab,
+  .foundation-svg[data-state="1"] .ai-rim,
+  .foundation-svg[data-state="1"] .diagram-label-ai-filled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .foundation-svg[data-state="1"] .security-outer,
+  .foundation-svg[data-state="1"] .security-inner {
+    stroke-dashoffset: 100;
+  }
+  .foundation-svg[data-state="1"] .layer-ai {
+    transform: translate3d(0, 108px, 0);
+  }
+  .foundation-svg[data-state="1"] .ai-wobble {
+    animation: fd-ai-wobble 3.2s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  :global(.foundation-section.is-in-view) .foundation-svg[data-state="1"] .ai-wobble {
+    animation-play-state: running;
+  }
+
+  /* State 2: Legacy + Cloud + resting AI ghost + Security perimeter around Legacy and Cloud */
+  .foundation-svg[data-state="2"] .layer-ai {
+    transform: translate3d(0, -4px, 0);
+  }
+  .foundation-svg[data-state="2"] .layer-security-s3,
+  .foundation-svg[data-state="2"] .ai-filled-slab,
+  .foundation-svg[data-state="2"] .ai-rim,
+  .foundation-svg[data-state="2"] .diagram-label-ai-filled {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .foundation-svg[data-state="2"] .layer-security-s3 .security-outer,
+  .foundation-svg[data-state="2"] .layer-security-s3 .security-inner {
+    stroke-dashoffset: 100;
+  }
+
+  /* State 3: Full stack solidified, pulse ring, full Security perimeter */
+  .foundation-svg[data-state="3"] .layer-ai {
+    transform: translate3d(0, 0, 0);
+    transition: transform 520ms ease-out;
+  }
+  .foundation-svg[data-state="3"] .layer-security-s2,
+  .foundation-svg[data-state="3"] .ai-ghost-slab,
+  .foundation-svg[data-state="3"] .diagram-label-ai-ghost {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .foundation-svg[data-state="3"] .ai-pulse-ring {
+    animation: fd-ring-pulse 780ms ease-out 1 forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layer-cloud,
+    .layer-ai,
+    .ai-ghost-slab,
+    .ai-filled-slab,
+    .ai-rim,
+    .diagram-label-ai-ghost,
+    .diagram-label-ai-filled,
+    .layer-security,
+    .security-outer,
+    .security-inner,
+    .security-badge,
+    .diagram-label-security {
+      transition: none;
+    }
+    .foundation-svg[data-state="1"] .ai-wobble,
+    .foundation-svg[data-state="3"] .ai-pulse-ring {
+      animation: none;
+    }
+  }
+</style>

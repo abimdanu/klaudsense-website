@@ -60,6 +60,14 @@ paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on d
   white pill on gradient banners (`.btn.on-color`).
 - **Hero chat preview** (`ChatDemo.astro`): titled "Your AI Assistant (Soon)", sample
   enterprise Q&A with document source badges.
+- **Foundation story** (`FoundationStory.astro` + `FoundationDiagram.astro`, Home post-hero):
+  46/54 desktop sticky split (`--pin-length: 260svh`, `--nav-offset: calc(80px + env(safe-area-inset-top, 0px))`,
+  `BEATS = [0, 0.32, 0.64]`, lock at `0.82`). Active beat uses `--ink`; `past` (`--k: 1`)
+  and `upcoming` (`--k: 0`) use `--muted`, with key phrases clipped via `--k` in `#216CFD -> #6F34FD`
+  (`#7AA8FF -> #C5A6FF` in dark mode). Right `480x560` SVG stacks cracked Legacy blocks,
+  Cloud slab (`#216CFD -> #0B3FB0`), AI ghost/filled slab (`#5B2BE0 -> #A23BEA`), and `3px`
+  Security perimeter (`#6F34FD`, `#B49BFF` in dark mode). Falls back to static 3-beat stacked snapshots `< 900px`, `<= 620px`
+  height, `prefers-reduced-motion: reduce`, and `<noscript>`.
 - **Product showcase** (`ProductSlider.astro`): center-stage peek carousel with
   cross-fading backdrop, active card elevated, capability scope visual panel on right.
 - **Logomark journey** (`LogomarkJourney.astro`, Home only): uses

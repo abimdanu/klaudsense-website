@@ -15,28 +15,34 @@ Home | What We Do | About Us | Contact | [theme icon] | [Let’s talk]
 1. **Hero**: tagline (`Transforming Legacy Into Intelligence`), subline, `[Let’s talk]`
    + `[Explore what we do]`; interactive **Your AI Assistant (Soon)** sample chat preview
    card on the right.
-2. **Product showcase** (`#solutions`): "Time to switch to AI-driven growth" + lead,
+2. **The Foundation** (`#foundation-story`, `FoundationStory.astro`): three-beat editorial
+   story ("Good technology starts with the right foundation.", "As technology expands,
+   risk grows.", "When those two meet, AI becomes real.") paired with an interactive
+   cross-section SVG (`Legacy`, `Cloud`, `AI`, `Security`); pinned scroll-driven reading
+   focus on desktop (`--pin-length: 260svh`) and stacked one-shot beat snapshots on mobile
+   and reduced motion.
+3. **Product showcase** (`#solutions`): "Time to switch to AI-driven growth" + lead,
    center-stage peek carousel with cross-fading atmospheric backdrop in flagship order:
    1. AI Applications for Business (`Flagship practice`), 2. Cloud Services,
    3. Cyber Security. Each card links `[Learn more]` to its block on `/what-we-do`.
-3. **Our approach** (`#approach`, `LogomarkJourney`): interactive 4-step Klaudsense
+4. **Our approach** (`#approach`, `LogomarkJourney`): interactive 4-step Klaudsense
    logomark swoosh + dot path (Discovery & Assessment, Strategy Development,
    Recommendation, Partnership) with hover/focus/tap popovers on desktop, vertical
    curved path on mobile, and a bottom capability bar (`[See everything we do]` ->
    `/what-we-do` + `[Let’s talk]`).
-4. **Why Klaudsense** (`#why-klaudsense`): 5 cards in a 3-column grid; the 5th card
+5. **Why Klaudsense** (`#why-klaudsense`): 5 cards in a 3-column grid; the 5th card
    spans 2 columns with `[Let’s talk]`.
-5. **Partner conveyor**: "Trusted by and partnered with" container-bounded scrolling
+6. **Partner conveyor**: "Trusted by and partnered with" container-bounded scrolling
    strip using `[Partner logo]` placeholders, with pause on hover/focus, an icon-only
    Pause/Play button at the right end of the row, and static layout under
    `prefers-reduced-motion`.
-6. **Leadership / About Us** (`#about`): horizontally scattered stack of 3 overlapping
+7. **Leadership / About Us** (`#about`): horizontally scattered stack of 3 overlapping
    3:4 portrait frames (captioned with Tienniwaty, Roy Adrianto, and Andreas Barli +
    roles) paired with "The people behind Klaudsense" headline and summary over the
    `people-background.jpg` section backdrop.
-7. **Contact** (`#contact`): stacked email + LinkedIn card and Jakarta/Surabaya office
+8. **Contact** (`#contact`): stacked email + LinkedIn card and Jakarta/Surabaya office
    cards (with `Maps →` links) on the left; **Let’s talk** email request form on the right.
-8. **Footer**: 3-column footer (Brand blurb + email/LinkedIn, Jakarta office + `Maps →`,
+9. **Footer**: 3-column footer (Brand blurb + email/LinkedIn, Jakarta office + `Maps →`,
    Surabaya office + `Maps →`) + copyright bar.
 
 ## What We Do page (`/what-we-do`, `#what-we-do`)

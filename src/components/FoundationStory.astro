@@ -1,0 +1,837 @@
+---
+import FoundationDiagram from "./FoundationDiagram.astro";
+
+interface Beat {
+  state: 1 | 2 | 3;
+  before: string;
+  key: string;
+  after: string;
+  body: string;
+}
+
+const beats: Beat[] = [
+  {
+    state: 1,
+    before: "Good technology starts with the right ",
+    key: "foundation",
+    after: ".",
+    body: "Everyone wants to move fast with AI, yet their underlying infrastructure still belongs to an era that’s behind.",
+  },
+  {
+    state: 2,
+    before: "As technology expands, ",
+    key: "risk",
+    after: " grows.",
+    body: "Systems need a cloud foundation to keep growing, and security is a must in every layer rather than a bonus.",
+  },
+  {
+    state: 3,
+    before: "When those two meet, ",
+    key: "AI becomes real",
+    after: ".",
+    body: "With cloud and security in place, AI could finally solve business problems at scale, instead of just chasing trends.",
+  },
+];
+---
+
+<section
+  class="foundation-section"
+  id="foundation-story"
+  aria-labelledby="foundation-heading"
+  data-foundation-story
+>
+  <div class="foundation-bg" aria-hidden="true">
+    <span class="foundation-wash foundation-wash--left"></span>
+    <span class="foundation-wash foundation-wash--right"></span>
+    <svg
+      class="foundation-curves"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M-80 760 C 340 670, 820 440, 1520 110"
+        stroke="#216CFD"
+        stroke-width="1.5"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        d="M-120 250 C 320 200, 780 350, 1520 660"
+        stroke="#6F34FD"
+        stroke-width="1.5"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+  </div>
+
+  <div class="foundation-pin" data-foundation-pin>
+    <div class="foundation-stage" data-foundation-stage>
+      <div class="wrap foundation-grid">
+        <div class="foundation-left" data-foundation-left>
+          <div class="foundation-anchor">
+            <span class="foundation-anchor-label">Our point of view</span>
+          </div>
+
+          <div class="foundation-beats">
+            {beats.map((b, idx) => (
+              <article
+                class="beat"
+                data-beat={idx + 1}
+                data-state={idx === 0 ? "active" : "upcoming"}
+                style={`--k: ${idx === 0 ? "0" : "0"};`}
+              >
+                <span class="beat-accent" aria-hidden="true"></span>
+                <div class="beat-inner">
+                  <span class="beat-index" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
+                  <div class="beat-copy">
+                    {idx === 0 ? (
+                      <h2 class="beat-punchline" id="foundation-heading">
+                        {b.before}
+                        <span class="key-phrase">
+                          <span class="key-base">{b.key}</span>
+                          <span class="key-fill" aria-hidden="true">
+                            {b.key}
+                          </span>
+                        </span>
+                        {b.after}
+                      </h2>
+                    ) : (
+                      <p class="beat-punchline">
+                        {b.before}
+                        <span class="key-phrase">
+                          <span class="key-base">{b.key}</span>
+                          <span class="key-fill" aria-hidden="true">
+                            {b.key}
+                          </span>
+                        </span>
+                        {b.after}
+                      </p>
+                    )}
+                    <p class="beat-body">{b.body}</p>
+
+                    <div class="beat-diagram-inline">
+                      <FoundationDiagram
+                        state={b.state}
+                        idPrefix={`fd-inline-${b.state}`}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <span class="beat-bridge" aria-hidden="true">
+                  <span class="beat-bridge-line"></span>
+                  <span class="beat-bridge-dot"></span>
+                </span>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div class="foundation-visual">
+          <div class="diagram-stage" data-diagram-stage>
+            <div class="diagram-box">
+              <FoundationDiagram state={1} idPrefix="fd-desktop" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      .foundation-stage {
+        padding: 64px 0 !important;
+      }
+      .foundation-grid {
+        grid-template-columns: 1fr !important;
+        min-height: 0 !important;
+      }
+      .foundation-beats {
+        gap: 44px !important;
+      }
+      .beat {
+        --k: 1 !important;
+        color: var(--ink) !important;
+      }
+      .beat .beat-body {
+        color: var(--ink) !important;
+      }
+      .beat-bridge {
+        display: none !important;
+      }
+      .beat-diagram-inline {
+        display: block !important;
+      }
+      .foundation-visual {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+</section>
+
+<style>
+  .foundation-section {
+    --pin-length: 260svh;
+    --nav-offset: calc(80px + env(safe-area-inset-top, 0px));
+    --grid-gap: clamp(28px, 4vw, 56px);
+    --fd-band-bg: #f8fafc;
+    --fd-key-grad: var(--grad);
+    --fd-inactive-title: #76819e;
+    --fd-inactive-body: #68728c;
+    --fd-stage-bg: #ffffff;
+    --fd-dot: rgba(11, 16, 32, 0.1);
+    --fd-bridge-active: var(--blue);
+    --fd-wash-blue: rgba(33, 108, 253, 0.055);
+    --fd-wash-violet: rgba(111, 52, 253, 0.065);
+    --fd-curve-opacity: 0.11;
+    position: relative;
+    background: var(--fd-band-bg);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow-x: clip;
+  }
+  :root[data-theme="dark"] .foundation-section {
+    --fd-band-bg: #0d1328;
+    --fd-key-grad: linear-gradient(135deg, #7aa8ff, #c5a6ff);
+    --fd-inactive-title: #6e7a9c;
+    --fd-inactive-body: #8792b2;
+    --fd-stage-bg: var(--card);
+    --fd-dot: rgba(245, 247, 255, 0.12);
+    --fd-bridge-active: var(--link);
+    --fd-wash-blue: rgba(33, 108, 253, 0.12);
+    --fd-wash-violet: rgba(111, 52, 253, 0.14);
+    --fd-curve-opacity: 0.14;
+  }
+
+  .foundation-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .foundation-wash {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(88px);
+  }
+  .foundation-wash--left {
+    top: -6%;
+    left: -8%;
+    width: min(640px, 55vw);
+    height: 62%;
+    background: radial-gradient(
+      circle,
+      var(--fd-wash-blue) 0%,
+      transparent 70%
+    );
+  }
+  .foundation-wash--right {
+    top: 14%;
+    right: -6%;
+    width: min(700px, 58vw);
+    height: 76%;
+    background: radial-gradient(
+      circle,
+      var(--fd-wash-violet) 0%,
+      transparent 72%
+    );
+  }
+  .foundation-curves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: var(--fd-curve-opacity);
+  }
+
+  .foundation-pin {
+    position: relative;
+    z-index: 1;
+  }
+  .foundation-stage {
+    padding: clamp(24px, 4svh, 56px) 0;
+  }
+  .foundation-section.pin-ready .foundation-pin {
+    min-height: var(--pin-length);
+  }
+  .foundation-section.pin-ready .foundation-stage {
+    position: sticky;
+    top: var(--nav-offset);
+    height: calc(100svh - var(--nav-offset));
+    padding: clamp(12px, 2.2svh, 32px) 0;
+    display: flex;
+    align-items: center;
+  }
+  .foundation-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: var(--grid-gap);
+    align-items: stretch;
+  }
+  .foundation-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .foundation-anchor {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: clamp(14px, 2.2svh, 24px);
+  }
+  .foundation-anchor-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .foundation-beats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(14px, 2.2svh, 28px);
+  }
+
+  .beat {
+    --k: 0;
+    position: relative;
+    padding-left: 16px;
+    color: var(--fd-inactive-title);
+  }
+  .beat-accent {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 2.5px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .beat-accent::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, #216cfd 0%, #6f34fd 100%);
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+  .foundation-section.pin-ready .beat[data-state="active"] .beat-accent::after,
+  .foundation-section.mobile-anim-ready .beat.is-revealed .beat-accent::after {
+    opacity: 1;
+  }
+  .beat-inner {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    transform-origin: left center;
+    opacity: 1;
+    transition:
+      color 240ms ease,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease;
+  }
+  .beat-index {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--muted);
+    transition: color 240ms ease;
+  }
+  .beat[data-state="active"] .beat-index {
+    color: var(--link);
+  }
+  .foundation-section.pin-ready .beat {
+    cursor: pointer;
+    border-radius: 12px;
+  }
+  .foundation-section.pin-ready .beat:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 10px;
+  }
+  .foundation-section.pin-ready .beat[data-state="past"] .beat-inner,
+  .foundation-section.pin-ready .beat[data-state="upcoming"] .beat-inner {
+    transform: scale(0.84);
+  }
+  .foundation-section.pin-ready .beat[data-state="past"]:hover,
+  .foundation-section.pin-ready .beat[data-state="upcoming"]:hover {
+    color: var(--ink);
+  }
+  .foundation-section.pin-ready .beat[data-state="active"] .beat-inner {
+    transform: scale(1);
+    opacity: 1;
+  }
+  .beat[data-state="past"] {
+    --k: 1;
+    color: var(--fd-inactive-title);
+  }
+  .beat[data-state="upcoming"] {
+    --k: 0;
+    color: var(--fd-inactive-title);
+  }
+  .beat[data-state="active"] {
+    color: var(--ink);
+  }
+
+  .beat-punchline {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(24px, min(2.8vw, 3.8svh), 42px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: inherit;
+    text-align: left;
+  }
+  .beat-body {
+    margin: clamp(6px, 0.9svh, 10px) 0 0;
+    font-family: var(--font-body);
+    font-size: clamp(14.5px, min(1.1vw, 2svh), 17px);
+    line-height: 1.5;
+    color: var(--fd-inactive-body);
+    max-width: 48ch;
+    text-align: left;
+    transition: color 240ms ease;
+  }
+  .beat[data-state="active"] .beat-body {
+    color: var(--ink);
+  }
+
+  .key-phrase {
+    position: relative;
+    display: inline-block;
+  }
+  .key-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--fd-key-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    clip-path: inset(0 calc((1 - var(--k, 0)) * 100%) 0 0);
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+  .foundation-section.pin-ready .beat[data-state="past"] .key-fill {
+    opacity: 0.45;
+  }
+
+  /* Desktop horizontal layer connectors between left statements and right stage */
+  .beat-bridge {
+    position: absolute;
+    left: calc(100% + 10px);
+    width: calc(var(--grid-gap) - 10px);
+    top: 20px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+  .beat-bridge-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    transition: background-color 240ms ease;
+  }
+  .beat-bridge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--line);
+    flex-shrink: 0;
+    margin-right: -3.5px;
+    transition:
+      background-color 240ms ease,
+      transform 240ms ease;
+  }
+  .beat[data-state="active"] .beat-bridge-line {
+    background: var(--fd-bridge-active);
+  }
+  .beat[data-state="active"] .beat-bridge-dot {
+    background: var(--fd-bridge-active);
+    transform: scale(1.2);
+  }
+
+  .beat-diagram-inline {
+    display: none;
+    width: 100%;
+    aspect-ratio: 400 / 404;
+    max-height: 310px;
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background-color: var(--fd-stage-bg);
+    background-image: radial-gradient(
+      circle,
+      var(--fd-dot) 1px,
+      transparent 1px
+    );
+    background-size: 18px 18px;
+  }
+
+  .foundation-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+  .diagram-stage {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    max-height: calc(100svh - var(--nav-offset) - clamp(24px, 4.4svh, 64px));
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background-color: var(--fd-stage-bg);
+    background-image: radial-gradient(
+      circle,
+      var(--fd-dot) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .diagram-box {
+    width: 100%;
+    height: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Mobile one-shot beat reveal when JS runs below 900px without reduced motion */
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .foundation-section.mobile-anim-ready .beat:not(.is-revealed) {
+      --k: 0 !important;
+      color: var(--muted);
+    }
+    .foundation-section.mobile-anim-ready .beat:not(.is-revealed) .beat-body {
+      color: var(--muted);
+    }
+    .foundation-section.mobile-anim-ready .beat .key-fill {
+      transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .foundation-section.mobile-anim-ready
+      .beat:not(.is-revealed)
+      .beat-diagram-inline {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .foundation-section.mobile-anim-ready .beat .beat-diagram-inline {
+      transition:
+        opacity 520ms ease,
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .foundation-section.mobile-anim-ready
+      .beat.is-revealed
+      .beat-diagram-inline {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Fallback stacked flow: mobile (< 900px), reduced motion, short desktop */
+  @media (max-width: 899px),
+    (prefers-reduced-motion: reduce),
+    (max-height: 620px) {
+    .foundation-pin {
+      min-height: 0 !important;
+    }
+    .foundation-stage {
+      position: static !important;
+      height: auto !important;
+      padding: 56px 0;
+    }
+    .foundation-grid {
+      grid-template-columns: 1fr;
+    }
+    .foundation-anchor {
+      margin-bottom: 24px;
+    }
+    .foundation-beats {
+      gap: 40px;
+    }
+    .beat {
+      --k: 1 !important;
+      color: var(--ink);
+    }
+    .beat .beat-body {
+      color: var(--ink);
+    }
+    .beat .beat-index {
+      color: var(--muted);
+    }
+    .beat-bridge {
+      display: none;
+    }
+    .beat-diagram-inline {
+      display: block;
+    }
+    .foundation-visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .beat-inner {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beat-accent::after,
+    .beat-inner,
+    .beat-index,
+    .beat-body,
+    .key-fill,
+    .beat-bridge-line,
+    .beat-bridge-dot {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { clamp01, observeStickyProgress } from "../lib/scrollPin";
+
+  const BEATS = [0, 0.32, 0.64] as const;
+  const LOCK_PROGRESS = 0.82;
+  const MIN_PIN_HEIGHT = 620;
+
+  const section = document.querySelector<HTMLElement>(
+    "[data-foundation-story]",
+  );
+  if (section) {
+    const pin = section.querySelector<HTMLElement>("[data-foundation-pin]");
+    const stage = section.querySelector<HTMLElement>("[data-foundation-stage]");
+    const beatEls = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-beat]"),
+    );
+    const desktopDiagram = section.querySelector<SVGElement>(
+      ".foundation-visual [data-foundation-diagram]",
+    );
+
+    const desktopQuery = window.matchMedia("(min-width: 900px)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let stageFits = true;
+    const isDesktopPinActive = () =>
+      desktopQuery.matches &&
+      !motionQuery.matches &&
+      window.innerHeight > MIN_PIN_HEIGHT &&
+      stageFits;
+
+    const measureDesktopFit = () => {
+      if (
+        !desktopQuery.matches ||
+        motionQuery.matches ||
+        window.innerHeight <= MIN_PIN_HEIGHT
+      ) {
+        stageFits = false;
+        section.classList.remove("pin-ready");
+        return;
+      }
+      section.classList.add("pin-ready");
+      if (stage) {
+        stageFits = stage.scrollHeight <= stage.clientHeight + 2;
+        if (!stageFits) {
+          section.classList.remove("pin-ready");
+        }
+      }
+    };
+
+    const getBeatFillEnd = (idx: number): number => {
+      const start = BEATS[idx];
+      return idx < BEATS.length - 1
+        ? start + (BEATS[idx + 1] - start) * 0.6
+        : LOCK_PROGRESS;
+    };
+
+    const scrollToBeat = (idx: number) => {
+      if (!isDesktopPinActive() || !pin || !stage) return;
+      const stickyTop = parseFloat(getComputedStyle(stage).top) || 80;
+      const travel = pin.offsetHeight - stage.offsetHeight;
+      if (travel <= 0) return;
+      const pinDocTop = pin.getBoundingClientRect().top + window.scrollY;
+      const targetProgress = Math.min(getBeatFillEnd(idx) + 0.005, 1);
+      const targetY = Math.max(
+        0,
+        Math.round(pinDocTop - stickyTop + targetProgress * travel),
+      );
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    };
+
+    const syncBeatInteractivity = () => {
+      const interactive = isDesktopPinActive();
+      beatEls.forEach((el) => {
+        if (interactive) {
+          el.setAttribute("role", "button");
+          el.setAttribute("tabindex", "0");
+        } else {
+          el.removeAttribute("role");
+          el.removeAttribute("tabindex");
+          el.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    beatEls.forEach((el, idx) => {
+      el.addEventListener("click", () => scrollToBeat(idx));
+      el.addEventListener("keydown", (e) => {
+        if (!isDesktopPinActive()) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          scrollToBeat(idx);
+        }
+      });
+    });
+
+    const resolveActiveIndex = (p: number): number => {
+      let idx = 0;
+      for (let i = 0; i < BEATS.length; i++) {
+        if (p >= BEATS[i]) idx = i;
+      }
+      return idx;
+    };
+
+    const resolveBeatFill = (idx: number, p: number): number => {
+      const start = BEATS[idx];
+      const fillEnd = getBeatFillEnd(idx);
+      if (p <= start) return 0;
+      if (p >= fillEnd) return 1;
+      return clamp01((p - start) / (fillEnd - start));
+    };
+
+    const renderDesktopAt = (p: number) => {
+      if (!isDesktopPinActive()) {
+        beatEls.forEach((el) => {
+          el.dataset.state = "active";
+          el.style.setProperty("--k", "1");
+        });
+        return;
+      }
+
+      const activeIdx = resolveActiveIndex(p);
+      beatEls.forEach((el, idx) => {
+        if (idx < activeIdx) {
+          el.dataset.state = "past";
+          el.style.setProperty("--k", "1");
+          el.removeAttribute("aria-current");
+        } else if (idx > activeIdx) {
+          el.dataset.state = "upcoming";
+          el.style.setProperty("--k", "0");
+          el.removeAttribute("aria-current");
+        } else {
+          el.dataset.state = "active";
+          el.style.setProperty("--k", resolveBeatFill(idx, p).toFixed(4));
+          el.setAttribute("aria-current", "step");
+        }
+      });
+
+      if (desktopDiagram) {
+        desktopDiagram.setAttribute("data-state", String(activeIdx + 1));
+      }
+    };
+
+    let mobileObserver: IntersectionObserver | null = null;
+    const setupMobileReveal = () => {
+      mobileObserver?.disconnect();
+      mobileObserver = null;
+
+      const mobileActive = !desktopQuery.matches && !motionQuery.matches;
+      section.classList.toggle("mobile-anim-ready", mobileActive);
+
+      if (!mobileActive) {
+        beatEls.forEach((el) => el.classList.add("is-revealed"));
+        return;
+      }
+
+      if (!("IntersectionObserver" in window)) {
+        beatEls.forEach((el) => el.classList.add("is-revealed"));
+        return;
+      }
+
+      mobileObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            const beat = (entry.target as HTMLElement).closest<HTMLElement>(
+              "[data-beat]",
+            );
+            if (!beat) return;
+            const pastTopThreshold =
+              entry.boundingClientRect.top <= window.innerHeight * 0.42;
+            if (entry.isIntersecting || pastTopThreshold) {
+              beat.classList.add("is-revealed");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -58% 0px", threshold: 0 },
+      );
+
+      beatEls.forEach((beat) => {
+        if (beat.classList.contains("is-revealed")) return;
+        const punchline = beat.querySelector<HTMLElement>(".beat-punchline");
+        if (punchline) {
+          if (
+            punchline.getBoundingClientRect().top <=
+            window.innerHeight * 0.42
+          ) {
+            beat.classList.add("is-revealed");
+          } else {
+            mobileObserver?.observe(punchline);
+          }
+        }
+      });
+    };
+
+    measureDesktopFit();
+    syncBeatInteractivity();
+    setupMobileReveal();
+
+    const pinHandle =
+      pin && stage
+        ? observeStickyProgress({
+            section,
+            pin,
+            sticky: stage,
+            isEnabled: isDesktopPinActive,
+            onProgress: (p) => renderDesktopAt(p),
+          })
+        : null;
+
+    const handleEnvironmentChange = () => {
+      measureDesktopFit();
+      syncBeatInteractivity();
+      setupMobileReveal();
+      pinHandle?.update();
+    };
+
+    window.addEventListener("resize", handleEnvironmentChange, {
+      passive: true,
+    });
+    desktopQuery.addEventListener("change", handleEnvironmentChange);
+    motionQuery.addEventListener("change", handleEnvironmentChange);
+  }
+</script>
