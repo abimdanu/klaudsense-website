@@ -34,10 +34,10 @@ Home | What We Do | About Us | Contact | [theme icon] | [Let’s talk]
    3:4 portrait frames (captioned with Tienniwaty, Roy Adrianto, and Andreas Barli +
    roles) paired with "The people behind Klaudsense" headline and summary over the
    `people-background.jpg` section backdrop.
-7. **Contact** (`#contact`): direct contact + Jakarta and Surabaya office cards on the
-   left; **Let’s talk** callback request form + WhatsApp button on the right.
-8. **Footer**: 3-column footer (Brand blurb, Jakarta & Surabaya offices, Navigation) +
-   copyright bar.
+7. **Contact** (`#contact`): stacked email + LinkedIn card and Jakarta/Surabaya office
+   cards (with `Maps →` links) on the left; **Let’s talk** email request form on the right.
+8. **Footer**: 3-column footer (Brand blurb + email/LinkedIn, Jakarta office + `Maps →`,
+   Surabaya office + `Maps →`) + copyright bar.
 
 ## What We Do page (`/what-we-do`, `#what-we-do`)
 Centered "What we do" header ("Building the foundations for modern, intelligent, and secure businesses" + intro paragraph), followed by a sticky vertical stack of three interactive gradient offering cards (`#ai-applications`, `#cloud`, `#cyber-security` via `ProductCard.astro` with wrapped capability chips, a reserved-height detail panel, animated inline SVG scenes, and `[Let’s talk]`, falling back to a static list on short screens, no JS, or `prefers-reduced-motion`), the 4-step `#how-we-do-it` vertical timeline (`HowWeDoIt.astro`), and the closing "Every organization’s priorities are different" `[Let’s talk]` banner.
@@ -48,22 +48,21 @@ Centered "What we do" header ("Building the foundations for modern, intelligent,
 3. **Our northstar** (`#northstar`, `AboutNorthstar.astro`): two-column desktop split pairing the "Our northstar" display heading with a 2x2 grid of principle cards (`Client outcomes first`, `Independent advice`, `Practical transformation`, `Long-term partnerships`).
 4. **Leadership** (`#leadership`, `AboutLeadership.astro`): interactive 3-card portrait row (`Tienniwaty`, `Roy Adrianto`, `Andreas Barli`) over `people-background.jpg` with theme-aware scrim; expanding a leader reveals their tucked bio card alongside dimmed inactive cards on desktop or inline below the selected card on mobile (`< 900px`).
 
-## Callback contact flow
-Visitor enters name, preferred channel (`whatsapp` default or `email`), contact detail
-(phone or email), optional company, optional interest area (`AI Applications for Business`,
-`Cloud Services`, `Cyber Security`, `Not sure yet`), optional message, optional preferred
-day (`any` or next 7 weekdays in `Asia/Jakarta`), and optional preferred time window WIB
-(`any`, `morning` 09:00 to 12:00, `afternoon` 13:00 to 17:00), checks consent, and submits
-`[Let’s talk]` or taps `[Chat on WhatsApp]`.
+## Contact request flow
+Visitor enters required name, company, work email, and one or more interest areas
+(`AI Applications for Business`, `Cloud Services`, `Cyber Security`, or `Not sure yet`),
+plus an optional challenge message ("What challenge are you looking to solve?"), checks
+consent, and submits `[Let’s talk]`.
 
 Payload (`POST` via `src/lib/contact.ts` with `Content-Type: text/plain;charset=utf-8` to
 `PUBLIC_CONTACT_ENDPOINT`):
-`{ name, channel, contact, company, interest, message, preferredDay, preferredTime, consent: true, timezone: "Asia/Jakarta", sourcePath, submittedAt, honeypot }`.
+`{ name, email, company, interests, message, consent: true, timezone: "Asia/Jakarta", sourcePath, submittedAt, honeypot }`.
 
-Fallbacks when `PUBLIC_CONTACT_ENDPOINT` is unset: dev builds simulate success with a
-local note; production builds hide the form and show the WhatsApp button (if
-`PUBLIC_WHATSAPP_NUMBER` is set) or direct email (`info@klaudsense.co.id`). The legacy
-picker (`BookingPicker.astro`, `src/lib/booking.ts`) stays unused behind `FEATURES.booking = false`.
+The Google Apps Script web app (`scripts/apps-script/Code.gs`) sends a notification email to
+`info@klaudsense.co.id` on each valid submission. Fallbacks when `PUBLIC_CONTACT_ENDPOINT` is
+unset: dev builds simulate success with a local note; production builds hide the form and
+show the direct email (`info@klaudsense.co.id`). The legacy picker (`BookingPicker.astro`,
+`src/lib/booking.ts`) stays unused behind `FEATURES.booking = false`.
 
 ## Not building
 - Standalone `/team` page (leadership lives in `#about` on Home)

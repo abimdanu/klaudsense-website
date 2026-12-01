@@ -4,9 +4,12 @@ import Logo from "./Logo.astro";
 interface Props {
   home?: boolean;
 }
-const { home = true } = Astro.props;
-const about = home ? "#about" : "/#about";
-const contact = home ? "#contact" : "/#contact";
+const { home: _home = true } = Astro.props;
+
+const jakartaMapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Kompleks%20Duta%20Merlin%20Block%20C%20no.%205%2C%20Jl.%20Gajah%20Mada%203-5%2C%20Jakarta%2010130";
+const surabayaMapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Pakuwon%20Center%20%2316-03%2C%20Jl.%20Embong%20Malang%20No.%201-5%2C%20Surabaya%2060261";
 ---
 <footer class="site-footer">
   <div class="wrap">
@@ -17,36 +20,58 @@ const contact = home ? "#contact" : "/#contact";
         <p class="footer-desc">
           Vendor-neutral technology advisory and solutions partner for cloud transformation, cybersecurity, and enterprise AI in Indonesia.
         </p>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-heading">Offices</h3>
-        <div class="office-list">
-          <div>
-            <strong class="office-city">Jakarta</strong>
-            <p>Kompleks Duta Merlin Block C No. 5, Jl. Gajah Mada 3-5, Jakarta 10130</p>
-          </div>
-          <div>
-            <strong class="office-city">Surabaya</strong>
-            <p>Pakuwon Center #16-03, Jl. Embong Malang No. 1-5, Surabaya 60261</p>
-          </div>
-          <div class="footer-direct">
-            <a href="mailto:info@klaudsense.co.id">info@klaudsense.co.id</a>
-            <span aria-hidden="true">·</span>
-            <a href="https://linkedin.com/company/klaudsense" rel="noopener noreferrer">LinkedIn</a>
-          </div>
+        <div class="footer-direct">
+          <a href="mailto:info@klaudsense.co.id">info@klaudsense.co.id</a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://linkedin.com/company/klaudsense"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
 
       <div class="footer-col">
-        <h3 class="footer-heading">Navigation</h3>
-        <ul class="footer-nav">
-          <li><a href="/">Home</a></li>
-          <li><a href="/what-we-do">What We Do</a></li>
-          <li><a href={about}>About Us</a></li>
-          <li><a href={contact}>Contact</a></li>
-          <li><a href={contact} class="footer-cta-link">Let’s talk</a></li>
-        </ul>
+        <h3 class="footer-heading">Jakarta office</h3>
+        <div class="office-block">
+          <p class="office-address">
+            <span class="addr-line">Kompleks Duta Merlin</span>
+            <span class="addr-line">Block C No. 5</span>
+            <span class="addr-line">Jl. Gajah Mada 3-5</span>
+            <span class="addr-line">Jakarta 10130</span>
+          </p>
+          <a
+            class="office-map-link"
+            href={jakartaMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Jakarta office in Google Maps"
+          >
+            Maps →
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Surabaya office</h3>
+        <div class="office-block">
+          <p class="office-address">
+            <span class="addr-line">Pakuwon Center #16-03</span>
+            <span class="addr-line">Jl. Embong Malang No. 1-5</span>
+            <span class="addr-line">Surabaya 60261</span>
+          </p>
+          <a
+            class="office-map-link"
+            href={surabayaMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Surabaya office in Google Maps"
+          >
+            Maps →
+          </a>
+        </div>
       </div>
     </div>
 
@@ -67,7 +92,7 @@ const contact = home ? "#contact" : "/#contact";
   }
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1.2fr 0.8fr;
+    grid-template-columns: 1.4fr 1fr 1fr;
     gap: 48px;
     padding-bottom: 48px;
     border-bottom: 1px solid var(--line);
@@ -92,29 +117,40 @@ const contact = home ? "#contact" : "/#contact";
     font: 600 15px/1.3 var(--font-body);
     letter-spacing: 0;
     color: var(--ink);
-    margin: 0 0 16px;
+    margin: 0 0 14px;
   }
-  .office-list {
+  .office-block {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    align-items: flex-start;
+    gap: 4px;
   }
-  .office-city {
-    display: block;
-    color: var(--ink);
-    font: 600 14px/1.4 var(--font-body);
-    margin-bottom: 2px;
-  }
-  .office-list p {
+  .office-address {
     margin: 0;
-    line-height: 1.55;
+    line-height: 1.6;
+  }
+  .addr-line {
+    display: block;
+  }
+  .office-map-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--link);
+    font-weight: 500;
+    text-decoration: none;
+    margin: -4px 0 -8px;
+  }
+  .office-map-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .footer-direct {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
-    padding-top: 4px;
+    padding-top: 2px;
   }
   .footer-direct a {
     color: var(--link);
@@ -126,29 +162,7 @@ const contact = home ? "#contact" : "/#contact";
   }
   .footer-direct a:hover {
     text-decoration: underline;
-  }
-  .footer-nav {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .footer-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    color: var(--muted);
-    transition: color 0.15s ease;
-  }
-  .footer-nav a:hover {
-    color: var(--ink);
-  }
-  .footer-nav .footer-cta-link {
-    color: var(--link);
-    font-weight: 600;
+    text-underline-offset: 3px;
   }
   .footer-bottom {
     padding-top: 24px;

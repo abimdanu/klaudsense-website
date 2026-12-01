@@ -1,19 +1,22 @@
-// Callback request client for "Let's talk".
+// Contact request client for "Let's talk".
 // Posts JSON as text/plain to a Google Apps Script web app (PUBLIC_CONTACT_ENDPOINT)
 // so browsers skip CORS preflight requests. Never hardcode URLs, keys, or IDs.
 
-export type ContactChannel = "whatsapp" | "email";
-export type PreferredTime = "morning" | "afternoon" | "any";
+export const ALLOWED_INTERESTS = [
+  "AI Applications for Business",
+  "Cloud Services",
+  "Cyber Security",
+  "Not sure yet",
+] as const;
 
-export interface CallbackPayload {
+export type InterestOption = (typeof ALLOWED_INTERESTS)[number];
+
+export interface ContactPayload {
   name: string;
-  channel: ContactChannel;
-  contact: string;
+  email: string;
   company: string;
-  interest: string;
+  interests: string[];
   message: string;
-  preferredDay: string; // "any" or "YYYY-MM-DD" in Asia/Jakarta
-  preferredTime: PreferredTime;
   consent: true;
   timezone: "Asia/Jakarta";
   sourcePath: string;
@@ -21,13 +24,11 @@ export interface CallbackPayload {
   honeypot: string;
 }
 
-export type CallbackResult =
+export type ContactResult =
   | {
       ok: true;
       duplicate?: boolean;
       simulated?: boolean;
-      days?: number;
-      window?: string;
     }
   | {
       ok: false;
@@ -40,8 +41,8 @@ const ENDPOINT = import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim() ?? "";
 export const isContactEndpointConfigured = (): boolean => ENDPOINT.length > 0;
 
 export async function submitCallbackRequest(
-  payload: CallbackPayload,
-): Promise<CallbackResult> {
+  payload: ContactPayload,
+): Promise<ContactResult> {
   if (!ENDPOINT) {
     if (import.meta.env.DEV) {
       await new Promise((resolve) => setTimeout(resolve, 420));
@@ -50,7 +51,7 @@ export async function submitCallbackRequest(
     return {
       ok: false,
       error:
-        "Callback requests are unavailable right now. Please reach us on WhatsApp or email info@klaudsense.co.id.",
+        "Contact requests are unavailable right now. Please email us directly at info@klaudsense.co.id.",
     };
   }
 
@@ -67,7 +68,7 @@ export async function submitCallbackRequest(
       return {
         ok: false,
         error:
-          "We could not reach the callback service right now. Please try again or chat on WhatsApp.",
+          "We could not send your request right now. Please try again or email info@klaudsense.co.id.",
         networkError: true,
       };
     }
@@ -79,7 +80,7 @@ export async function submitCallbackRequest(
       return {
         ok: false,
         error:
-          "We received an unexpected response. Please try again or chat on WhatsApp.",
+          "We received an unexpected response. Please try again or email info@klaudsense.co.id.",
         networkError: true,
       };
     }
@@ -90,16 +91,10 @@ export async function submitCallbackRequest(
       "ok" in data &&
       (data as { ok: unknown }).ok === true
     ) {
-      const okData = data as {
-        duplicate?: boolean;
-        days?: number;
-        window?: string;
-      };
+      const okData = data as { duplicate?: boolean };
       return {
         ok: true,
         duplicate: Boolean(okData.duplicate),
-        days: okData.days,
-        window: okData.window,
       };
     }
 
@@ -117,7 +112,7 @@ export async function submitCallbackRequest(
     return {
       ok: false,
       error:
-        "We could not connect right now. Please try again or reach us directly on WhatsApp.",
+        "We could not connect right now. Please try again or email info@klaudsense.co.id.",
       networkError: true,
     };
   }

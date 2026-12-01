@@ -2,7 +2,7 @@
 
 ## Company
 PT. Klaudsense Era Solusi ("Klaudsense"). Headquartered in Indonesia.
-- Jakarta: Kompleks Duta Merlin Block C No. 5, Jl. Gajah Mada 3-5, Jakarta 10130
+- Jakarta: Kompleks Duta Merlin, Block C no. 5, Jl. Gajah Mada 3-5, Jakarta 10130
 - Surabaya: Pakuwon Center #16-03, Jl. Embong Malang No. 1-5, Surabaya 60261
 - info@klaudsense.co.id, linkedin.com/company/klaudsense
 
@@ -51,7 +51,7 @@ trying to solve and build the right solution around it."
 - Andreas Barli, Co-Founder (25+ years leading enterprise IT businesses)
 
 ## Conversion goal
-Primary CTA everywhere: **Let’s talk** (callback request form + WhatsApp option -> Google Calendar).
+Primary CTA everywhere: **Let’s talk** (contact request form -> email notification to `info@klaudsense.co.id`).
 
 ## Voice
 Professional, confident, plain-spoken. Outcomes over jargon. Sentence case, no eyebrow
@@ -60,5 +60,5 @@ badges or uppercase category labels, no em dashes.
 ## Open content items
 - Partner and client logos for the "Trusted by and partnered with" conveyor (`[Partner logo]` placeholders shown today)
 - Leadership portrait photos (3:4) for the 3-card photo stack (`[Photo]` placeholders shown until enabled in `Leadership.astro`)
-- Live Google Apps Script endpoint (`PUBLIC_CONTACT_ENDPOINT`) for calendar callback events
+- Live Google Apps Script endpoint (`PUBLIC_CONTACT_ENDPOINT`) for email notifications
 - Careers and Insights pages (not built)

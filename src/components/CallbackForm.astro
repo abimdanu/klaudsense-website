@@ -1,29 +1,28 @@
 ---
-// Callback request form and WhatsApp fallback backed by src/lib/contact.ts.
+// Contact form and direct email fallback backed by src/lib/contact.ts.
 const endpointConfigured = Boolean(
   import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim(),
 );
 const isDev = import.meta.env.DEV;
 const canShowForm = endpointConfigured || isDev;
 
-const waDigits = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? "").replace(
-  /\D/g,
-  "",
-);
-const waHref = waDigits
-  ? `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi Klaudsense, I’d like to talk about my business needs.")}`
-  : "";
-
 const privacyUrl = import.meta.env.PUBLIC_PRIVACY_URL?.trim() ?? "";
 const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
+
+const interestOptions = [
+  "AI Applications for Business",
+  "Cloud Services",
+  "Cyber Security",
+  "Not sure yet",
+] as const;
 ---
 
 <div class="callback-panel" id="cb-panel">
   <div class="callback-head">
-    <h3>When would you like to hear from us?</h3>
+    <h3>Start a conversation</h3>
     <p>
-      Leave your details and a good time to reach you. We’ll get back to you on
-      WhatsApp or email, whichever you prefer.
+      Share your details and what you’re working on. We’ll get back to you by
+      email.
     </p>
   </div>
 
@@ -35,7 +34,6 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
           class="cb-form"
           novalidate
           data-response-promise={responsePromise}
-          data-wa-href={waHref}
         >
           <div class="hp-field" aria-hidden="true">
             <label for="cb-website">Website</label>
@@ -48,7 +46,7 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
             />
           </div>
 
-          <div class="field full-span">
+          <div class="field">
             <label for="cb-name">Name</label>
             <input
               id="cb-name"
@@ -63,155 +61,72 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
             <p class="field-err" id="cb-name-err" hidden />
           </div>
 
-          <fieldset class="field-group full-span">
-            <legend>Preferred channel</legend>
-            <div class="chip-grid" id="cb-channel-group">
-              <label class="chip">
-                <input
-                  class="chip-input"
-                  type="radio"
-                  name="channel"
-                  value="whatsapp"
-                  checked
-                />
-                <span class="chip-label">WhatsApp</span>
-              </label>
-              <label class="chip">
-                <input
-                  class="chip-input"
-                  type="radio"
-                  name="channel"
-                  value="email"
-                />
-                <span class="chip-label">Email</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="field full-span">
-            <label for="cb-contact" id="cb-contact-label">
-              WhatsApp number
-            </label>
-            <input
-              id="cb-contact"
-              name="contact"
-              type="tel"
-              inputmode="tel"
-              required
-              autocomplete="tel"
-              maxlength="120"
-              placeholder="+62 812 3456 7890"
-              aria-describedby="cb-contact-err"
-            />
-            <p class="field-err" id="cb-contact-err" hidden />
-          </div>
-
           <div class="field">
-            <label for="cb-company">
-              Company <span class="opt">(optional)</span>
-            </label>
+            <label for="cb-company">Company</label>
             <input
               id="cb-company"
               name="company"
               type="text"
+              required
               autocomplete="organization"
               maxlength="120"
               placeholder="Company name"
+              aria-describedby="cb-company-err"
             />
-          </div>
-
-          <div class="field">
-            <label for="cb-interest">
-              I’m interested in <span class="opt">(optional)</span>
-            </label>
-            <select id="cb-interest" name="interest">
-              <option value="">Choose an area</option>
-              <option value="AI Applications for Business">
-                AI Applications for Business
-              </option>
-              <option value="Cloud Services">Cloud Services</option>
-              <option value="Cyber Security">Cyber Security</option>
-              <option value="Not sure yet">Not sure yet</option>
-            </select>
+            <p class="field-err" id="cb-company-err" hidden />
           </div>
 
           <div class="field full-span">
+            <label for="cb-email">Work email</label>
+            <input
+              id="cb-email"
+              name="email"
+              type="email"
+              inputmode="email"
+              required
+              autocomplete="email"
+              maxlength="120"
+              placeholder="you@company.com"
+              aria-describedby="cb-email-err"
+            />
+            <p class="field-err" id="cb-email-err" hidden />
+          </div>
+
+          <fieldset
+            class="interest-fieldset full-span"
+            id="cb-interest-group"
+            aria-describedby="cb-interest-err"
+          >
+            <legend>I’m interested in</legend>
+            <div class="interest-grid">
+              {interestOptions.map((item) => (
+                <label class="interest-option">
+                  <input
+                    class="interest-check"
+                    type="checkbox"
+                    name="interests"
+                    value={item}
+                  />
+                  <span>{item}</span>
+                </label>
+              ))}
+            </div>
+            <p class="field-err" id="cb-interest-err" hidden />
+          </fieldset>
+
+          <div class="field full-span">
             <label for="cb-message">
-              Message <span class="opt">(optional)</span>
+              What challenge are you looking to solve?{" "}
+              <span class="opt">(optional)</span>
             </label>
             <textarea
               id="cb-message"
               name="message"
               rows="3"
               maxlength="1000"
-              placeholder="Share your goals, questions, or current setup..."
+              placeholder="Tell us about your current setup, bottlenecks, or goals..."
             />
           </div>
-
-          <fieldset class="field-group full-span">
-            <legend>
-              Preferred day <span class="opt">(optional)</span>
-            </legend>
-            <div class="choice-split">
-              <div class="day-grid" id="cb-days"></div>
-              <span class="choice-or" aria-hidden="true">or</span>
-              <label class="chip chip-any">
-                <input
-                  class="chip-input"
-                  type="radio"
-                  name="preferredDay"
-                  value="any"
-                  checked
-                />
-                <span class="chip-label">Any day</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field-group full-span">
-            <legend>
-              Preferred time, WIB <span class="opt">(optional)</span>
-            </legend>
-            <div class="choice-split">
-              <div class="time-grid" id="cb-times">
-                <label class="chip">
-                  <input
-                    class="chip-input"
-                    type="radio"
-                    name="preferredTime"
-                    value="morning"
-                  />
-                  <span class="chip-label chip-stack">
-                    <span class="chip-main">Morning</span>
-                    <span class="chip-sub">09:00 to 12:00</span>
-                  </span>
-                </label>
-                <label class="chip">
-                  <input
-                    class="chip-input"
-                    type="radio"
-                    name="preferredTime"
-                    value="afternoon"
-                  />
-                  <span class="chip-label chip-stack">
-                    <span class="chip-main">Afternoon</span>
-                    <span class="chip-sub">13:00 to 17:00</span>
-                  </span>
-                </label>
-              </div>
-              <span class="choice-or" aria-hidden="true">or</span>
-              <label class="chip chip-any">
-                <input
-                  class="chip-input"
-                  type="radio"
-                  name="preferredTime"
-                  value="any"
-                  checked
-                />
-                <span class="chip-label">Any time</span>
-              </label>
-            </div>
-          </fieldset>
 
           <div class="consent-wrap full-span">
             <label class="consent-label" for="cb-consent">
@@ -246,32 +161,11 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
             hidden
           >
             <p id="cb-status-msg" />
-            {waHref && (
-              <a
-                class="btn s status-wa"
-                id="cb-status-wa"
-                href={waHref}
-                target="_blank"
-                rel="noopener"
-                hidden
-              >
-                Chat on WhatsApp
-              </a>
-            )}
           </div>
 
           <button class="btn p full-span submit-btn" id="cb-submit" type="submit">
             Let’s talk
           </button>
-
-          {waHref && (
-            <div class="wa-row full-span">
-              <span class="wa-label">Prefer to message directly?</span>
-              <a class="btn s" href={waHref} target="_blank" rel="noopener">
-                Chat on WhatsApp
-              </a>
-            </div>
-          )}
         </form>
 
         <div
@@ -287,11 +181,6 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
             simulated locally.
           </p>
           <div class="done-actions">
-            {waHref && (
-              <a class="btn s" href={waHref} target="_blank" rel="noopener">
-                Chat on WhatsApp
-              </a>
-            )}
             <button type="button" class="btn s" id="cb-reset">
               Send another request
             </button>
@@ -300,22 +189,13 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
       </>
     ) : (
       <div class="no-endpoint-fallback">
-        {waHref ? (
-          <>
-            <p>Message our team directly on WhatsApp to start a conversation.</p>
-            <a class="btn p" href={waHref} target="_blank" rel="noopener">
-              Chat on WhatsApp
-            </a>
-          </>
-        ) : (
-          <p>
-            Reach our team directly at{" "}
-            <a class="fallback-email" href="mailto:info@klaudsense.co.id">
-              info@klaudsense.co.id
-            </a>
-            .
-          </p>
-        )}
+        <p>
+          Reach our team directly at{" "}
+          <a class="fallback-email" href="mailto:info@klaudsense.co.id">
+            info@klaudsense.co.id
+          </a>
+          .
+        </p>
       </div>
     )
   }
@@ -374,7 +254,6 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
     font-weight: 400;
   }
   .field input,
-  .field select,
   .field textarea {
     min-height: 46px;
     padding: 10px 14px;
@@ -392,7 +271,6 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
     opacity: 0.78;
   }
   .field input:focus,
-  .field select:focus,
   .field textarea:focus {
     outline: 2px solid var(--link);
     outline-offset: 1px;
@@ -408,151 +286,61 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
     min-height: 84px;
     resize: vertical;
   }
-  .field-group {
+  .interest-fieldset {
     border: 0;
     margin: 0;
     padding: 0;
     min-width: 0;
-  }
-  .field-group legend {
-    padding: 0;
-    margin-bottom: 10px;
-    font: 600 14px/1.3 var(--font-body);
-    color: var(--ink);
-  }
-  .choice-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto clamp(96px, 19%, 124px);
-    column-gap: 16px;
-    row-gap: 10px;
-    align-items: stretch;
-  }
-  .choice-or {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    justify-self: center;
-    align-self: stretch;
-    gap: 8px;
-    font: 500 12.5px/1 var(--font-body);
-    color: var(--muted);
+    gap: 6px;
   }
-  .choice-or::before,
-  .choice-or::after {
-    content: "";
-    width: 1px;
-    flex: 1;
-    min-height: 8px;
-    background: linear-gradient(to bottom, transparent, var(--line), transparent);
+  .interest-fieldset legend {
+    padding: 0;
+    margin: 0 0 6px;
+    font: 500 13.5px/1.3 var(--font-body);
+    color: var(--ink);
   }
-  .chip-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .day-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    align-items: stretch;
-  }
-  .time-grid {
+  .interest-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    align-items: stretch;
   }
-  .callback-panel :global(.chip) {
-    position: relative;
-    display: inline-flex;
-    cursor: pointer;
-  }
-  .callback-panel :global(.day-grid .chip),
-  .callback-panel :global(.time-grid .chip) {
+  .interest-option {
     display: flex;
-    width: 100%;
-    height: 100%;
-  }
-  .callback-panel :global(.chip-input) {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-    margin: 0;
-    pointer-events: none;
-  }
-  .callback-panel :global(.chip-label) {
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
     min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 999px;
+    padding: 10px 12px;
+    border-radius: 12px;
     background: var(--card);
-    color: var(--ink);
     border: 1px solid var(--line);
-    font: 500 14px/1.25 var(--font-body);
+    font: 500 13.5px/1.3 var(--font-body);
+    color: var(--ink);
+    cursor: pointer;
     transition:
-      background-color 0.15s ease,
       border-color 0.15s ease,
-      color 0.15s ease;
+      background-color 0.15s ease;
   }
-  .callback-panel :global(.chip-stack) {
-    width: 100%;
-    height: 100%;
-    flex-direction: column;
-    gap: 2px;
-    padding: 10px 8px;
-    border-radius: 14px;
-    text-align: center;
-  }
-  .callback-panel :global(.day-grid .chip-stack) {
-    padding: 10px 4px;
-  }
-  .callback-panel :global(.chip-main) {
-    font: 600 14px/1.25 var(--font-body);
-  }
-  .callback-panel :global(.day-grid .chip-main),
-  .callback-panel :global(.day-grid .chip-sub) {
-    white-space: nowrap;
-  }
-  .callback-panel :global(.day-grid .chip-sub) {
-    font: 400 14px/1.25 var(--font-body);
-  }
-  .callback-panel :global(.time-grid .chip-sub) {
-    font: 400 12.5px/1.25 var(--font-body);
-    color: var(--muted);
-  }
-  .callback-panel :global(.chip-any) {
-    display: flex;
-    width: 100%;
-    height: 100%;
-  }
-  .callback-panel :global(.chip-any .chip-label) {
-    width: 100%;
-    height: 100%;
-    min-height: 96px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    text-align: center;
-    font: 600 14px/1.25 var(--font-body);
-  }
-  .callback-panel :global(.chip:hover .chip-label) {
+  .interest-option:hover {
     border-color: var(--link);
     background: var(--surface-container);
   }
-  .callback-panel :global(.chip-input:focus-visible + .chip-label) {
-    outline: 3px solid var(--link);
+  .interest-option:has(.interest-check:checked) {
+    border-color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 8%, var(--card));
+  }
+  .interest-check {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+  .interest-check:focus-visible {
+    outline: 2px solid var(--link);
     outline-offset: 2px;
-  }
-  .callback-panel :global(.chip-input:checked + .chip-label) {
-    background: var(--grad);
-    color: #ffffff;
-    border-color: transparent;
-  }
-  .callback-panel :global(.chip-input:checked + .chip-label .chip-sub) {
-    color: rgba(255, 255, 255, 0.9);
   }
   .consent-wrap {
     display: flex;
@@ -609,24 +397,8 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
     background: #4a1018;
     color: #ffdad6;
   }
-  .status-wa[hidden] {
-    display: none;
-  }
   .submit-btn {
     margin-top: 2px;
-  }
-  .wa-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-  }
-  .wa-label {
-    font: 400 13.5px/1.4 var(--font-body);
-    color: var(--muted);
   }
   .done-state {
     display: flex;
@@ -673,41 +445,17 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
     font-weight: 500;
   }
   @media (max-width: 600px) {
-    .cb-form {
+    .cb-form,
+    .interest-grid {
       grid-template-columns: 1fr;
-    }
-    .wa-row {
-      flex-direction: column;
-      align-items: stretch;
-    }
-  }
-  @media (max-width: 559px) {
-    .choice-split {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .choice-or {
-      flex-direction: row;
-      width: 100%;
-      padding: 2px 0;
-    }
-    .choice-or::before,
-    .choice-or::after {
-      width: auto;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--line), transparent);
-    }
-    .callback-panel :global(.chip-any .chip-label) {
-      min-height: 56px;
     }
   }
 </style>
 
 <script>
   import {
+    ALLOWED_INTERESTS,
     submitCallbackRequest,
-    type ContactChannel,
-    type PreferredTime,
   } from "../lib/contact";
 
   const form = document.getElementById("cb-form") as HTMLFormElement | null;
@@ -719,21 +467,24 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
 
     const nameInput = document.getElementById("cb-name") as HTMLInputElement;
     const nameErr = document.getElementById("cb-name-err") as HTMLElement;
-    const contactInput = document.getElementById(
-      "cb-contact",
+    const companyInput = document.getElementById(
+      "cb-company",
     ) as HTMLInputElement;
-    const contactLabel = document.getElementById(
-      "cb-contact-label",
+    const companyErr = document.getElementById("cb-company-err") as HTMLElement;
+    const emailInput = document.getElementById("cb-email") as HTMLInputElement;
+    const emailErr = document.getElementById("cb-email-err") as HTMLElement;
+    const interestInputs = Array.from(
+      form.querySelectorAll<HTMLInputElement>('input[name="interests"]'),
+    );
+    const interestErr = document.getElementById(
+      "cb-interest-err",
     ) as HTMLElement;
-    const contactErr = document.getElementById("cb-contact-err") as HTMLElement;
     const consentInput = document.getElementById(
       "cb-consent",
     ) as HTMLInputElement;
     const consentErr = document.getElementById("cb-consent-err") as HTMLElement;
-    const daysEl = document.getElementById("cb-days") as HTMLElement;
     const statusEl = document.getElementById("cb-status") as HTMLElement;
     const statusMsg = document.getElementById("cb-status-msg") as HTMLElement;
-    const statusWa = document.getElementById("cb-status-wa") as HTMLElement | null;
     const submitBtn = document.getElementById(
       "cb-submit",
     ) as HTMLButtonElement;
@@ -746,70 +497,7 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
     const resetBtn = document.getElementById("cb-reset") as HTMLButtonElement;
     const hpInput = document.getElementById("cb-website") as HTMLInputElement;
 
-    const TZ = "Asia/Jakarta";
-    const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const MONTHS = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
-    ];
-    const pad = (n: number) => String(n).padStart(2, "0");
-
-    const dayLabelMap = new Map<string, string>();
-    const populateWeekdays = () => {
-      const todayIso = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
-      const base = new Date(`${todayIso}T00:00:00Z`);
-      const msPerDay = 86_400_000;
-      let count = 0;
-
-      for (let i = 1; count < 7 && i <= 14; i++) {
-        const d = new Date(base.getTime() + i * msPerDay);
-        const dow = d.getUTCDay();
-        if (dow === 0 || dow === 6) continue;
-        const iso = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
-        const label = `${WEEKDAYS[dow]}, ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-        dayLabelMap.set(iso, label);
-
-        const wrap = document.createElement("label");
-        wrap.className = "chip";
-        const input = document.createElement("input");
-        input.className = "chip-input";
-        input.type = "radio";
-        input.name = "preferredDay";
-        input.value = iso;
-        const span = document.createElement("span");
-        span.className = "chip-label chip-stack";
-        const weekdaySpan = document.createElement("span");
-        weekdaySpan.className = "chip-main";
-        weekdaySpan.textContent = WEEKDAYS[dow];
-        const dateSpan = document.createElement("span");
-        dateSpan.className = "chip-sub";
-        dateSpan.textContent = `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-        span.appendChild(weekdaySpan);
-        span.appendChild(dateSpan);
-        wrap.appendChild(input);
-        wrap.appendChild(span);
-        daysEl.appendChild(wrap);
-        count++;
-      }
-    };
-    populateWeekdays();
-
-    const getChannel = (): ContactChannel => {
-      const checked = form.querySelector<HTMLInputElement>(
-        'input[name="channel"]:checked',
-      );
-      return checked?.value === "email" ? "email" : "whatsapp";
-    };
+    const NOT_SURE = "Not sure yet";
 
     const setFieldError = (
       input: HTMLInputElement,
@@ -827,35 +515,36 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
       }
     };
 
-    const updateChannelField = () => {
-      const ch = getChannel();
-      if (ch === "whatsapp") {
-        contactLabel.textContent = "WhatsApp number";
-        contactInput.type = "tel";
-        contactInput.inputMode = "tel";
-        contactInput.autocomplete = "tel";
-        contactInput.placeholder = "+62 812 3456 7890";
-      } else {
-        contactLabel.textContent = "Work email";
-        contactInput.type = "email";
-        contactInput.inputMode = "email";
-        contactInput.autocomplete = "email";
-        contactInput.placeholder = "you@company.com";
-      }
-      setFieldError(contactInput, contactErr, "");
+    const clearInterestError = () => {
+      interestErr.textContent = "";
+      interestErr.hidden = true;
     };
 
-    form.querySelectorAll<HTMLInputElement>('input[name="channel"]').forEach(
-      (radio) => {
-        radio.addEventListener("change", updateChannelField);
-      },
-    );
+    interestInputs.forEach((box) => {
+      box.addEventListener("change", () => {
+        if (box.checked) {
+          if (box.value === NOT_SURE) {
+            interestInputs.forEach((other) => {
+              if (other !== box) other.checked = false;
+            });
+          } else {
+            interestInputs.forEach((other) => {
+              if (other.value === NOT_SURE) other.checked = false;
+            });
+          }
+        }
+        clearInterestError();
+      });
+    });
 
     nameInput.addEventListener("input", () =>
       setFieldError(nameInput, nameErr, ""),
     );
-    contactInput.addEventListener("input", () =>
-      setFieldError(contactInput, contactErr, ""),
+    companyInput.addEventListener("input", () =>
+      setFieldError(companyInput, companyErr, ""),
+    );
+    emailInput.addEventListener("input", () =>
+      setFieldError(emailInput, emailErr, ""),
     );
     consentInput.addEventListener("change", () =>
       setFieldError(consentInput, consentErr, ""),
@@ -864,20 +553,27 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
     const hideStatus = () => {
       statusEl.hidden = true;
       statusMsg.textContent = "";
-      if (statusWa) statusWa.hidden = true;
     };
 
-    const showStatus = (msg: string, showWaFallback = false) => {
+    const showStatus = (msg: string) => {
       statusMsg.textContent = msg;
       statusEl.hidden = false;
-      if (statusWa) statusWa.hidden = !showWaFallback;
+    };
+
+    const getSelectedInterests = (): string[] => {
+      const fdValues = Array.from(new FormData(form).getAll("interests"))
+        .map((v) => String(v).trim())
+        .filter(Boolean);
+      if (fdValues.length > 0) return fdValues;
+      return interestInputs.filter((box) => box.checked).map((box) => box.value);
     };
 
     const validateForm = (): boolean => {
       let firstInvalid: HTMLElement | null = null;
       const nameVal = nameInput.value.trim();
-      const contactVal = contactInput.value.trim();
-      const ch = getChannel();
+      const companyVal = companyInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const selectedInterests = getSelectedInterests();
 
       if (!nameVal) {
         setFieldError(nameInput, nameErr, "Please enter your name.");
@@ -886,39 +582,41 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
         setFieldError(nameInput, nameErr, "");
       }
 
-      if (!contactVal) {
+      if (!companyVal) {
         setFieldError(
-          contactInput,
-          contactErr,
-          ch === "whatsapp"
-            ? "Please enter your WhatsApp number."
-            : "Please enter your email address.",
+          companyInput,
+          companyErr,
+          "Please enter your company name.",
         );
-        firstInvalid ??= contactInput;
-      } else if (ch === "whatsapp") {
-        const digits = contactVal.replace(/[\s().+-]/g, "");
-        if (!/^\d{8,15}$/.test(digits)) {
-          setFieldError(
-            contactInput,
-            contactErr,
-            "Enter a valid phone number (8 to 15 digits).",
-          );
-          firstInvalid ??= contactInput;
-        } else {
-          setFieldError(contactInput, contactErr, "");
-        }
+        firstInvalid ??= companyInput;
       } else {
-        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
-        if (!emailOk) {
-          setFieldError(
-            contactInput,
-            contactErr,
-            "Enter a valid email address.",
-          );
-          firstInvalid ??= contactInput;
-        } else {
-          setFieldError(contactInput, contactErr, "");
-        }
+        setFieldError(companyInput, companyErr, "");
+      }
+
+      if (!emailVal) {
+        setFieldError(
+          emailInput,
+          emailErr,
+          "Please enter your work email address.",
+        );
+        firstInvalid ??= emailInput;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setFieldError(
+          emailInput,
+          emailErr,
+          "Enter a valid email address.",
+        );
+        firstInvalid ??= emailInput;
+      } else {
+        setFieldError(emailInput, emailErr, "");
+      }
+
+      if (selectedInterests.length === 0) {
+        interestErr.textContent = "Please select at least one area of interest.";
+        interestErr.hidden = false;
+        firstInvalid ??= interestInputs[0] ?? null;
+      } else {
+        clearInterestError();
       }
 
       if (!consentInput.checked) {
@@ -934,21 +632,6 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
 
       firstInvalid?.focus();
       return firstInvalid === null;
-    };
-
-    const buildWhenSummary = (day: string, time: PreferredTime): string => {
-      const dayLabel = day !== "any" ? dayLabelMap.get(day) ?? day : "";
-      const timeLabel =
-        time === "morning"
-          ? "in the morning (09:00 to 12:00 WIB)"
-          : time === "afternoon"
-            ? "in the afternoon (13:00 to 17:00 WIB)"
-            : "";
-
-      if (dayLabel && timeLabel) return `on ${dayLabel} ${timeLabel}`;
-      if (dayLabel) return `on ${dayLabel}`;
-      if (timeLabel) return timeLabel;
-      return "as soon as possible";
     };
 
     form.addEventListener("submit", async (e) => {
@@ -967,27 +650,24 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending request...";
 
+      const allowedSet = new Set<string>(ALLOWED_INTERESTS);
       const fd = new FormData(form);
       const name = String(fd.get("name") ?? "").trim();
-      const channel = getChannel();
-      const contact = String(fd.get("contact") ?? "").trim();
       const company = String(fd.get("company") ?? "").trim();
-      const interest = String(fd.get("interest") ?? "").trim();
+      const email = String(fd.get("email") ?? "").trim();
+      const interests = Array.from(
+        new Set(
+          getSelectedInterests().filter((v) => allowedSet.has(v)),
+        ),
+      );
       const message = String(fd.get("message") ?? "").trim();
-      const preferredDay = String(fd.get("preferredDay") ?? "any");
-      const rawTime = String(fd.get("preferredTime") ?? "any");
-      const preferredTime: PreferredTime =
-        rawTime === "morning" || rawTime === "afternoon" ? rawTime : "any";
 
       const result = await submitCallbackRequest({
         name,
-        channel,
-        contact,
+        email,
         company,
-        interest,
+        interests,
         message,
-        preferredDay,
-        preferredTime,
         consent: true,
         timezone: "Asia/Jakarta",
         sourcePath: window.location.pathname,
@@ -1000,17 +680,15 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
       submitBtn.textContent = "Let’s talk";
 
       if (!result.ok) {
-        showStatus(result.error, Boolean(result.networkError));
+        showStatus(result.error);
         return;
       }
 
-      const firstName = name.split(/\s+/)[0] || name;
-      const channelLabel = channel === "whatsapp" ? "WhatsApp" : "email";
-      const whenSummary = buildWhenSummary(preferredDay, preferredTime);
+      const displayName = name.replace(/\.+$/, "") || name;
       const promise = (form.dataset.responsePromise ?? "").trim();
       const promisePart = promise ? ` ${promise}` : "";
 
-      doneSummary.textContent = `Thanks, ${firstName}. We’ll reach out via ${channelLabel} ${whenSummary}${promisePart}.`;
+      doneSummary.textContent = `Thanks, ${displayName}. We received your message and will reply to ${email}${promisePart}.`;
       doneDevNote.hidden = !result.simulated;
 
       form.hidden = true;
@@ -1020,7 +698,7 @@ const responsePromise = import.meta.env.PUBLIC_RESPONSE_PROMISE?.trim() ?? "";
 
     resetBtn.addEventListener("click", () => {
       form.reset();
-      updateChannelField();
+      clearInterestError();
       hideStatus();
       doneEl.hidden = true;
       form.hidden = false;
