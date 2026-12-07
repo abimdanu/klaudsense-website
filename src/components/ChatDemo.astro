@@ -25,7 +25,7 @@
   <div class="chat-prompts" id="chat-prompts">
     <span class="prompts-label">Try a sample question:</span>
     <div class="prompts-list" id="chat-sug">
-      <button type="button">How much does the Standard package cost?</button>
+      <button type="button">Can we talk with your team before choosing a package?</button>
       <button type="button">What types of packages do you offer?</button>
       <button type="button">Can I get a refund if I cancel?</button>
     </div>
@@ -172,9 +172,9 @@
 <script>
   type Entry = [answer: string, source: string];
   const KB: Record<string, Entry> = {
-    "How much does the Standard package cost?": [
-      "The Standard package is Rp 450,000 per month and includes up to 5 users.",
-      "Company-Price-List.pdf",
+    "Can we talk with your team before choosing a package?": [
+      "Yes. Let’s talk through your current setup and goals first so we can recommend the package that fits best.",
+      "Company-Onboarding-Guide.pdf",
     ],
     "What types of packages do you offer?": [
       "We offer Standard, Business, and Enterprise. Business adds priority support, and Enterprise adds custom integrations.",
