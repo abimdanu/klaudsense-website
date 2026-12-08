@@ -10,18 +10,16 @@ const surabayaMapsUrl =
 ---
 
 <section class="contact-section" id="contact">
-  <div class="contact-grid">
-    <div class="contact-aside" id="contact-aside">
-      <div class="contact-bg" aria-hidden="true">
-        <div class="contact-bg-stage">
-          <div class="contact-blob blob-a"></div>
-          <div class="contact-blob blob-b"></div>
-          <div class="contact-blob blob-c"></div>
-          <div class="contact-blob blob-d"></div>
-          <div class="contact-bottom-fade"></div>
-        </div>
-      </div>
+  <div class="contact-bg" id="contact-aside" aria-hidden="true">
+    <div class="contact-blob blob-a"></div>
+    <div class="contact-blob blob-b"></div>
+    <div class="contact-blob blob-c"></div>
+    <div class="contact-blob blob-d"></div>
+    <div class="contact-bottom-fade"></div>
+  </div>
 
+  <div class="contact-shell">
+    <div class="contact-grid">
       <div class="contact-info">
         <div class="contact-info-inner">
           <div class="contact-intro">
@@ -147,53 +145,44 @@ const surabayaMapsUrl =
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="contact-form-col">
-      {FEATURES.booking ? <BookingPicker /> : <CallbackForm />}
+      <div class="contact-form-col">
+        {FEATURES.booking ? <BookingPicker /> : <CallbackForm />}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .contact-section {
-    --nav-offset: calc(80px + env(safe-area-inset-top, 0px));
-    --page-gutter: max(
-      var(--page-pad),
-      calc((100cqi - var(--page-max)) / 2 + var(--page-pad))
-    );
-    --contact-top: clamp(48px, 8svh, 88px);
-    container-type: inline-size;
+    position: relative;
     padding: 0;
     background: var(--bg);
     overflow-x: clip;
   }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
-    align-items: stretch;
-  }
-  @media (min-width: 1200px) {
-    .contact-grid {
-      grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-    }
-  }
-  .contact-aside {
-    position: relative;
-    background: #0b1020;
-    color: #ffffff;
-  }
   .contact-bg {
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    background: #0b1020;
     pointer-events: none;
-    overflow: clip;
-  }
-  .contact-bg-stage {
-    position: sticky;
-    top: var(--nav-offset);
-    height: calc(100svh - var(--nav-offset));
     overflow: hidden;
+    z-index: 0;
+  }
+  .contact-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
   }
   .contact-blob {
     position: absolute;
@@ -201,7 +190,7 @@ const surabayaMapsUrl =
     will-change: transform;
     animation-play-state: paused;
   }
-  .contact-aside.is-in-view .contact-blob {
+  .contact-bg.is-in-view .contact-blob {
     animation-play-state: running;
   }
   .blob-a {
@@ -319,55 +308,38 @@ const surabayaMapsUrl =
 
   .contact-info {
     position: relative;
-    z-index: 1;
-    padding: var(--contact-top) var(--page-gutter) clamp(16px, 3svh, 48px);
+    color: #ffffff;
+    padding: 6rem 3rem 6rem 0;
+  }
+  @media (min-width: 1280px) {
+    .contact-info {
+      padding-right: 4rem;
+    }
   }
   .contact-info-inner {
     width: 100%;
+    max-width: 32.5rem;
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: clamp(10px, 2svh, 24px);
-  }
-  @media (min-width: 900px) {
-    .contact-info-inner {
-      gap: 0;
-    }
-    .info-cards {
-      margin-top: clamp(28px, 4.5svh, 48px);
-    }
-  }
-  @media (min-width: 900px) and (min-height: 600px) {
-    .contact-info {
-      position: sticky;
-      top: var(--nav-offset);
-      height: calc(100svh - var(--nav-offset));
-      align-self: start;
-    }
-  }
-  @media (min-width: 900px) and (max-height: 599px) {
-    .contact-bg-stage {
-      position: absolute;
-      inset: 0;
-      height: auto;
-    }
+    gap: 2.25rem;
   }
 
   .contact-intro h2 {
     color: #ffffff;
-    font-size: clamp(26px, min(3.2vw, 5svh), 46px);
+    font-size: clamp(28px, 3vw, 44px);
     line-height: 1.14;
   }
   .contact-intro .lead {
-    margin: clamp(6px, 1.2svh, 12px) 0 0;
-    font-size: clamp(14px, 2.2svh, 17px);
-    line-height: 1.45;
+    margin: 12px 0 0;
+    font-size: 16.5px;
+    line-height: 1.5;
     color: rgba(245, 247, 255, 0.86);
   }
   .info-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(10px, 1.5svh, 16px);
+    gap: 16px;
     align-items: stretch;
   }
   @container (max-width: 479px) {
@@ -379,10 +351,10 @@ const surabayaMapsUrl =
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 20px;
-    padding: clamp(12px, 2svh, 24px);
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: clamp(6px, 1.3svh, 14px);
+    gap: 12px;
   }
   .info-card-wide {
     grid-column: 1 / -1;
@@ -393,8 +365,8 @@ const surabayaMapsUrl =
     gap: 12px;
   }
   .info-icon {
-    width: clamp(32px, 4.8svh, 40px);
-    height: clamp(32px, 4.8svh, 40px);
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.12);
@@ -412,8 +384,8 @@ const surabayaMapsUrl =
     transform: translateY(-1px);
   }
   .info-card-direct {
-    padding-top: clamp(10px, 1.5svh, 16px);
-    padding-bottom: clamp(10px, 1.5svh, 16px);
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
   .direct-links {
     display: flex;
@@ -427,7 +399,7 @@ const surabayaMapsUrl =
     align-items: center;
     gap: 12px;
     color: #c7d8ff;
-    font: 500 clamp(14px, 2svh, 15px) / 1.4 var(--font-body);
+    font: 500 15px/1.4 var(--font-body);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -435,8 +407,8 @@ const surabayaMapsUrl =
     color: #ffffff;
   }
   .direct-link-icon {
-    width: clamp(30px, 4.4svh, 36px);
-    height: clamp(30px, 4.4svh, 36px);
+    width: 34px;
+    height: 34px;
     flex-shrink: 0;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.12);
@@ -450,7 +422,7 @@ const surabayaMapsUrl =
   .info-body {
     margin: 0;
     color: rgba(245, 247, 255, 0.84);
-    font: 400 clamp(13.5px, 2svh, 14.5px) / 1.45 var(--font-body);
+    font: 400 14.5px/1.45 var(--font-body);
   }
   .office-lines {
     display: flex;
@@ -465,7 +437,7 @@ const surabayaMapsUrl =
     display: inline-flex;
     align-items: center;
     color: #c7d8ff;
-    font: 500 clamp(13.5px, 2svh, 14.5px) / 1.4 var(--font-body);
+    font: 500 14.5px/1.4 var(--font-body);
     text-decoration: underline;
     text-underline-offset: 3px;
     margin: -6px 0 -10px;
@@ -475,35 +447,43 @@ const surabayaMapsUrl =
   }
 
   .contact-form-col {
-    padding: var(--contact-top) var(--page-gutter) clamp(48px, 6svh, 80px)
-      clamp(24px, 3vw, 48px);
+    padding: 6rem 0 6rem 3rem;
     display: flex;
     justify-content: flex-start;
+  }
+  @media (min-width: 1280px) {
+    .contact-form-col {
+      padding-left: 4rem;
+    }
   }
   .contact-form-col :global(.callback-head h3) {
     padding-top: 2px;
   }
 
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
+    .contact-bg {
+      display: none;
+    }
+    .contact-shell {
+      max-width: none;
+      padding: 0;
+    }
     .contact-grid {
       grid-template-columns: 1fr;
     }
-    .contact-bg-stage {
-      position: absolute;
-      inset: 0;
-      height: auto;
-    }
-    .blob-d {
-      display: none;
-    }
     .contact-info {
-      padding: 32px 24px;
+      background:
+        radial-gradient(640px 380px at 14% 8%, rgba(33, 108, 253, 0.24) 0%, transparent 70%),
+        radial-gradient(620px 380px at 88% 42%, rgba(111, 52, 253, 0.22) 0%, transparent 72%),
+        #0b1020;
+      padding: 3.5rem 1.5rem;
     }
     .contact-info-inner {
-      gap: 24px;
+      max-width: none;
+      gap: 1.5rem;
     }
     .contact-form-col {
-      padding: 36px 24px 56px;
+      padding: 3rem 1.5rem 3.5rem;
       justify-content: center;
     }
   }
@@ -511,8 +491,11 @@ const surabayaMapsUrl =
     .info-cards {
       grid-template-columns: 1fr;
     }
+    .contact-info {
+      padding: 3rem 1rem;
+    }
     .contact-form-col {
-      padding: 32px 16px 48px;
+      padding: 2.5rem 1rem 3rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
