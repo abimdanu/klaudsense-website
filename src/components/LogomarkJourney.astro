@@ -113,53 +113,25 @@ const steps = [
                     <stop offset="0%" stop-color="#216CFD" />
                     <stop offset="100%" stop-color="#6F34FD" />
                   </linearGradient>
-                  <clipPath id="m-journey-clip">
-                    <rect id="m-clip-rect" x="0" y="0" width="38" height="520" />
-                  </clipPath>
                 </defs>
                 <path
                   d="M19 22 C 5 135, 33 275, 19 422"
-                  stroke="var(--logomark-dim)"
+                  stroke="url(#m-journey-grad)"
                   stroke-width="7"
                   stroke-linecap="round"
                 />
-                <circle cx="19" cy="466" r="10" fill="var(--logomark-dim)" />
-                <g clip-path="url(#m-journey-clip)">
-                  <path
-                    d="M19 22 C 5 135, 33 275, 19 422"
-                    stroke="url(#m-journey-grad)"
-                    stroke-width="7"
-                    stroke-linecap="round"
-                  />
-                  <circle cx="19" cy="466" r="10" fill="#6F34FD" />
-                </g>
+                <circle cx="19" cy="466" r="10" fill="#6F34FD" />
               </svg>
             </div>
 
             <ol class="mobile-steps" aria-label="Four advisory steps">
               {steps.map((s) => (
-                <li class="m-step lit is-open" data-m-step={s.num}>
-                  <button
-                    type="button"
-                    class="m-step-btn"
-                    aria-expanded="true"
-                    aria-controls={`m-card-${s.num}`}
-                    aria-current={s.num === 4 ? "step" : undefined}
-                  >
+                <li class="m-step lit" data-m-step={s.num}>
+                  <div class="m-step-head">
                     <span class="m-num">{s.num}</span>
-                    <span class="m-title">{s.title}</span>
-                  </button>
-                  <div
-                    class="m-card"
-                    id={`m-card-${s.num}`}
-                    role="region"
-                    aria-label={s.title}
-                    aria-hidden="false"
-                  >
-                    <div class="m-card-inner">
-                      <p>{s.body}</p>
-                    </div>
+                    <h3 class="m-title">{s.title}</h3>
                   </div>
+                  <p class="m-body">{s.body}</p>
                 </li>
               ))}
             </ol>
@@ -173,9 +145,7 @@ const steps = [
 <style>
   .journey-section {
     --journey-pin-distance: 300vh;
-    --journey-mobile-pin-height: 340vh;
     --nav-offset: calc(80px + env(safe-area-inset-top, 0px));
-    --mobile-nav-offset: calc(73px + env(safe-area-inset-top, 0px));
     --j-blob-blue: 33, 108, 253;
     --j-blob-violet: 111, 52, 253;
     --j-blob-magenta: 162, 59, 234;
@@ -319,9 +289,6 @@ const steps = [
       transform: translate3d(24px, 24px, 0);
     }
   }
-  .journey-section.pin-ready {
-    padding: 0;
-  }
   .journey-pin {
     position: relative;
     z-index: 1;
@@ -330,6 +297,9 @@ const steps = [
     position: relative;
   }
   @media (min-width: 900px) {
+    .journey-section.pin-ready {
+      padding: 0;
+    }
     .journey-section.pin-ready .journey-pin {
       min-height: calc(
         min(100svh - var(--nav-offset), 660px) + var(--journey-pin-distance)
@@ -608,60 +578,19 @@ const steps = [
   .m-step {
     position: relative;
     border-radius: 16px;
-    transition: box-shadow 0.2s ease;
-  }
-  .m-step-btn {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 16px;
     background: var(--card);
-    border: 1.5px solid var(--line);
-    color: var(--ink);
+    border: 1.5px solid rgba(33, 108, 253, 0.34);
+    padding: 10px 14px 12px;
+    box-shadow: var(--shadow-card);
+  }
+  :root[data-theme="dark"] .m-step {
+    border-color: rgba(143, 178, 255, 0.36);
+  }
+  .m-step-head {
     display: flex;
     align-items: center;
     gap: 10px;
-    text-align: left;
-    box-shadow: var(--shadow-card);
-    transition:
-      border-color 0.2s ease,
-      border-radius 0.2s ease;
-  }
-  .m-step.is-done .m-step-btn,
-  .m-step.is-done .m-card {
-    border-color: rgba(33, 108, 253, 0.34);
-  }
-  :root[data-theme="dark"] .m-step.is-done .m-step-btn,
-  :root[data-theme="dark"] .m-step.is-done .m-card {
-    border-color: rgba(143, 178, 255, 0.36);
-  }
-  .m-step.active {
-    box-shadow:
-      0 0 0 3px rgba(33, 108, 253, 0.14),
-      var(--shadow-card);
-  }
-  :root[data-theme="dark"] .m-step.active {
-    box-shadow:
-      0 0 0 3px rgba(143, 178, 255, 0.2),
-      var(--shadow-card);
-  }
-  .m-step.active .m-step-btn,
-  .m-step.active .m-card {
-    border-color: var(--blue);
-  }
-  :root[data-theme="dark"] .m-step.active .m-step-btn,
-  :root[data-theme="dark"] .m-step.active .m-card {
-    border-color: var(--link);
-  }
-  .m-step.is-open .m-step-btn {
-    border-radius: 16px 16px 0 0;
-    border-bottom-color: transparent;
-    box-shadow: none;
-  }
-  :root[data-theme="dark"] .m-step.is-open .m-step-btn {
-    border-bottom-color: transparent;
+    margin-bottom: 6px;
   }
   .m-num {
     width: 26px;
@@ -679,57 +608,14 @@ const steps = [
     color: #ffffff;
   }
   .m-title {
+    margin: 0;
+    color: var(--ink);
     font: 600 14.5px/1.2 var(--font-display);
   }
-  .m-card {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    margin-top: -1.5px;
-    border-radius: 0 0 16px 16px;
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-top: 0;
-    transition:
-      grid-template-rows 260ms ease-out,
-      opacity 220ms ease-out,
-      border-color 0.2s ease,
-      visibility 0s linear 260ms;
-  }
-  .m-card-inner {
-    overflow: hidden;
-    padding: 0 14px;
-    transition: padding 260ms ease-out;
-  }
-  .m-step.is-open .m-card {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition:
-      grid-template-rows 260ms ease-out,
-      opacity 240ms ease-out,
-      border-color 0.2s ease,
-      visibility 0s linear 0s;
-  }
-  .m-step.is-open .m-card-inner {
-    padding: 0 14px 10px;
-  }
-  .m-card p {
+  .m-body {
     margin: 0;
-    font: 400 13.5px/1.35 var(--font-body);
+    font: 400 13.5px/1.38 var(--font-body);
     color: var(--muted);
-    transform: translateY(-4px);
-    opacity: 0;
-    transition:
-      transform 240ms ease-out,
-      opacity 240ms ease-out;
-  }
-  .m-step.is-open .m-card p {
-    transform: translateY(0);
-    opacity: 1;
   }
 
   .journey-bar {
@@ -793,28 +679,6 @@ const steps = [
     .mobile-track {
       gap: 12px;
     }
-    .journey-section.pin-ready .journey-pin {
-      min-height: var(--journey-mobile-pin-height);
-      min-height: 340dvh;
-    }
-    .journey-section.pin-ready .journey-sticky {
-      position: sticky;
-      top: var(--mobile-nav-offset);
-      min-height: calc(100vh - var(--mobile-nav-offset));
-      min-height: calc(100dvh - var(--mobile-nav-offset));
-      padding: 20px 0 24px;
-      display: flex;
-      align-items: center;
-    }
-    .journey-section.pin-ready .journey-bg-stage {
-      position: sticky;
-      top: var(--mobile-nav-offset);
-      height: calc(100vh - var(--mobile-nav-offset));
-      height: calc(100dvh - var(--mobile-nav-offset));
-    }
-    .journey-section.pin-ready .journey-sticky > .wrap {
-      width: 100%;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .journey-section.pin-ready {
@@ -848,12 +712,7 @@ const steps = [
     .journey-stage.is-manual .logomark-lit,
     .marker-btn,
     .marker-dot,
-    .marker-popover,
-    .m-step,
-    .m-step-btn,
-    .m-card,
-    .m-card-inner,
-    .m-card p {
+    .marker-popover {
       transition: none;
     }
   }
@@ -887,16 +746,6 @@ const steps = [
   const items = Array.from(
     document.querySelectorAll<HTMLElement>(".marker-item"),
   );
-
-  const mobileStage = document.getElementById("journey-mobile") as HTMLElement | null;
-  const mItems = Array.from(document.querySelectorAll<HTMLElement>(".m-step"));
-  const mCards = new Map<number, HTMLElement>();
-  document.querySelectorAll<HTMLElement>(".m-card").forEach((card) => {
-    const id = Number(card.id.replace("m-card-", ""));
-    if (id) mCards.set(id, card);
-  });
-  const clipRect = document.getElementById("m-clip-rect");
-  const MOBILE_CLIPS: [number, number, number, number] = [85, 225, 370, 520];
 
   if (section && pin && sticky && stage && items.length > 0) {
     const desktopQuery = window.matchMedia("(min-width: 900px)");
@@ -941,15 +790,12 @@ const steps = [
     let focusedStep: number | null = null;
     let tappedStep: number | null = null;
 
-    let mobileFocusedStep: number | null = null;
-    let mobileTappedStep: number | null = null;
-    let mobileTapScrollY = 0;
-
     let usedPointer = false;
     let inView = false;
     let rafId = 0;
 
-    const isScrollDriven = () => !motionQuery.matches;
+    const isDesktopScrollDriven = () =>
+      desktopQuery.matches && !motionQuery.matches;
 
     const resolveDesktopState = (
       scrollDriven: boolean,
@@ -989,7 +835,7 @@ const steps = [
     };
 
     const renderDesktop = () => {
-      const scrollDriven = isScrollDriven();
+      const scrollDriven = isDesktopScrollDriven();
       const manualStep = hoveredStep ?? focusedStep ?? tappedStep;
       stage.classList.toggle("is-manual", manualStep !== null || !scrollDriven);
 
@@ -1012,71 +858,15 @@ const steps = [
       });
     };
 
-    const getMobileBaseRevealed = (scrollDriven: boolean): number => {
-      if (!scrollDriven) return 4;
-      const stageId = progressToStage(scrollProgress);
-      return stageId === "end" ? 4 : stageId;
-    };
-
-    const renderMobile = () => {
-      if (mItems.length === 0) return;
-      const scrollDriven = isScrollDriven();
-      const baseActive = getMobileBaseRevealed(scrollDriven);
-      const manualStep = mobileFocusedStep ?? mobileTappedStep;
-      const activeStep = manualStep ?? baseActive;
-      const expandedUpTo = scrollDriven ? Math.max(baseActive, activeStep) : 4;
-
-      let clipHeight = MOBILE_CLIPS[3];
-      if (scrollDriven) {
-        const scrollClip = interpolateByStage(scrollProgress, MOBILE_CLIPS);
-        if (manualStep !== null && manualStep !== baseActive) {
-          clipHeight = MOBILE_CLIPS[manualStep - 1] ?? scrollClip;
-        } else {
-          clipHeight = scrollClip;
-        }
-      }
-
-      if (clipRect) {
-        clipRect.setAttribute("height", clipHeight.toFixed(1));
-      }
-
-      mItems.forEach((el) => {
-        const n = Number(el.dataset.mStep);
-        const isLit = n <= expandedUpTo;
-        const isOpen = !scrollDriven || n <= expandedUpTo;
-        const isActive = n === activeStep;
-        const isDone = scrollDriven && isOpen && !isActive;
-        el.classList.toggle("lit", isLit);
-        el.classList.toggle("is-open", isOpen);
-        el.classList.toggle("is-done", isDone);
-        el.classList.toggle("active", isActive);
-
-        const btn = el.querySelector("button");
-        btn?.setAttribute("aria-expanded", String(isOpen));
-        if (isActive) {
-          btn?.setAttribute("aria-current", "step");
-        } else {
-          btn?.removeAttribute("aria-current");
-        }
-
-        const card = mCards.get(n);
-        if (card) {
-          card.setAttribute("aria-hidden", String(!isOpen));
-        }
-      });
-    };
-
     const render = () => {
-      section.classList.toggle("pin-ready", isScrollDriven());
+      section.classList.toggle("pin-ready", isDesktopScrollDriven());
       if (desktopQuery.matches) {
         renderDesktop();
-      } else {
-        renderMobile();
       }
     };
 
     const computeProgress = () => {
-      const scrollDriven = isScrollDriven();
+      const scrollDriven = isDesktopScrollDriven();
       section.classList.toggle("pin-ready", scrollDriven);
 
       if (!scrollDriven) {
@@ -1104,14 +894,7 @@ const steps = [
     };
 
     const scheduleUpdate = () => {
-      if (
-        mobileTappedStep !== null &&
-        Math.abs(window.scrollY - mobileTapScrollY) > 4
-      ) {
-        mobileTappedStep = null;
-        if (!inView) renderMobile();
-      }
-      if (rafId || !inView || !isScrollDriven()) {
+      if (rafId || !inView || !isDesktopScrollDriven()) {
         return;
       }
       rafId = window.requestAnimationFrame(() => {
@@ -1162,36 +945,6 @@ const steps = [
       });
     });
 
-    mItems.forEach((el) => {
-      const n = Number(el.dataset.mStep);
-      const btn = el.querySelector("button");
-
-      btn?.addEventListener("pointerdown", () => {
-        usedPointer = true;
-      });
-      btn?.addEventListener("focus", () => {
-        if (usedPointer) {
-          usedPointer = false;
-          return;
-        }
-        mobileFocusedStep = n;
-        renderMobile();
-      });
-      btn?.addEventListener("click", (e) => {
-        if (e.detail === 0) {
-          mobileFocusedStep = n;
-          mobileTappedStep = mobileTappedStep === n ? null : n;
-          mobileTapScrollY = window.scrollY;
-          renderMobile();
-          return;
-        }
-
-        mobileTappedStep = mobileTappedStep === n ? null : n;
-        mobileTapScrollY = window.scrollY;
-        renderMobile();
-      });
-    });
-
     document.addEventListener("keydown", () => {
       usedPointer = false;
     });
@@ -1201,14 +954,6 @@ const steps = [
       if (tappedStep !== null && !stage.contains(target)) {
         tappedStep = null;
         renderDesktop();
-      }
-      if (
-        mobileTappedStep !== null &&
-        mobileStage &&
-        !mobileStage.contains(target)
-      ) {
-        mobileTappedStep = null;
-        renderMobile();
       }
     });
 
@@ -1227,22 +972,6 @@ const steps = [
         focusedStep = null;
         tappedStep = null;
         renderDesktop();
-      }
-    });
-
-    mobileStage?.addEventListener("focusout", (e) => {
-      const next = (e as FocusEvent).relatedTarget as Node | null;
-      if (!next || !mobileStage.contains(next)) {
-        mobileFocusedStep = null;
-        renderMobile();
-      }
-    });
-
-    mobileStage?.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        mobileFocusedStep = null;
-        mobileTappedStep = null;
-        renderMobile();
       }
     });
 
