@@ -39,7 +39,7 @@ Home | What We Do | About Us | Contact | [theme icon] | [Let’s talk]
 7. **Leadership / About Us** (`#about`): horizontally scattered stack of 3 overlapping
    3:4 portrait frames (captioned with Tienniwaty, Roy Adrianto, and Andreas Barli +
    roles) paired with "The people behind Klaudsense" headline and summary over the
-   `people-background.jpg` section backdrop.
+   `people-background.webp` section backdrop.
 8. **Contact** (`#contact`): stacked email + LinkedIn card and Jakarta/Surabaya office
    cards (with `Maps →` links) on the left; **Let’s talk** email request form on the right.
 9. **Footer**: 3-column footer (Brand blurb + email/LinkedIn, Jakarta office + `Maps →`,
@@ -52,7 +52,7 @@ Centered "What we do" header ("Building the foundations for modern, intelligent,
 1. **Hero**: centered "About us" display heading and "Technology decisions should begin with the business itself." subline over pure-CSS theme-aware radial gradients.
 2. **Our story** (`#our-story`, `AboutStory.astro`): full-bleed `135deg` brand gradient showcase with 3 clickable story chapters (`The problem`, `Our belief`, `Our mission`), auto-advancing `6000ms` progress indicator, right-anchored coded SVG constellation (`opacity: 0.2`), `Pause`/`Play` toggle button, `1 / 3` counter pill, and `Prev`/`Next` controls.
 3. **Our northstar** (`#northstar`, `AboutNorthstar.astro`): two-column desktop split pairing the "Our northstar" display heading with a 2x2 grid of principle cards (`Client outcomes first`, `Independent advice`, `Practical transformation`, `Long-term partnerships`).
-4. **Leadership** (`#leadership`, `AboutLeadership.astro`): interactive 3-card portrait row (`Tienniwaty`, `Roy Adrianto`, `Andreas Barli`) over `people-background.jpg` with theme-aware scrim; expanding a leader reveals their tucked bio card alongside dimmed inactive cards on desktop or inline below the selected card on mobile (`< 900px`).
+4. **Leadership** (`#leadership`, `AboutLeadership.astro`): interactive 3-card portrait row (`Tienniwaty`, `Roy Adrianto`, `Andreas Barli`) over `people-background.webp` with theme-aware scrim; expanding a leader reveals their tucked bio card alongside dimmed inactive cards on desktop or inline below the selected card on mobile (`< 900px`).
 
 ## Contact request flow
 Visitor enters required name, company, work email, and one or more interest areas

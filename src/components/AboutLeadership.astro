@@ -5,7 +5,9 @@ const leaders = [
     name: "Tienniwaty",
     role: "Co-Founder & Managing Director",
     alt: "Tienniwaty, Co-Founder & Managing Director of Klaudsense",
-    photo: "/images/people/people-tienniwaty.jpg",
+    photo: "/images/people/people-tienniwaty.webp",
+    width: 800,
+    height: 1062,
     bio: "Over 16 years in enterprise technology, cloud adoption, and digital transformation across Indonesia. Tienniwaty has held leadership roles at IBM and Google Cloud, building trusted relationships with enterprise clients and leading regional go-to-market strategies. At Klaudsense, she brings that network and consultative approach to help organizations make confident decisions on their path from legacy to AI.",
     shortBio:
       "Over 16 years in enterprise technology, cloud adoption, and digital transformation across Indonesia, with leadership roles at IBM and Google Cloud.",
@@ -15,7 +17,9 @@ const leaders = [
     name: "Roy Adrianto",
     role: "Co-Founder & Director of Technology",
     alt: "Roy Adrianto, Co-Founder & Director of Technology at Klaudsense",
-    photo: "/images/people/people-roy.jpg",
+    photo: "/images/people/people-roy.webp",
+    width: 800,
+    height: 1071,
     bio: "A technology leader and IT architect with deep experience designing infrastructure solutions for medium to large enterprises across banking, manufacturing, and other industries. Roy's career includes roles at IBM and some of Indonesia's leading IT solution providers, where he spent years studying technology trends and translating them into practical solutions for enterprise clients. At Klaudsense, he ensures every recommendation is grounded in real-world feasibility and built for long-term value.",
     shortBio:
       "IT architect experienced in designing enterprise infrastructures across banking and manufacturing, with a career spanning IBM and leading Indonesian IT providers.",
@@ -25,7 +29,9 @@ const leaders = [
     name: "Andreas Barli",
     role: "Co-Founder",
     alt: "Andreas Barli, Co-Founder of Klaudsense",
-    photo: "/images/people/people-andreas.jpg",
+    photo: "/images/people/people-andreas.webp",
+    width: 800,
+    height: 1071,
     bio: "Over 25 years leading enterprise IT solutions businesses in Indonesia, spanning network IT infrastructure, high profile ERP implementation, cybersecurity and digital transformation. Andreas Barli has built and scaled IT technology operations serving multinational enterprises, private and state owned companies, and government institutions. He brings that operational depth and strategic perspective to Klaudsense, strengthening the company's foundation as it grows",
     shortBio:
       "Over 25 years leading enterprise IT businesses in Indonesia across network infrastructure, ERP, cybersecurity, and digital transformation.",
@@ -66,8 +72,8 @@ const leaders = [
                 class="portrait-img"
                 src={leader.photo}
                 alt={leader.alt}
-                width="600"
-                height="800"
+                width={leader.width}
+                height={leader.height}
                 loading="lazy"
                 decoding="async"
               />

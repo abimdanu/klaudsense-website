@@ -82,7 +82,7 @@ paint. Logo swaps via plain CSS (`logo-light.svg` on light, `logo-dark.svg` on d
   with scroll-linked gradient rail and key outcome boxes.
 - **Leadership** (`Leadership.astro`): horizontally scattered 3-card overlapping stack
   (`aspect-ratio: 3 / 4` portrait frames lifting on hover) paired with editorial
-  headline and summary over `public/images/people-background.jpg` and a theme-aware
+  headline and summary over `public/images/people/people-background.webp` and a theme-aware
   contrast scrim.
 - **Partner conveyor** (`PartnerConveyor.astro`): container-bounded, edge-masked marquee
   of `[Partner logo]` slots with hover/focus pause, a 44x44px icon-only Pause/Play
